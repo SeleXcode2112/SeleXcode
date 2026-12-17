@@ -93,7 +93,7 @@ export function ContactInquiryForm({ initialSubject = '' }) {
     setStatus({ type: 'loading', text: 'Sending your message...' });
     try {
       const response = await messageService.submit({
-        name: form.name.trim(),
+        full_name: form.name.trim(),
         email: form.email.trim(),
         subject: form.subject.trim(),
         service: form.service,

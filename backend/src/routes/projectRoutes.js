@@ -1,5 +1,5 @@
 const express = require('express');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, requireAdmin } = require('../middleware/authMiddleware');
 const {
   listProjects,
   getProjectByIdOrSlug,
@@ -12,8 +12,8 @@ const router = express.Router();
 
 router.get('/', listProjects);
 router.get('/:id', getProjectByIdOrSlug);
-router.post('/', protect, createProject);
-router.put('/:id', protect, updateProject);
-router.delete('/:id', protect, deleteProject);
+router.post('/', protect, requireAdmin, createProject);
+router.put('/:id', protect, requireAdmin, updateProject);
+router.delete('/:id', protect, requireAdmin, deleteProject);
 
 module.exports = router;

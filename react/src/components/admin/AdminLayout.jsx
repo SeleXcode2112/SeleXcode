@@ -26,7 +26,12 @@ export function AdminLayout({ children }) {
               <ArrowLeft className="h-3.5 w-3.5 text-brand" />
               <span>View Site</span>
             </Link>
-            <span className="hidden text-xs text-muted md:inline">{user?.email}</span>
+            <Link
+              to="/account"
+              className="hidden text-xs text-muted transition hover:text-white md:inline"
+            >
+              {user?.f_name ? `${user.f_name} ${user.l_name}` : user?.email}
+            </Link>
             <button
               type="button"
               onClick={logout}

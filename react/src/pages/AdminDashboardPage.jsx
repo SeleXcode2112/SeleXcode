@@ -104,7 +104,7 @@ export function AdminDashboardPage() {
     setRefreshing(false);
   }
 
-  const unreadCount = messages.filter((m) => !m.isRead).length;
+  const unreadCount = messages.filter((m) => (m.status || 'new') === 'new').length;
 
   const timelineItems = experience.filter((item) => item.type !== 'certification');
   const certificateItems = experience.filter((item) => item.type === 'certification');

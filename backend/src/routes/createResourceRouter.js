@@ -1,5 +1,5 @@
 const express = require('express');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, requireAdmin } = require('../middleware/authMiddleware');
 const createCrudController = require('../controllers/crudController');
 
 /**
@@ -11,9 +11,9 @@ function createResourceRouter(Model, resourceName) {
 
   router.get('/', controller.list);
   router.get('/:id', controller.getById);
-  router.post('/', protect, controller.create);
-  router.put('/:id', protect, controller.update);
-  router.delete('/:id', protect, controller.remove);
+  router.post('/', protect, requireAdmin, controller.create);
+  router.put('/:id', protect, requireAdmin, controller.update);
+  router.delete('/:id', protect, requireAdmin, controller.remove);
 
   return router;
 }

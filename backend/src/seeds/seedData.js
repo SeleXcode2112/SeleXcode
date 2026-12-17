@@ -12,12 +12,24 @@ async function seed({ resetProjects = false } = {}) {
 
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@selexcode.dev';
   const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
-  const adminName = process.env.ADMIN_NAME || 'SeleXcode Admin';
+  const adminFirstName = process.env.ADMIN_FIRST_NAME || process.env.ADMIN_NAME || 'Solomon';
+  const adminLastName = process.env.ADMIN_LAST_NAME || 'Tareke';
 
   const existingAdmin = await User.findOne({ email: adminEmail });
   if (!existingAdmin) {
-    await User.create({ name: adminName, email: adminEmail, password: adminPassword });
+    await User.create({
+      f_name: adminFirstName,
+      l_name: adminLastName,
+      email: adminEmail,
+      password: adminPassword,
+      role: 'admin',
+    });
     console.log(`Seeded admin user: ${adminEmail}`);
+  } else if (!existingAdmin.f_name || !existingAdmin.l_name) {
+    existingAdmin.f_name = existingAdmin.f_name || adminFirstName;
+    existingAdmin.l_name = existingAdmin.l_name || adminLastName;
+    await existingAdmin.save();
+    console.log(`Updated admin user profile fields: ${adminEmail}`);
   }
 
   if (resetProjects) {

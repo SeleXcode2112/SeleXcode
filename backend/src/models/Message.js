@@ -1,19 +1,21 @@
 const mongoose = require('mongoose');
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const messageSchema = new mongoose.Schema(
   {
-    name: {
+    full_name: {
       type: String,
-      required: [true, 'Sender name is required'],
+      required: [true, 'Full name is required'],
       trim: true,
-      maxlength: [120, 'Name cannot exceed 120 characters'],
+      maxlength: [120, 'Full name cannot exceed 120 characters'],
     },
     email: {
       type: String,
       required: [true, 'Sender email is required'],
       lowercase: true,
       trim: true,
-      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please provide a valid email address'],
+      match: [EMAIL_PATTERN, 'Please provide a valid email address'],
     },
     subject: {
       type: String,
@@ -39,12 +41,32 @@ const messageSchema = new mongoose.Schema(
       trim: true,
       maxlength: [4000, 'Message cannot exceed 4000 characters'],
     },
-    isRead: {
-      type: Boolean,
-      default: false,
+    status: {
+      type: String,
+      enum: ['new', 'read', 'replied', 'archived'],
+      default: 'new',
+    },
+    admin_notes: {
+      type: String,
+      trim: true,
+      default: '',
+      maxlength: [2000, 'Admin notes cannot exceed 2000 characters'],
+    },
+    replied_at: {
+      type: Date,
+      default: null,
     },
   },
-  { timestamps: true }
+  {
+    timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' },
+    toJSON: {
+      virtuals: true,
+      transform: (_doc, ret) => {
+        delete ret.__v;
+        return ret;
+      },
+    },
+  }
 );
 
 module.exports = mongoose.model('Message', messageSchema);

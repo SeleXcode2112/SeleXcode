@@ -9,6 +9,8 @@ import { ServicesPage } from '../pages/ServicesPage';
 import { ContactPage } from '../pages/ContactPage';
 import { ProjectDetailPage } from '../pages/ProjectDetailPage';
 import { AdminLoginPage } from '../pages/AdminLoginPage';
+import { RegisterPage } from '../pages/RegisterPage';
+import { AccountPage } from '../pages/AccountPage';
 import { AdminDashboardPage } from '../pages/AdminDashboardPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { ProtectedRoute } from '../components/common/ProtectedRoute';
@@ -48,11 +50,21 @@ export function AppRoutes() {
         <Route path="/experience" element={<ExperiencePage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/login" element={<AdminLoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/account"
+          element={
+            <ProtectedRoute>
+              <AccountPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route
           path="/admin"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute requireAdmin>
               <AdminDashboardPage />
             </ProtectedRoute>
           }

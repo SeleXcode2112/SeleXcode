@@ -7,6 +7,11 @@ export const messageService = {
       body: JSON.stringify(payload),
     }),
   list: () => apiRequest('/messages'),
+  update: (id, data) =>
+    apiRequest(`/messages/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+    }),
   markRead: (id, isRead = true) =>
     apiRequest(`/messages/${id}/read`, {
       method: 'PATCH',

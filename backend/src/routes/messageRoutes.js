@@ -1,9 +1,10 @@
 const express = require('express');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, requireAdmin } = require('../middleware/authMiddleware');
 const { contactLimiter } = require('../middleware/rateLimitMiddleware');
 const {
   submitMessage,
   listMessages,
+  updateMessage,
   markMessageRead,
   deleteMessage,
 } = require('../controllers/messageController');
@@ -11,8 +12,9 @@ const {
 const router = express.Router();
 
 router.post('/', contactLimiter, submitMessage);
-router.get('/', protect, listMessages);
-router.patch('/:id/read', protect, markMessageRead);
-router.delete('/:id', protect, deleteMessage);
+router.get('/', protect, requireAdmin, listMessages);
+router.patch('/:id', protect, requireAdmin, updateMessage);
+router.patch('/:id/read', protect, requireAdmin, markMessageRead);
+router.delete('/:id', protect, requireAdmin, deleteMessage);
 
 module.exports = router;

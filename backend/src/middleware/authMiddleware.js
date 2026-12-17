@@ -5,7 +5,7 @@ const User = require('../models/User');
 const asyncHandler = require('../utils/asyncHandler');
 
 /**
- * Protect admin endpoints with Bearer JWT verification.
+ * Protect endpoints with Bearer JWT verification.
  */
 const protect = asyncHandler(async (req, _res, next) => {
   const authHeader = req.headers.authorization || '';
@@ -30,4 +30,14 @@ const protect = asyncHandler(async (req, _res, next) => {
   next();
 });
 
-module.exports = { protect };
+/**
+ * Restrict access to authenticated admin accounts only.
+ */
+function requireAdmin(req, _res, next) {
+  if (!req.user || req.user.role !== 'admin') {
+    return next(new ApiError(403, 'Admin privileges are required'));
+  }
+  return next();
+}
+
+module.exports = { protect, requireAdmin };

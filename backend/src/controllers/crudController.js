@@ -1,7 +1,7 @@
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 
-const SYSTEM_FIELDS = ['_id', '__v', 'createdAt', 'updatedAt'];
+const SYSTEM_FIELDS = ['_id', '__v', 'created', 'createdAt', 'updatedAt', 'created_at', 'updated_at'];
 
 function sanitizePayload(body = {}) {
   const cleaned = { ...body };
