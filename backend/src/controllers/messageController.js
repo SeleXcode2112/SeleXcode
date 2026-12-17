@@ -3,16 +3,46 @@ const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const { sendContactNotification } = require('../services/emailService');
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const submitMessage = asyncHandler(async (req, res) => {
-  const { name, email, subject, message } = req.body;
-  if (!name || !email || !subject || !message) {
+  const { name, email, subject, service, budget, message, website } = req.body;
+
+  // Honeypot anti-spam check: bots often populate hidden "website" fields
+  if (website && String(website).trim().length > 0) {
+    throw new ApiError(400, 'Submission rejected by spam protection');
+  }
+
+  if (!name?.trim() || !email?.trim() || !subject?.trim() || !message?.trim()) {
     throw new ApiError(400, 'Name, email, subject, and message are required');
   }
 
-  const created = await Message.create({ name, email, subject, message });
+  if (!EMAIL_PATTERN.test(email.trim())) {
+    throw new ApiError(400, 'Please enter a valid email address');
+  }
+
+  if (message.trim().length < 10) {
+    throw new ApiError(400, 'Message must be at least 10 characters long');
+  }
+
+  const created = await Message.create({
+    name: name.trim(),
+    email: email.trim(),
+    subject: subject.trim(),
+    service: service?.trim() || 'General Inquiry',
+    budget: budget?.trim() || '',
+    message: message.trim(),
+  });
 
   try {
-    await sendContactNotification({ name, email, subject, message });
+    await sendContactNotification({
+      name: created.name,
+      email: created.email,
+      subject: created.subject,
+      service: created.service,
+      budget: created.budget,
+      message: created.message,
+    });
   } catch (err) {
     // Email failure should not fail message persistence
     console.warn('Email notification failed:', err.message);

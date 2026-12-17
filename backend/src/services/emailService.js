@@ -25,18 +25,26 @@ function getTransporter() {
 /**
  * Send a contact notification email if SMTP is configured; skips gracefully otherwise.
  */
-async function sendContactNotification({ name, email, subject, message }) {
+async function sendContactNotification({ name, email, subject, service, budget, message }) {
   const mailer = getTransporter();
   if (!mailer || !env.smtp.receiverEmail) {
     return { sent: false, reason: 'SMTP not configured' };
   }
+
+  const metadata = [
+    `From: ${name} <${email}>`,
+    `Service: ${service || 'General Inquiry'}`,
+    budget ? `Budget: ${budget}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   await mailer.sendMail({
     from: `"SeleXcode Portfolio" <${env.smtp.user}>`,
     to: env.smtp.receiverEmail,
     replyTo: email,
     subject: `[SeleXcode Contact] ${subject}`,
-    text: `From: ${name} <${email}>\n\n${message}`,
+    text: `${metadata}\n\n${message}`,
   });
 
   return { sent: true };
