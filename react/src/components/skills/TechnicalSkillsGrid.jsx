@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Database, Layout, Palette, Server, Terminal } from 'lucide-react';
-import { technicalSkillCategories } from '../../data/skillsPageData';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 import { TechIcon } from '../common/TechBrandIcons';
+import { useFetch } from '../../hooks/useFetch';
+import { skillService } from '../../services/portfolioService';
+import { buildTechnicalSkillCategories } from '../../utils/portfolioNormalizers';
+
+const EMPTY_DB_SKILLS = [];
 
 const CATEGORY_ICON_MAP = {
   layout: Layout,
@@ -15,13 +19,18 @@ const CATEGORY_ICON_MAP = {
 };
 
 export function TechnicalSkillsGrid() {
+  const { data: dbSkills } = useFetch(skillService.list, EMPTY_DB_SKILLS, { allowEmpty: true });
+  const categories = useMemo(() => buildTechnicalSkillCategories(dbSkills), [dbSkills]);
   const [activeKey, setActiveKey] = useState('All');
 
-  const filterKeys = ['All', ...technicalSkillCategories.map((cat) => cat.key)];
+  const filterKeys = useMemo(
+    () => ['All', ...categories.map((cat) => cat.key)],
+    [categories]
+  );
   const visibleCategories =
     activeKey === 'All'
-      ? technicalSkillCategories
-      : technicalSkillCategories.filter((cat) => cat.key === activeKey);
+      ? categories
+      : categories.filter((cat) => cat.key === activeKey);
 
   return (
     <section

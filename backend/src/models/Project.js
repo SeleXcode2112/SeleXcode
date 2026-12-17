@@ -26,8 +26,44 @@ const projectSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ['Full-Stack', 'Frontend', 'Backend', 'Mobile', 'Other'],
-      default: 'Full-Stack',
+      enum: [
+        'Full-Stack Development',
+        'Web Development',
+        'UI/UX Design',
+        'E-commerce',
+        'Dashboard',
+        'Creative Design',
+        'Full-Stack',
+        'Frontend',
+        'Backend',
+        'Mobile',
+        'Other',
+      ],
+      default: 'Full-Stack Development',
+    },
+    primaryCategory: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    categories: {
+      type: [String],
+      default: [],
+    },
+    projectType: {
+      type: String,
+      default: 'Original Application',
+      trim: true,
+    },
+    status: {
+      type: String,
+      default: 'Full-Stack Build',
+      trim: true,
+    },
+    previewTheme: {
+      type: String,
+      default: 'ecommerce',
+      trim: true,
     },
     techStack: {
       type: [String],

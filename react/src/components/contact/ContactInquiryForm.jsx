@@ -1,14 +1,12 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Send, ShieldCheck } from 'lucide-react';
 import { servicesCatalog } from '../../data/servicesData';
 import { messageService } from '../../services/messageService';
+import { serviceItemService } from '../../services/portfolioService';
+import { useFetch } from '../../hooks/useFetch';
 import { isValidEmail } from '../../utils/validators';
 
-const SERVICE_OPTIONS = [
-  ...servicesCatalog.map((s) => s.title),
-  'Full-Stack Project Collaboration',
-  'General Inquiry / Other',
-];
+const DEFAULT_SERVICE_TITLES = servicesCatalog.map((s) => s.title);
 
 const BUDGET_OPTIONS = [
   'Prefer to discuss',
@@ -18,21 +16,30 @@ const BUDGET_OPTIONS = [
   '$3,000+',
 ];
 
-function resolveInitialService(subject) {
-  if (!subject) return SERVICE_OPTIONS[0];
-  const matched = servicesCatalog.find((s) =>
+function resolveInitialService(subject, catalog) {
+  if (!subject) return catalog[0]?.title || 'Web Development';
+  const matched = catalog.find((s) =>
     subject.toLowerCase().includes(s.title.toLowerCase())
   );
-  return matched ? matched.title : SERVICE_OPTIONS[0];
+  return matched ? matched.title : catalog[0]?.title || 'Web Development';
 }
 
 export function ContactInquiryForm({ initialSubject = '' }) {
+  const { data: liveServices } = useFetch(serviceItemService.list, servicesCatalog);
+
+  const serviceOptions = useMemo(() => {
+    const titles = liveServices?.length
+      ? liveServices.map((s) => s.title).filter(Boolean)
+      : DEFAULT_SERVICE_TITLES;
+    return [...new Set([...titles, 'Full-Stack Project Collaboration', 'General Inquiry / Other'])];
+  }, [liveServices]);
+
   const mountedAtRef = useRef(null);
   const [form, setForm] = useState({
     name: '',
     email: '',
     subject: initialSubject,
-    service: resolveInitialService(initialSubject),
+    service: resolveInitialService(initialSubject, servicesCatalog),
     budget: '',
     message: '',
     website: '', // Honeypot field for bot filtering
@@ -99,7 +106,7 @@ export function ContactInquiryForm({ initialSubject = '' }) {
         name: '',
         email: '',
         subject: '',
-        service: SERVICE_OPTIONS[0],
+        service: serviceOptions[0],
         budget: '',
         message: '',
         website: '',
@@ -201,7 +208,7 @@ export function ContactInquiryForm({ initialSubject = '' }) {
             onChange={(e) => updateField('service', e.target.value)}
             className="w-full rounded-xl border border-zinc-700/80 bg-canvas px-4 py-2.5 text-sm text-white outline-none transition focus:border-brand focus:ring-1 focus:ring-brand/40"
           >
-            {SERVICE_OPTIONS.map((option) => (
+            {serviceOptions.map((option) => (
               <option key={option} value={option} className="bg-surface text-white">
                 {option}
               </option>

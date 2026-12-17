@@ -23,26 +23,123 @@ async function seed() {
   if ((await Project.countDocuments()) === 0) {
     await Project.insertMany([
       {
-        title: 'SeleXcode Commerce',
-        slug: 'selexcode-commerce',
-        summary: 'Full-stack e-commerce platform with Stripe checkout and real-time inventory.',
+        title: 'EvangadiForum',
+        slug: 'evangadiforum',
+        summary:
+          'A full-stack developer Q&A community platform enabling authenticated users to ask technical questions, post answers, and browse discussions.',
         description:
-          'Built with React, Express, and MongoDB featuring role-based admin controls, cart persistence, and webhook-driven order tracking.',
-        category: 'Full-Stack',
-        techStack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
+          'EvangadiForum is a full-stack community discussion platform built to connect developers for structured Q&A, problem solving, and peer knowledge sharing.',
+        category: 'Full-Stack Development',
+        primaryCategory: 'Full-Stack Development',
+        categories: ['Full-Stack Development', 'Web Development'],
+        projectType: 'Original Application',
+        status: 'Full-Stack Build',
+        previewTheme: 'forum',
+        techStack: ['React', 'Node.js', 'Express', 'MySQL', 'REST API'],
         featured: true,
         order: 1,
       },
       {
-        title: 'DevPulse Analytics',
-        slug: 'devpulse-analytics',
-        summary: 'Interactive developer telemetry dashboard for API latency and deployment health.',
+        title: 'AutoCoreGarage',
+        slug: 'autocoregarage',
+        summary:
+          'A full-stack automotive garage and service management application built to coordinate customer records, vehicle intake, service orders, and workflow status.',
         description:
-          'Responsive analytics workspace visualizing time-series metrics, alerting thresholds, and repository activity.',
-        category: 'Frontend',
-        techStack: ['React', 'Vite', 'Tailwind CSS', 'REST APIs'],
+          'AutoCoreGarage organizes customers, vehicles, service requests, and repair status tracking behind a structured Express API.',
+        category: 'Full-Stack Development',
+        primaryCategory: 'Full-Stack Development',
+        categories: ['Full-Stack Development', 'Web Development', 'Dashboard'],
+        projectType: 'Original Application',
+        status: 'Full-Stack Build',
+        previewTheme: 'garage',
+        techStack: ['React', 'Node.js', 'Express', 'MySQL', 'REST API'],
         featured: true,
         order: 2,
+      },
+      {
+        title: 'ChatGPT AI Web App',
+        slug: 'chatgpt-ai-web-app',
+        summary:
+          'An AI-powered conversational web application built to deliver prompt-based assistance through a clean chat interface and backend API integration.',
+        description:
+          'Connects a responsive React chat workspace to a Node.js and Express backend proxy for secure AI API requests.',
+        category: 'Full-Stack Development',
+        primaryCategory: 'Full-Stack Development',
+        categories: ['Full-Stack Development', 'Web Development', 'UI/UX Design'],
+        projectType: 'Original Application',
+        status: 'Full-Stack AI Build',
+        previewTheme: 'chatgpt',
+        techStack: ['React', 'Node.js', 'Express', 'REST API', 'JSON'],
+        featured: true,
+        order: 3,
+      },
+      {
+        title: 'Amazon E-commerce Build',
+        slug: 'amazon-website-concept',
+        summary:
+          'An e-commerce application inspired by modern online retail workflows, featuring product discovery, shopping cart management, and backend checkout integration.',
+        description:
+          'Full-stack e-commerce storefront exploring catalog browsing, persistent cart state, and backend-supported order workflows.',
+        category: 'E-commerce',
+        primaryCategory: 'E-commerce / Full-Stack Development',
+        categories: ['Full-Stack Development', 'Web Development', 'E-commerce'],
+        projectType: 'Full-Stack / Concept Build',
+        status: 'Full-Stack Build',
+        previewTheme: 'amazon',
+        techStack: ['React', 'Node.js', 'Express', 'REST API', 'CSS'],
+        featured: false,
+        order: 4,
+      },
+      {
+        title: 'Netflix Streaming Build',
+        slug: 'netflix-website-concept',
+        summary:
+          'An entertainment-platform build showcasing dynamic media discovery, responsive poster rows, and modern streaming-style interfaces.',
+        description:
+          'Dark-themed streaming interface practicing dynamic media API integration and responsive poster rows.',
+        category: 'Web Development',
+        primaryCategory: 'Frontend Development / Entertainment',
+        categories: ['Web Development', 'UI/UX Design', 'Creative Design'],
+        projectType: 'Concept / Media Build',
+        status: 'Frontend Build',
+        previewTheme: 'netflix',
+        techStack: ['React', 'JavaScript', 'CSS', 'REST API', 'JSON'],
+        featured: false,
+        order: 5,
+      },
+      {
+        title: 'Apple Website Concept',
+        slug: 'apple-website-concept',
+        summary:
+          'A concept redesign focused on minimalist design, elegant typography, product presentation, and polished user interfaces.',
+        description:
+          'Visual design and front-end layout exercise focused on generous negative space and editorial product presentation.',
+        category: 'UI/UX Design',
+        primaryCategory: 'Web Design / UI Development',
+        categories: ['Web Development', 'UI/UX Design', 'Creative Design'],
+        projectType: 'Concept Redesign',
+        status: 'UI Concept',
+        previewTheme: 'apple',
+        techStack: ['HTML', 'CSS', 'JavaScript', 'React'],
+        featured: false,
+        order: 6,
+      },
+      {
+        title: 'Analytics Dashboard',
+        slug: 'analytics-dashboard',
+        summary:
+          'A modern analytics dashboard concept focused on presenting information through organized layouts, visual metrics, and data-driven interfaces.',
+        description:
+          'Dark-mode operational dashboard interface designed to present KPI summaries, activity tables, and visual trend panels.',
+        category: 'Dashboard',
+        primaryCategory: 'Dashboard / Data Visualization',
+        categories: ['Dashboard', 'Web Development', 'UI/UX Design'],
+        projectType: 'Original Concept',
+        status: 'UI & Data Concept',
+        previewTheme: 'dashboard',
+        techStack: ['React', 'JavaScript', 'Tailwind CSS', 'JSON', 'REST API'],
+        featured: false,
+        order: 7,
       },
     ]);
     console.log('Seeded initial projects');
@@ -79,6 +176,11 @@ async function seed() {
       { name: 'Nginx', category: 'DevOps & Tools', level: 82, order: 27 },
       { name: 'Environment Configuration', category: 'DevOps & Tools', level: 90, order: 28 },
       { name: 'Monitoring', category: 'DevOps & Tools', level: 82, order: 29 },
+      { name: 'User Interface Design', category: 'UI/UX', level: 88, order: 30 },
+      { name: 'User Experience Design', category: 'UI/UX', level: 86, order: 31 },
+      { name: 'Responsive Layouts', category: 'UI/UX', level: 92, order: 32 },
+      { name: 'Wireframing', category: 'UI/UX', level: 85, order: 33 },
+      { name: 'Design Systems', category: 'UI/UX', level: 86, order: 34 },
     ]);
     console.log('Seeded initial skills');
   }
@@ -150,40 +252,85 @@ async function seed() {
         title: 'Web Development',
         description:
           'Responsive websites, frontend development, backend integration, and e-commerce applications.',
+        overview:
+          'From clean marketing sites to full-stack web applications, every build focuses on maintainable structure, responsive layouts, and dependable database-backed APIs.',
+        idealFor: 'Businesses, founders, and creators launching custom websites or web apps.',
         icon: 'code',
-        features: ['Responsive Websites', 'React & Next.js', 'Node.js & REST APIs'],
+        features: [
+          'Responsive Websites & Landing Pages',
+          'React & Next.js Frontend Architecture',
+          'Node.js, Express & NestJS APIs',
+          'E-commerce & Database Integration',
+        ],
+        featured: true,
         order: 1,
       },
       {
         title: 'UI/UX Design',
         description:
           'Modern interfaces, wireframes, prototypes, and user-centered digital experiences.',
+        overview:
+          'Designing intuitive digital interfaces where typography, hierarchy, and clear user flows make complex products straightforward to navigate.',
+        idealFor: 'Web applications, product concepts, and redesigns needing visual clarity.',
         icon: 'palette',
-        features: ['Wireframes', 'Prototypes', 'Design Systems'],
+        features: [
+          'Wireframes & User Flow Planning',
+          'Interactive Interface Prototypes',
+          'Component & Design Systems',
+          'Mobile-First & Accessible Layouts',
+        ],
+        featured: false,
         order: 2,
       },
       {
         title: 'Backend & API Engineering',
         description:
           'Scalable server-side logic, RESTful APIs, authentication, and AI or third-party integrations.',
+        overview:
+          'Architecting dependable backend services with clear validation, secure authentication, and structured endpoints that power web and mobile clients cleanly.',
+        idealFor: 'Web applications, SaaS platforms, and businesses needing custom API backends.',
         icon: 'api',
-        features: ['Node.js, Express & NestJS', 'REST APIs', 'JWT Authentication'],
+        features: [
+          'Node.js, Express & NestJS Services',
+          'REST API Design & Documentation',
+          'JWT Authentication & Role Guards',
+          'AI & Third-Party API Integration',
+        ],
+        featured: false,
         order: 3,
       },
       {
         title: 'Database Architecture & Management',
         description:
           'Relational and NoSQL schema design, data relationships, query optimization, and data integrity.',
+        overview:
+          'Structuring application data for speed, clarity, and consistency across both relational SQL databases and flexible document stores.',
+        idealFor: 'Data-driven apps, e-commerce platforms, and multi-entity management systems.',
         icon: 'database',
-        features: ['PostgreSQL & MySQL', 'MongoDB', 'Query Optimization'],
+        features: [
+          'PostgreSQL & MySQL Schema Design',
+          'MongoDB Document Modeling',
+          'Indexing & Query Optimization',
+          'Reliable Seed & Migration Workflows',
+        ],
+        featured: false,
         order: 4,
       },
       {
         title: 'DevOps & Deployment',
         description:
           'Application deployment, server configuration, Docker, CI/CD workflows, and hosting setup.',
+        overview:
+          'Preparing applications for reliable production delivery using containerized builds, automated deployment pipelines, reverse proxies, and environment configuration.',
+        idealFor: 'Teams and founders ready to take finished code smoothly into production.',
         icon: 'server',
-        features: ['Docker', 'CI/CD Workflows', 'Nginx & Hosting'],
+        features: [
+          'Docker Containerization',
+          'CI/CD & GitHub Actions Workflows',
+          'Linux & Nginx Server Configuration',
+          'Environment Setup & Monitoring',
+        ],
+        featured: false,
         order: 5,
       },
     ]);

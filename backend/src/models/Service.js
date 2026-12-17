@@ -12,6 +12,16 @@ const serviceSchema = new mongoose.Schema(
       required: [true, 'Service description is required'],
       trim: true,
     },
+    overview: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    idealFor: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     icon: {
       type: String,
       default: 'code',
@@ -20,6 +30,10 @@ const serviceSchema = new mongoose.Schema(
     features: {
       type: [String],
       default: [],
+    },
+    featured: {
+      type: Boolean,
+      default: false,
     },
     order: {
       type: Number,

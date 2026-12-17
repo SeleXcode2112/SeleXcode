@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Code2, Database, Palette, Server, ServerCog } from 'lucide-react';
+import { ArrowRight, Code2, Database, Layers, Palette, Server, ServerCog } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { TiltCard } from '../common/TiltCard';
 import { servicesCatalog } from '../../data/servicesData';
 import { ServiceCard } from '../services/ServiceCard';
 import { ServiceDetailModal } from '../services/ServiceDetailModal';
+import { useFetch } from '../../hooks/useFetch';
+import { serviceItemService } from '../../services/portfolioService';
+import { normalizeServices } from '../../utils/portfolioNormalizers';
 
 const COMPACT_ICONS = {
   code: Code2,
@@ -13,9 +16,12 @@ const COMPACT_ICONS = {
   api: Server,
   database: Database,
   server: ServerCog,
+  layers: Layers,
 };
 
 export function Services({ preview = false }) {
+  const { data: rawServices } = useFetch(serviceItemService.list, servicesCatalog);
+  const services = useMemo(() => normalizeServices(rawServices), [rawServices]);
   const [selectedService, setSelectedService] = useState(null);
 
   return (
@@ -47,7 +53,7 @@ export function Services({ preview = false }) {
 
         {preview ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {servicesCatalog.map((service) => {
+            {services.map((service) => {
               const Icon = COMPACT_ICONS[service.icon] || Code2;
               return (
                 <TiltCard
@@ -80,7 +86,7 @@ export function Services({ preview = false }) {
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
-            {servicesCatalog.map((service, idx) => (
+            {services.map((service, idx) => (
               <div key={service.id} className={idx < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
                 <ServiceCard service={service} onLearnMore={setSelectedService} />
               </div>

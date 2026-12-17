@@ -9,7 +9,7 @@ const skillSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ['Frontend', 'Backend', 'Database', 'DevOps & Tools', 'Other'],
+      enum: ['Frontend', 'Backend', 'Database', 'UI/UX', 'DevOps & Tools', 'Other'],
       default: 'Frontend',
     },
     level: {

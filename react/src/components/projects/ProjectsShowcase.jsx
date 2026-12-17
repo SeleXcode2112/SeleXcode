@@ -4,18 +4,34 @@ import { projectFilterCategories, projectsList } from '../../data/projectsData';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { ProjectCard } from './ProjectCard';
+import { useFetch } from '../../hooks/useFetch';
+import { projectService } from '../../services/projectService';
+import { normalizeProjects } from '../../utils/portfolioNormalizers';
 
 export function ProjectsShowcase() {
+  const { data: rawProjects } = useFetch(projectService.list, projectsList);
+  const allProjects = useMemo(() => normalizeProjects(rawProjects), [rawProjects]);
   const [activeCategory, setActiveCategory] = useState('All Projects');
   const [query, setQuery] = useState('');
+
+  const filterTabs = useMemo(() => {
+    const extra = new Set();
+    allProjects.forEach((p) => {
+      (p.categories || []).forEach((c) => {
+        if (c && !projectFilterCategories.includes(c)) extra.add(c);
+      });
+    });
+    return [...projectFilterCategories, ...extra];
+  }, [allProjects]);
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
 
-    return projectsList.filter((project) => {
+    return allProjects.filter((project) => {
       const matchesCategory =
         activeCategory === 'All Projects' ||
-        (project.categories || []).includes(activeCategory);
+        (project.categories || []).includes(activeCategory) ||
+        project.category === activeCategory;
 
       if (!matchesCategory) return false;
       if (!q) return true;
@@ -31,7 +47,7 @@ export function ProjectsShowcase() {
 
       return haystack.includes(q);
     });
-  }, [activeCategory, query]);
+  }, [allProjects, activeCategory, query]);
 
   function resetFilters() {
     setActiveCategory('All Projects');
@@ -70,7 +86,7 @@ export function ProjectsShowcase() {
           role="tablist"
           aria-label="Filter projects by category"
         >
-          {projectFilterCategories.map((category) => {
+          {filterTabs.map((category) => {
             const active = activeCategory === category;
             return (
               <button
