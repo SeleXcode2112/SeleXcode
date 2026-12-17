@@ -39,7 +39,7 @@ const FILTER_TABS = [
   { key: 'certification', label: 'Certifications' },
 ];
 
-export function Experience() {
+export function Experience({ preview = false }) {
   const { data: items } = useFetch(experienceService.list, fallbackExperience);
   const [activeFilter, setActiveFilter] = useState('all');
   const { pathname } = useLocation();
@@ -50,9 +50,10 @@ export function Experience() {
   );
 
   const visibleItems = useMemo(() => {
+    if (preview) return sortedItems.slice(0, 3);
     if (activeFilter === 'all') return sortedItems;
     return sortedItems.filter((item) => item.type === activeFilter);
-  }, [sortedItems, activeFilter]);
+  }, [sortedItems, activeFilter, preview]);
 
   return (
     <section
@@ -67,31 +68,33 @@ export function Experience() {
             subtitle="Academic Computer Science foundations at the University of Gondar paired with intensive full-stack training at Evangadi Tech and real-world builds."
           />
 
-          <div
-            className="mb-10 flex flex-wrap gap-2"
-            role="tablist"
-            aria-label="Filter timeline milestones"
-          >
-            {FILTER_TABS.map((tab) => {
-              const active = activeFilter === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveFilter(tab.key)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                    active
-                      ? 'bg-brand text-white shadow-md shadow-brand/25'
-                      : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-brand/50 hover:text-white'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          {!preview && (
+            <div
+              className="mb-10 flex flex-wrap gap-2"
+              role="tablist"
+              aria-label="Filter timeline milestones"
+            >
+              {FILTER_TABS.map((tab) => {
+                const active = activeFilter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveFilter(tab.key)}
+                    className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-brand text-white shadow-md shadow-brand/25'
+                        : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-brand/50 hover:text-white'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="grid gap-10 lg:grid-cols-12">
@@ -151,7 +154,7 @@ export function Experience() {
                           </p>
                         )}
 
-                        {item.highlights?.length > 0 && (
+                        {!preview && item.highlights?.length > 0 && (
                           <ul className="mt-4 space-y-2 border-t border-zinc-800/80 pt-4">
                             {item.highlights.map((point) => (
                               <li

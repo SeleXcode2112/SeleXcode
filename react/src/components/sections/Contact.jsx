@@ -5,7 +5,7 @@ import { ContactInfoCards } from '../contact/ContactInfoCards';
 import { ContactInquiryForm } from '../contact/ContactInquiryForm';
 import { siteConfig } from '../../data/siteConfig';
 
-export function Contact() {
+export function Contact({ preview = false }) {
   const { state, pathname } = useLocation();
   const initialSubject = state?.subject || '';
 
@@ -16,7 +16,7 @@ export function Contact() {
           <SectionHeading
             eyebrow="Get in Touch"
             title="Let's Work Together"
-            subtitle="Have a project, an idea, or an opportunity? Send a direct message below."
+            subtitle="Have a project, an idea, or an opportunity? Reach out directly or open the full inquiry form."
           />
           {pathname !== '/contact' && (
             <Link
@@ -31,32 +31,71 @@ export function Contact() {
 
         <ContactInfoCards />
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
-          <div className="space-y-4 rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-              Working With {siteConfig.ownerName}
-            </p>
-            <h3 className="text-lg font-bold text-white">Direct &amp; Dependable Collaboration</h3>
-            <p className="text-sm leading-relaxed text-muted">
-              Whether you need a full-stack web application, REST API architecture, UI/UX design,
-              or deployment support, share your requirements and I will follow up promptly.
-            </p>
-            <div className="border-t border-zinc-800/80 pt-4">
+        {preview ? (
+          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-brand/30 bg-surface p-8 sm:flex-row sm:items-center">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                Project Inquiry
+              </p>
+              <h3 className="mt-2 text-2xl font-bold text-white">
+                Every Great Project Starts With a Conversation.
+              </h3>
+              <p className="mt-2 text-sm text-muted">
+                Select a service, share your timeline or budget, and send your message directly on
+                the dedicated Contact page.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
+              >
+                <span>Open Inquiry Form</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
               <a
                 href={siteConfig.cvUrl}
                 download={siteConfig.cvFilename}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand/40 bg-canvas px-4 py-2.5 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-surface-hover hover:text-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-canvas px-5 py-3 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-white"
               >
                 <Download className="h-4 w-4 text-brand" />
-                <span>Download CV (PDF)</span>
+                <span>Download CV</span>
               </a>
             </div>
           </div>
+        ) : (
+          <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
+            <div className="space-y-4 rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                Working With {siteConfig.ownerName}
+              </p>
+              <h3 className="text-lg font-bold text-white">
+                Direct &amp; Dependable Collaboration
+              </h3>
+              <p className="text-sm leading-relaxed text-muted">
+                Whether you need a full-stack web application, REST API architecture, UI/UX design,
+                or deployment support, share your requirements and I will follow up promptly.
+              </p>
+              <div className="border-t border-zinc-800/80 pt-4">
+                <a
+                  href={siteConfig.cvUrl}
+                  download={siteConfig.cvFilename}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand/40 bg-canvas px-4 py-2.5 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-surface-hover hover:text-white"
+                >
+                  <Download className="h-4 w-4 text-brand" />
+                  <span>Download CV (PDF)</span>
+                </a>
+              </div>
+            </div>
 
-          <div className="lg:col-span-8">
-            <ContactInquiryForm key={initialSubject || 'default'} initialSubject={initialSubject} />
+            <div className="lg:col-span-8">
+              <ContactInquiryForm
+                key={initialSubject || 'default'}
+                initialSubject={initialSubject}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

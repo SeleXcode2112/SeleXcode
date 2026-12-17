@@ -15,13 +15,13 @@ export function HomePage() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Services />
+        <About preview />
+        <Skills preview />
+        <Projects preview />
+        <Experience preview />
+        <Services preview />
         <Testimonials />
-        <Contact />
+        <Contact preview />
       </main>
       <Footer />
     </div>

@@ -67,7 +67,7 @@ function SkillBadge({ skill, detailed = false }) {
   );
 }
 
-export function Skills() {
+export function Skills({ preview = false }) {
   const { data: skills } = useFetch(skillService.list, fallbackSkills);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -111,34 +111,40 @@ export function Skills() {
           <SectionHeading
             eyebrow="Technical Stack"
             title="Full-stack & DevOps capabilities"
-            subtitle="From pixel-clean browser interfaces and multi-database APIs to Linux servers, CI/CD pipelines, and production monitoring."
+            subtitle={
+              preview
+                ? 'Core technologies across frontend, backend, databases, and deployment—explore the full ecosystem on the Skills page.'
+                : 'From pixel-clean browser interfaces and multi-database APIs to Linux servers, CI/CD pipelines, and production monitoring.'
+            }
           />
 
-          <div
-            className="mb-10 flex flex-wrap gap-2"
-            role="tablist"
-            aria-label="Filter skills by category"
-          >
-            {filterTabs.map((tab) => {
-              const active = selectedCategory === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(tab.key)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-                    active
-                      ? 'bg-orange-500 text-white shadow-md shadow-orange-500/20'
-                      : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-orange-500/50 hover:text-white'
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          {!preview && (
+            <div
+              className="mb-10 flex flex-wrap gap-2"
+              role="tablist"
+              aria-label="Filter skills by category"
+            >
+              {filterTabs.map((tab) => {
+                const active = selectedCategory === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(tab.key)}
+                    className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-orange-500 text-white shadow-md shadow-orange-500/20'
+                        : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-orange-500/50 hover:text-white'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className={isSingleView ? 'space-y-6' : 'grid gap-6 md:grid-cols-2'}>
@@ -161,6 +167,14 @@ export function Skills() {
                     >
                       View all categories →
                     </button>
+                  ) : preview ? (
+                    <Link
+                      to="/skills"
+                      aria-label={`Explore ${category} on Skills page`}
+                      className="shrink-0 rounded-lg border border-zinc-800 bg-canvas p-1.5 text-zinc-400 transition hover:border-orange-500/50 hover:text-orange-400"
+                    >
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   ) : (
                     <button
                       type="button"
@@ -181,13 +195,21 @@ export function Skills() {
                     : 'mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3'
                 }
               >
-                {items.map((skill) => (
+                {(preview ? items.slice(0, 4) : items).map((skill) => (
                   <SkillBadge
                     key={skill._id || skill.name}
                     skill={skill}
                     detailed={isSingleView}
                   />
                 ))}
+                {preview && items.length > 4 && (
+                  <Link
+                    to="/skills"
+                    className="flex items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5 px-3 py-2.5 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-brand/10"
+                  >
+                    + more
+                  </Link>
+                )}
               </div>
             </div>
           ))}

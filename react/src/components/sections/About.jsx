@@ -11,7 +11,7 @@ const pillarIcons = {
   check: CheckCircle2,
 };
 
-export function About() {
+export function About({ preview = false }) {
   const { about } = siteConfig;
   const { pathname } = useLocation();
 
@@ -75,26 +75,28 @@ export function About() {
               <p className="text-zinc-400">{about.body}</p>
             </div>
 
-            {/* Client Trust Pillars */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {about.pillars.map((pillar) => {
-                const Icon = pillarIcons[pillar.icon] || Code2;
-                return (
-                  <div
-                    key={pillar.title}
-                    className="rounded-xl border border-zinc-800/90 bg-surface/90 p-5 transition hover:border-orange-500/45 hover:bg-surface-hover"
-                  >
-                    <div className="inline-flex rounded-lg border border-orange-500/25 bg-orange-500/10 p-2 text-orange-400">
-                      <Icon className="h-4 w-4" />
+            {/* Client Trust Pillars (full page only) */}
+            {!preview && (
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {about.pillars.map((pillar) => {
+                  const Icon = pillarIcons[pillar.icon] || Code2;
+                  return (
+                    <div
+                      key={pillar.title}
+                      className="rounded-xl border border-zinc-800/90 bg-surface/90 p-5 transition hover:border-orange-500/45 hover:bg-surface-hover"
+                    >
+                      <div className="inline-flex rounded-lg border border-orange-500/25 bg-orange-500/10 p-2 text-orange-400">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <h3 className="mt-3 text-sm font-semibold text-white">{pillar.title}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                        {pillar.description}
+                      </p>
                     </div>
-                    <h3 className="mt-3 text-sm font-semibold text-white">{pillar.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                      {pillar.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Core Stack Badges */}
             <div className="mt-8">
@@ -102,7 +104,7 @@ export function About() {
                 Daily Engineering Stack
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {about.stack.map((tech) => (
+                {(preview ? about.stack.slice(0, 6) : about.stack).map((tech) => (
                   <span
                     key={tech}
                     className="rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300"
@@ -110,6 +112,14 @@ export function About() {
                     {tech}
                   </span>
                 ))}
+                {preview && about.stack.length > 6 && (
+                  <Link
+                    to="/about"
+                    className="rounded-lg border border-brand/35 bg-brand/10 px-3 py-1.5 text-xs font-semibold text-orange-300 transition hover:border-brand"
+                  >
+                    + more on About
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -141,7 +151,7 @@ export function About() {
                   to="/about"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-orange-400"
                 >
-                  <span>Full About Page</span>
+                  <span>Read Full Story &amp; Approach</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               )}
