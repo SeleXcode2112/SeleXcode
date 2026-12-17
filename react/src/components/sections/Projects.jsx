@@ -9,7 +9,12 @@ export function Projects({ preview = false }) {
   const displayed = preview ? featured.slice(0, 2) : featured;
 
   return (
-    <section id="projects" className="border-t border-zinc-800/60 bg-canvas-alt py-24 sm:py-28">
+    <section
+      id="projects"
+      className={`border-t border-zinc-800/60 bg-canvas-alt ${
+        preview ? 'py-16 sm:py-20' : 'py-24 sm:py-28'
+      }`}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <SectionHeading
@@ -23,10 +28,10 @@ export function Projects({ preview = false }) {
           />
           <Link
             to="/projects"
-            className="cta-lead mb-10 inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800 bg-surface px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand sm:self-auto"
+            className="cta-lead mb-10 inline-flex items-center gap-2 self-start rounded-xl bg-brand px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-bright sm:self-auto"
           >
             <span>Explore All Projects ({projectsList.length})</span>
-            <ArrowRight className="cta-lead-arrow h-3.5 w-3.5 text-brand" />
+            <ArrowRight className="cta-lead-arrow h-3.5 w-3.5" />
           </Link>
         </div>
 

@@ -31,17 +31,19 @@ const CATEGORY_META = {
   },
 };
 
-function CategoryHeader({ category, meta, action }) {
+function CategoryHeader({ category, meta, action, compact = false }) {
   const Icon = meta.icon;
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="flex items-start gap-3.5">
-        <div className="rounded-xl border border-orange-500/25 bg-orange-500/10 p-2.5 text-orange-400">
+      <div className="flex items-start gap-3">
+        <div className="rounded-xl border border-orange-500/25 bg-orange-500/10 p-2 text-orange-400">
           <Icon className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="text-lg font-bold text-white">{category}</h3>
-          <p className="mt-1 text-xs leading-relaxed text-zinc-400">{meta.description}</p>
+          <h3 className="text-base font-bold text-white sm:text-lg">{category}</h3>
+          {!compact && (
+            <p className="mt-1 text-xs leading-relaxed text-zinc-400">{meta.description}</p>
+          )}
         </div>
       </div>
       {action}
@@ -104,7 +106,9 @@ export function Skills({ preview = false }) {
   return (
     <section
       id="skills"
-      className="border-t border-zinc-800/60 bg-canvas py-24 sm:py-28"
+      className={`border-t border-zinc-800/60 bg-canvas ${
+        preview ? 'py-16 sm:py-20' : 'py-24 sm:py-28'
+      }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -158,6 +162,7 @@ export function Skills({ preview = false }) {
               <CategoryHeader
                 category={category}
                 meta={meta}
+                compact={preview}
                 action={
                   isSingleView ? (
                     <button
@@ -192,20 +197,22 @@ export function Skills({ preview = false }) {
                 className={
                   isSingleView
                     ? 'mt-6 grid gap-3 border-t border-zinc-800/80 pt-6 sm:grid-cols-2 lg:grid-cols-3'
-                    : 'mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3'
+                    : preview
+                      ? 'mt-4 grid grid-cols-2 gap-2'
+                      : 'mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3'
                 }
               >
-                {(preview ? items.slice(0, 4) : items).map((skill) => (
+                {(preview ? items.slice(0, 3) : items).map((skill) => (
                   <SkillBadge
                     key={skill._id || skill.name}
                     skill={skill}
                     detailed={isSingleView}
                   />
                 ))}
-                {preview && items.length > 4 && (
+                {preview && items.length > 3 && (
                   <Link
                     to="/skills"
-                    className="flex items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5 px-3 py-2.5 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-brand/10"
+                    className="flex items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5 px-3 py-2 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-brand/10"
                   >
                     + more
                   </Link>
@@ -218,10 +225,10 @@ export function Skills({ preview = false }) {
         <div className="mt-10 flex justify-center">
           <Link
             to="/skills"
-            className="cta-lead inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-surface px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand"
+            className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-bright"
           >
             <span>Explore Full Skills &amp; Ecosystem Page</span>
-            <ArrowRight className="cta-lead-arrow h-4 w-4 text-brand" />
+            <ArrowRight className="cta-lead-arrow h-4 w-4" />
           </Link>
         </div>
       </div>

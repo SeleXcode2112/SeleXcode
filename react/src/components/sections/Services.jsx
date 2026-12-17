@@ -18,7 +18,12 @@ export function Services({ preview = false }) {
   const [selectedService, setSelectedService] = useState(null);
 
   return (
-    <section id="services" className="border-t border-zinc-800/60 bg-canvas-alt py-24 sm:py-28">
+    <section
+      id="services"
+      className={`border-t border-zinc-800/60 bg-canvas-alt ${
+        preview ? 'py-16 sm:py-20' : 'py-24 sm:py-28'
+      }`}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <SectionHeading
@@ -32,10 +37,10 @@ export function Services({ preview = false }) {
           />
           <Link
             to="/services"
-            className="cta-lead mb-10 inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800 bg-surface px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand sm:self-auto"
+            className="cta-lead mb-10 inline-flex items-center gap-2 self-start rounded-xl bg-brand px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-bright sm:self-auto"
           >
             <span>Explore Services &amp; Process</span>
-            <ArrowRight className="cta-lead-arrow h-3.5 w-3.5 text-brand" />
+            <ArrowRight className="cta-lead-arrow h-3.5 w-3.5" />
           </Link>
         </div>
 
@@ -47,26 +52,22 @@ export function Services({ preview = false }) {
                 <Link
                   key={service.id}
                   to="/services"
-                  className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-surface p-6 transition hover:-translate-y-0.5 hover:border-brand/50 hover:bg-surface-hover"
+                  className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-surface p-5 transition hover:-translate-y-0.5 hover:border-brand/50 hover:bg-surface-hover"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <div className="rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand">
-                        <Icon className="h-5 w-5" />
+                      <div className="rounded-xl border border-brand/30 bg-brand/10 p-2 text-brand">
+                        <Icon className="h-4 w-4" />
                       </div>
                       <span className="text-xs font-bold tracking-widest text-brand">
                         {service.number}
                       </span>
                     </div>
-                    <h3 className="mt-4 text-lg font-bold text-white">{service.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                    <h3 className="mt-3.5 text-base font-bold text-white">{service.title}</h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
                       {service.shortDescription}
                     </p>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition group-hover:text-orange-400">
-                    <span>View Deliverables</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
                 </Link>
               );
             })}
