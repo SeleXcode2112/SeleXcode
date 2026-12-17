@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, Code2, MapPin, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Code2, Download, MapPin, ShieldCheck, Zap } from 'lucide-react';
 import profileImg from '../../assets/profile.png';
 import { siteConfig } from '../../data/siteConfig';
 import { SectionHeading } from '../common/SectionHeading';
@@ -37,8 +37,10 @@ export function About() {
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-800/90 bg-canvas/85 px-4 py-3 backdrop-blur-md">
                   <div>
-                    <p className="text-sm font-bold text-white">{siteConfig.brand}</p>
-                    <p className="text-xs text-orange-400">{siteConfig.role}</p>
+                    <p className="text-sm font-bold text-white">{siteConfig.ownerName}</p>
+                    <p className="text-xs text-orange-400">
+                      {siteConfig.brand} · {siteConfig.role}
+                    </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-surface px-2.5 py-1 text-[11px] font-medium text-zinc-300">
                     <MapPin className="h-3 w-3 text-orange-400" />
@@ -123,6 +125,14 @@ export function About() {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-orange-500/60 hover:text-white"
               >
                 Explore Selected Work
+              </a>
+              <a
+                href={siteConfig.cvUrl}
+                download={siteConfig.cvFilename}
+                className="inline-flex items-center gap-2 rounded-lg border border-brand/40 bg-surface px-5 py-2.5 text-sm font-semibold text-orange-300 transition hover:border-brand hover:bg-surface-hover hover:text-white"
+              >
+                <Download className="h-4 w-4 text-brand" />
+                <span>Download CV</span>
               </a>
             </div>
           </div>

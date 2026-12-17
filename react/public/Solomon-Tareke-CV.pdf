@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1981 >>
+stream
+BT
+/F2 22 Tf 50 745 Td (SOLOMON TAREKE) Tj
+/F1 10.5 Tf 0 -18 Td (Full-Stack Software Engineer  |  SeleXcode  |  Remote - Worldwide) Tj
+0 -15 Td (GitHub: github.com/SeleXcode2112   |   LinkedIn: linkedin.com/in/selexcode2112) Tj
+ET
+0.92 0.35 0.05 RG 1.5 w 50 700 m 562 700 l S
+BT
+0 0 0 rg
+/F2 12 Tf 50 676 Td (SUMMARY) Tj
+/F1 10 Tf 0 -16 Td (Computer Science undergraduate \(3rd Year, University of Gondar\) and Evangadi Tech certified) Tj
+0 -14 Td (Full-Stack Web Developer building responsive React/Next.js interfaces, Node.js/Express/NestJS) Tj
+0 -14 Td (REST APIs, PostgreSQL/MongoDB/MySQL databases, and Docker/Linux/CI-CD deployments.) Tj
+/F2 12 Tf 0 -28 Td (EDUCATION & CERTIFICATIONS) Tj
+/F2 10.5 Tf 0 -16 Td (University of Gondar - B.Sc. in Computer Science \(3rd Year\)) Tj
+/F1 10 Tf 0 -14 Td (Undergraduate coursework in algorithms, data structures, databases, and software engineering.) Tj
+/F2 10.5 Tf 0 -18 Td (Evangadi Tech - AI-Powered Full-Stack Web App Development \(6 Months\)) Tj
+/F1 10 Tf 0 -14 Td (Verified Credential: Evangadi Certificate. Built full-stack web apps and REST APIs.) Tj
+/F2 12 Tf 0 -28 Td (SELECTED FULL-STACK PROJECTS) Tj
+/F1 10 Tf 0 -16 Td (- EvangadiForum: Full-stack Q&A developer community platform with authentication & REST APIs.) Tj
+0 -14 Td (- AutoCoreGarage: Full-stack automotive service and garage management web application.) Tj
+0 -14 Td (- ChatGPT AI Web App: AI-powered conversational web application with full-stack integration.) Tj
+0 -14 Td (- Amazon & Netflix Builds: E-commerce and media streaming full-stack web applications.) Tj
+/F2 12 Tf 0 -28 Td (TECHNICAL SKILLS) Tj
+/F1 10 Tf 0 -16 Td (Frontend: HTML, CSS, Bootstrap, Tailwind CSS, JavaScript, React, Next.js, JSX, jQuery, JSON) Tj
+0 -14 Td (Backend: Node.js, Express, NestJS, REST API, API, PHP, Java) Tj
+0 -14 Td (Databases: PostgreSQL, MongoDB, MySQL) Tj
+0 -14 Td (DevOps & Cloud: Git & GitHub, Linux, Docker, CI/CD Pipelines, GitHub Actions, Nginx, Monitoring) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2429
+%%EOF

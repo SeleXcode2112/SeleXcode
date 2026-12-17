@@ -160,8 +160,8 @@ export const workingApproachStrengths = [
     description:
       'Combining visual design sensibility with interactive engineering so interfaces feel intentional and memorable.',
     icon: 'sparkles',
-    linkLabel: 'Explore E-commerce App',
-    to: '/projects/ecommerce-application',
+    linkLabel: 'Explore EvangadiForum',
+    to: '/projects/evangadiforum',
   },
   {
     title: 'Critical Thinking',

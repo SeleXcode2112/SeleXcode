@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, Mail } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.png';
 import { siteConfig } from '../../data/siteConfig';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
@@ -36,7 +36,7 @@ export function Hero() {
           </div>
 
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-orange-400">
-            {siteConfig.role} · {siteConfig.tagline}
+            {siteConfig.ownerName} · {siteConfig.role} · {siteConfig.tagline}
           </p>
 
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
@@ -64,6 +64,14 @@ export function Hero() {
               className="rounded-lg border border-zinc-700/80 bg-canvas/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-orange-500/60 hover:text-white"
             >
               Get in Touch
+            </a>
+            <a
+              href={siteConfig.cvUrl}
+              download={siteConfig.cvFilename}
+              className="inline-flex items-center gap-2 rounded-lg border border-brand/40 bg-surface/80 px-5 py-3 text-sm font-semibold text-orange-300 backdrop-blur-sm transition hover:border-brand hover:bg-surface-hover hover:text-white"
+            >
+              <Download className="h-4 w-4 text-brand" />
+              <span>Download CV</span>
             </a>
           </div>
 

@@ -23,9 +23,95 @@ const THEME_ACCENTS = {
     bar: 'from-orange-500/30 via-amber-400/15 to-transparent',
     pill: 'bg-orange-500/20 text-orange-300 border-orange-400/35',
   },
+  forum: {
+    bar: 'from-brand/35 via-amber-500/15 to-transparent',
+    pill: 'bg-brand/20 text-orange-300 border-brand/35',
+  },
+  garage: {
+    bar: 'from-orange-600/35 via-zinc-700/20 to-transparent',
+    pill: 'bg-orange-500/20 text-orange-300 border-orange-400/35',
+  },
+  chatgpt: {
+    bar: 'from-emerald-500/25 via-brand/15 to-transparent',
+    pill: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+  },
 };
 
 function WireframeScene({ theme }) {
+  if (theme === 'forum') {
+    return (
+      <div className="flex h-full flex-col justify-between gap-2.5 p-4">
+        <div className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-900/85 px-3 py-2">
+          <div className="h-2 w-20 rounded bg-brand/80" />
+          <div className="h-4 w-16 rounded bg-brand/60" />
+        </div>
+        <div className="space-y-2">
+          {[1, 2, 3].map((row) => (
+            <div
+              key={row}
+              className="flex items-center justify-between rounded-lg border border-zinc-800/90 bg-zinc-900/80 px-3 py-2.5"
+            >
+              <div className="space-y-1.5">
+                <div className="h-2 w-36 rounded bg-zinc-200/75" />
+                <div className="h-1.5 w-24 rounded bg-zinc-500/60" />
+              </div>
+              <div className="h-5 w-10 rounded-md border border-brand/30 bg-brand/15" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (theme === 'garage') {
+    return (
+      <div className="flex h-full flex-col justify-between gap-2.5 p-4">
+        <div className="grid grid-cols-3 gap-2">
+          {[1, 2, 3].map((slot) => (
+            <div key={slot} className="rounded-lg border border-zinc-800 bg-zinc-900/90 p-2">
+              <div className="h-2 w-10 rounded bg-brand/75" />
+              <div className="mt-2 h-1.5 w-14 rounded bg-zinc-500/60" />
+            </div>
+          ))}
+        </div>
+        <div className="grid flex-1 grid-cols-2 gap-2">
+          {[1, 2].map((card) => (
+            <div
+              key={card}
+              className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900/80 p-3"
+            >
+              <div className="h-10 rounded-lg bg-zinc-800/90" />
+              <div className="mt-2 flex items-center justify-between">
+                <div className="h-2 w-14 rounded bg-zinc-400/60" />
+                <div className="h-3 w-8 rounded bg-brand/70" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (theme === 'chatgpt') {
+    return (
+      <div className="grid h-full grid-cols-12 gap-2.5 p-4">
+        <div className="col-span-4 space-y-2 rounded-lg border border-zinc-800 bg-zinc-900/75 p-2.5">
+          <div className="h-4 w-full rounded bg-brand/40" />
+          <div className="h-2 w-4/5 rounded bg-zinc-700" />
+          <div className="h-2 w-3/4 rounded bg-zinc-700" />
+          <div className="h-2 w-5/6 rounded bg-zinc-800" />
+        </div>
+        <div className="col-span-8 flex flex-col justify-between rounded-lg border border-zinc-800 bg-zinc-900/65 p-3">
+          <div className="space-y-2">
+            <div className="ml-auto h-5 w-3/4 rounded-lg bg-brand/25" />
+            <div className="h-8 w-5/6 rounded-lg border border-zinc-800 bg-zinc-950/80" />
+          </div>
+          <div className="h-5 w-full rounded-lg border border-zinc-700/80 bg-zinc-950" />
+        </div>
+      </div>
+    );
+  }
+
   if (theme === 'apple') {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-2.5 px-6 text-center">

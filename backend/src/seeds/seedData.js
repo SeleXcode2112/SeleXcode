@@ -88,23 +88,58 @@ async function seed() {
     await Experience.insertMany([
       {
         type: 'work',
-        role: 'Full-Stack Software Engineer',
-        organization: 'SeleXcode Studio',
-        location: 'Remote',
-        period: '2024 – Present',
-        description: 'Designing and shipping responsive web applications and REST APIs for clients.',
-        highlights: ['Built MERN applications end-to-end', 'Designed accessible Tailwind UIs'],
+        role: 'Full-Stack Software Engineer (Project-Based)',
+        organization: 'SeleXcode',
+        location: 'Remote · Worldwide',
+        period: 'Present',
+        description:
+          'Building end-to-end full-stack web applications and responsive UIs from database modeling to API integration and deployment.',
+        highlights: [
+          'Built full-stack platforms including EvangadiForum, AutoCoreGarage, and AI-powered ChatGPT web integrations',
+          'Engineered e-commerce and media web apps (Amazon & Netflix builds) with modular React and Node.js architectures',
+        ],
         order: 1,
       },
       {
         type: 'education',
-        role: 'Full-Stack Web Development',
+        role: 'AI-Powered Full-Stack Web App Development (6 Months)',
         organization: 'Evangadi Tech',
-        location: 'Online',
-        period: '2023 – 2024',
-        description: 'Intensive full-stack engineering training covering React, Node.js, and databases.',
-        highlights: ['Capstone full-stack builds', 'Team agile workflows'],
+        location: 'Intensive Bootcamp',
+        period: '6-Month Program',
+        description:
+          'Intensive hands-on engineering training covering frontend development, Node.js/Express REST APIs, relational/NoSQL databases, and AI-powered web workflows.',
+        highlights: [
+          'Completed end-to-end full-stack web application projects',
+          'Earned verified Evangadi Certificate upon completion',
+        ],
         order: 2,
+      },
+      {
+        type: 'education',
+        role: 'B.Sc. in Computer Science (3rd Year)',
+        organization: 'University of Gondar',
+        location: 'Gondar, Ethiopia',
+        period: '3rd Year · In Progress',
+        description:
+          'Undergraduate Computer Science studies building strong foundations in algorithms, data structures, database systems, and software engineering.',
+        highlights: [
+          'Core CS theory paired with practical full-stack software development',
+          'Database design, operating systems, and software architecture coursework',
+        ],
+        order: 3,
+      },
+      {
+        type: 'certification',
+        role: 'Evangadi Certificate — Full-Stack Web App Development',
+        organization: 'Evangadi Tech',
+        location: 'Verified Credential',
+        period: 'Verified',
+        description:
+          'Verified completion credential for the 6-month AI-powered Full-Stack Web App Development program.',
+        highlights: [
+          'Validated practical proficiency across React, Node.js, REST APIs, and databases',
+        ],
+        order: 4,
       },
     ]);
     console.log('Seeded initial experience');

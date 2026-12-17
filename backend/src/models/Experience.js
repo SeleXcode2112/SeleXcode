@@ -4,7 +4,7 @@ const experienceSchema = new mongoose.Schema(
   {
     type: {
       type: String,
-      enum: ['work', 'education'],
+      enum: ['work', 'education', 'certification'],
       default: 'work',
     },
     role: {

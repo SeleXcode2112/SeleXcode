@@ -1,19 +1,22 @@
 export const siteConfig = {
+  ownerName: 'Solomon Tareke',
   brand: 'SeleXcode',
   tagline: 'Build · Innovate · Grow',
   role: 'Full-Stack Software Engineer',
   availability: 'Available for full-time & freelance projects',
   email: 'hello@selexcode.dev',
   location: 'Remote · Worldwide',
+  cvUrl: '/Solomon-Tareke-CV.pdf',
+  cvFilename: 'Solomon-Tareke-CV.pdf',
   socials: {
-    github: 'https://github.com/selexcode',
-    linkedin: 'https://linkedin.com/in/selexcode',
+    github: 'https://github.com/SeleXcode2112',
+    linkedin: 'https://www.linkedin.com/in/selexcode2112',
   },
   about: {
-    eyebrow: 'About SeleXcode',
+    eyebrow: 'About Solomon Tareke',
     title: 'Build apps. Solve problems. Make impact.',
-    lead: 'I am a Full-Stack Software Engineer dedicated to building fast, maintainable web applications that solve real business problems—not just prototypes.',
-    body: 'Every project I take on at SeleXcode is engineered with deliberate attention to structure, security, and user experience. From designing clean MongoDB schemas and resilient Express APIs to crafting responsive React and Tailwind CSS interfaces, I focus on writing code your team can trust and scale.',
+    lead: 'I am Solomon Tareke, a Computer Science student at the University of Gondar and Full-Stack Software Engineer behind SeleXcode—dedicated to building fast, maintainable web applications that solve real problems.',
+    body: 'Trained through Evangadi Tech’s 6-month AI-powered Full-Stack Web App Development program and backed by hands-on builds like EvangadiForum and AutoCoreGarage, I engineer clean SQL/NoSQL schemas, resilient Node.js & NestJS APIs, and responsive React & Next.js interfaces.',
     highlights: [
       { value: 'MERN', label: 'Core Full-Stack Architecture' },
       { value: 'End-to-End', label: 'UI, API, Database & Auth' },

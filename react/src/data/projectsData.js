@@ -10,61 +10,271 @@ export const projectFilterCategories = [
 
 export const projectsList = [
   {
+    _id: 'evangadiforum',
+    slug: 'evangadiforum',
+    number: '01',
+    title: 'EvangadiForum',
+    projectType: 'Original Application',
+    status: 'Full-Stack Build',
+    featured: true,
+    primaryCategory: 'Full-Stack Development',
+    categories: ['Full-Stack Development', 'Web Development'],
+    summary:
+      'A full-stack developer Q&A community platform enabling authenticated users to ask technical questions, post answers, and browse discussions.',
+    techStack: ['React', 'Node.js', 'Express', 'MySQL', 'REST API'],
+    previewTheme: 'forum',
+    imageUrl: '',
+    liveUrl: '',
+    repoUrl: '',
+    caseStudy: {
+      intro:
+        'EvangadiForum is a full-stack community discussion platform built to connect developers for structured Q&A, problem solving, and peer knowledge sharing.',
+      objectives: {
+        problem:
+          'Learners and developers need an organized, searchable space to ask technical questions and receive structured answers from peers.',
+        purpose:
+          'Implement end-to-end authentication, relational database modeling, and responsive Q&A discussion threads.',
+        targetUsers:
+          'Students and developers collaborating on coding questions and technical troubleshooting.',
+      },
+      features: [
+        'User registration and JWT-based authentication flow',
+        'Create, list, and inspect detailed technical questions and answers',
+        'Relational SQL data modeling linking users, questions, and replies',
+        'Responsive React UI with protected routes and clean validation feedback',
+      ],
+      process: [
+        {
+          stage: 'Planning',
+          detail: 'Designed relational schema for users, questions, and answer threads.',
+        },
+        {
+          stage: 'UI/UX Design',
+          detail: 'Created scannable discussion feed cards and clean question/answer forms.',
+        },
+        {
+          stage: 'Implementation',
+          detail: 'Built Express REST endpoints connected to MySQL and a modular React frontend.',
+        },
+        {
+          stage: 'Testing & Improvements',
+          detail: 'Verified auth guards, input validation, and responsive screen behavior.',
+        },
+      ],
+      gallery: [
+        {
+          id: 'desktop-forum',
+          title: 'Community Question Feed',
+          viewport: 'Desktop View',
+          caption: 'Authenticated discussion listing with quick question creation.',
+          variant: 'desktop',
+        },
+        {
+          id: 'mobile-forum',
+          title: 'Mobile Discussion Thread',
+          viewport: 'Mobile View',
+          caption: 'Readable question & answer flow tailored for mobile screens.',
+          variant: 'mobile',
+        },
+      ],
+    },
+  },
+  {
+    _id: 'autocoregarage',
+    slug: 'autocoregarage',
+    number: '02',
+    title: 'AutoCoreGarage',
+    projectType: 'Original Application',
+    status: 'Full-Stack Build',
+    featured: true,
+    primaryCategory: 'Full-Stack Development',
+    categories: ['Full-Stack Development', 'Web Development', 'Dashboard'],
+    summary:
+      'A full-stack automotive garage and service management application built to coordinate customer records, vehicle intake, service orders, and workflow status.',
+    techStack: ['React', 'Node.js', 'Express', 'MySQL', 'REST API'],
+    previewTheme: 'garage',
+    imageUrl: '',
+    liveUrl: '',
+    repoUrl: '',
+    caseStudy: {
+      intro:
+        'AutoCoreGarage is a full-stack automotive workshop management application designed to organize customers, vehicles, service requests, and repair status tracking.',
+      objectives: {
+        problem:
+          'Automotive workshops struggle when customer vehicles, service orders, and repair progress are tracked manually.',
+        purpose:
+          'Provide a unified full-stack management interface backed by structured database relationships and role-aware operations.',
+        targetUsers:
+          'Garage managers, mechanics, and service reception teams managing daily vehicle jobs.',
+      },
+      features: [
+        'Customer and vehicle registration tied to service order records',
+        'Service status tracking across intake, repair, and completion stages',
+        'Structured Express REST API with relational database persistence',
+        'Responsive workspace dashboard for managing orders and service items',
+      ],
+      process: [
+        {
+          stage: 'Planning',
+          detail: 'Modeled relationships between customers, vehicles, employees, and service orders.',
+        },
+        {
+          stage: 'UI/UX Design',
+          detail: 'Organized operational views so active repair jobs and actions stay clear.',
+        },
+        {
+          stage: 'Implementation',
+          detail: 'Connected React service management views to Express and SQL endpoints.',
+        },
+        {
+          stage: 'Testing & Improvements',
+          detail: 'Validated form workflows, order state updates, and responsive tables.',
+        },
+      ],
+      gallery: [
+        {
+          id: 'desktop-garage',
+          title: 'Service Order Management',
+          viewport: 'Desktop View',
+          caption: 'Overview of customer vehicles, service tasks, and repair stages.',
+          variant: 'desktop',
+        },
+        {
+          id: 'mobile-garage',
+          title: 'Mobile Workshop View',
+          viewport: 'Mobile View',
+          caption: 'Compact service status cards accessible on tablet and mobile.',
+          variant: 'mobile',
+        },
+      ],
+    },
+  },
+  {
+    _id: 'chatgpt-ai-web-app',
+    slug: 'chatgpt-ai-web-app',
+    number: '03',
+    title: 'ChatGPT AI Web App',
+    projectType: 'Original Application',
+    status: 'Full-Stack AI Build',
+    featured: true,
+    primaryCategory: 'Full-Stack Development',
+    categories: ['Full-Stack Development', 'Web Development', 'UI/UX Design'],
+    summary:
+      'An AI-powered conversational web application built to deliver prompt-based assistance through a clean chat interface and backend API integration.',
+    techStack: ['React', 'Node.js', 'Express', 'REST API', 'JSON'],
+    previewTheme: 'chatgpt',
+    imageUrl: '',
+    liveUrl: '',
+    repoUrl: '',
+    caseStudy: {
+      intro:
+        'A full-stack conversational AI web interface connecting a responsive React chat workspace to a Node.js & Express backend proxy for secure AI API requests.',
+      objectives: {
+        problem:
+          'Integrating AI models directly in the browser exposes API keys and lacks structured conversation state management.',
+        purpose:
+          'Route AI prompt requests safely through a backend API while delivering a smooth, readable chat experience.',
+        targetUsers:
+          'Users seeking fast, focused conversational AI assistance on desktop and mobile.',
+      },
+      features: [
+        'Clean conversational prompt & response UI with message history',
+        'Backend Express API layer securing environment keys and handling requests',
+        'Structured JSON payload validation and loading/error state feedback',
+        'Responsive sidebar and mobile-friendly chat composer',
+      ],
+      process: [
+        {
+          stage: 'Planning',
+          detail: 'Separated frontend chat state from server-side AI API key handling.',
+        },
+        {
+          stage: 'UI/UX Design',
+          detail: 'Focused on readable message typography, contrast, and clean input focus.',
+        },
+        {
+          stage: 'Implementation',
+          detail: 'Built React chat components backed by an Express REST endpoint.',
+        },
+        {
+          stage: 'Testing & Improvements',
+          detail: 'Tested loading states, empty-input guards, and error recovery.',
+        },
+      ],
+      gallery: [
+        {
+          id: 'desktop-chatgpt',
+          title: 'Conversational AI Workspace',
+          viewport: 'Desktop View',
+          caption: 'Sidebar navigation paired with clean prompt-and-response chat thread.',
+          variant: 'desktop',
+        },
+        {
+          id: 'mobile-chatgpt',
+          title: 'Mobile Chat Interface',
+          viewport: 'Mobile View',
+          caption: 'Focused mobile thread layout and sticky message composer.',
+          variant: 'mobile',
+        },
+      ],
+    },
+  },
+  {
     _id: 'amazon-website-concept',
     slug: 'amazon-website-concept',
-    number: '01',
-    title: 'Amazon Website Concept',
-    projectType: 'Concept Redesign',
-    status: 'UI Concept',
-    featured: true,
-    primaryCategory: 'E-commerce / Web Development',
-    categories: ['Web Development', 'E-commerce', 'UI/UX Design'],
+    number: '04',
+    title: 'Amazon E-commerce Build',
+    projectType: 'Full-Stack / Concept Build',
+    status: 'Full-Stack Build',
+    featured: false,
+    primaryCategory: 'E-commerce / Full-Stack Development',
+    categories: ['Full-Stack Development', 'Web Development', 'E-commerce'],
     summary:
-      'A concept project inspired by modern e-commerce experiences, focusing on product discovery, shopping interfaces, and responsive layouts.',
-    techStack: ['HTML', 'CSS', 'JavaScript', 'React'],
+      'An e-commerce application inspired by modern online retail workflows, featuring product discovery, shopping cart management, and backend checkout integration.',
+    techStack: ['React', 'Node.js', 'Express', 'REST API', 'CSS'],
     previewTheme: 'amazon',
     imageUrl: '',
     liveUrl: '',
     repoUrl: '',
     caseStudy: {
       intro:
-        'An independent front-end concept study exploring how dense product catalogs, navigation bars, and shopping card grids can stay scannable across desktop and mobile viewports.',
+        'A full-stack e-commerce build exploring product catalog browsing, persistent cart state, and backend-supported order workflows.',
       objectives: {
         problem:
-          'Large retail storefronts often overwhelm visitors with cluttered navigation, inconsistent card spacing, and hard-to-scan product metadata.',
+          'Online retail platforms require coordinated state across product listings, shopping carts, and order totals.',
         purpose:
-          'Practice structuring clear visual hierarchy, category browsing, and responsive product grids in a concept interface.',
+          'Implement an end-to-end storefront workflow connecting React cart state to backend APIs.',
         targetUsers:
-          'Online shoppers comparing products quickly across desktop, tablet, and mobile screens.',
+          'Shoppers browsing items, adjusting cart quantities, and completing checkout steps.',
       },
       features: [
-        'Multi-column responsive product grid with structured pricing and rating layout',
-        'Category navigation strip and prominent search bar layout',
-        'Product showcase cards designed for clear visual hierarchy',
-        'Concept cart preview state for browsing interactions',
+        'Product catalog grid with item details and category browsing',
+        'Interactive shopping cart state for adding, updating, and removing items',
+        'Backend API integration supporting order and checkout workflows',
+        'Responsive storefront layout adapting across desktop and mobile',
       ],
       process: [
         {
           stage: 'Planning',
-          detail: 'Mapped key e-commerce browsing flows from storefront landing to product grid.',
+          detail: 'Mapped shopping flow from product catalog through cart summary and checkout.',
         },
         {
           stage: 'UI/UX Design',
-          detail: 'Defined card proportions, contrast hierarchy, and responsive breakpoints.',
+          detail: 'Structured clear pricing, action buttons, and cart item summaries.',
         },
         {
           stage: 'Implementation',
-          detail: 'Built modular React components with reusable layout grids and clean CSS.',
+          detail: 'Built modular React storefront components connected to Node.js endpoints.',
         },
         {
           stage: 'Testing & Improvements',
-          detail: 'Verified layout wrapping and readability across smaller mobile widths.',
+          detail: 'Verified cart state updates and responsive product card alignment.',
         },
       ],
       gallery: [
         {
           id: 'desktop-storefront',
-          title: 'Desktop Storefront Concept',
+          title: 'Desktop Storefront View',
           viewport: 'Desktop View',
           caption: 'Hero showcase banner paired with structured product discovery cards.',
           variant: 'desktop',
@@ -80,13 +290,83 @@ export const projectsList = [
     },
   },
   {
+    _id: 'netflix-website-concept',
+    slug: 'netflix-website-concept',
+    number: '05',
+    title: 'Netflix Streaming Build',
+    projectType: 'Concept / Media Build',
+    status: 'Frontend Build',
+    featured: false,
+    primaryCategory: 'Frontend Development / Entertainment',
+    categories: ['Web Development', 'UI/UX Design', 'Creative Design'],
+    summary:
+      'An entertainment-platform build showcasing dynamic media discovery, responsive poster rows, and modern streaming-style interfaces.',
+    techStack: ['React', 'JavaScript', 'CSS', 'REST API', 'JSON'],
+    previewTheme: 'netflix',
+    imageUrl: '',
+    liveUrl: '',
+    repoUrl: '',
+    caseStudy: {
+      intro:
+        'A dark-themed streaming interface built to practice dynamic media API integration, featured title spotlights, and responsive poster browsing.',
+      objectives: {
+        problem:
+          'Media libraries contain hundreds of titles that require intuitive grouping and clear visual focus.',
+        purpose:
+          'Practice consuming media REST APIs, organizing genre rows, and handling responsive poster layouts in React.',
+        targetUsers:
+          'Viewers browsing curated entertainment categories across desktop and mobile.',
+      },
+      features: [
+        'Featured title banner with gradient scrim for readable overlay text',
+        'Categorized horizontal media rows populated from API/JSON data',
+        'Hover card elevation and clean trailer/preview interactions',
+        'Responsive layout scaling cleanly to compact mobile screens',
+      ],
+      process: [
+        {
+          stage: 'Planning',
+          detail: 'Defined component structure for hero spotlight and reusable media rows.',
+        },
+        {
+          stage: 'UI/UX Design',
+          detail: 'Designed dark-surface contrast and hover focus states on poster tiles.',
+        },
+        {
+          stage: 'Implementation',
+          detail: 'Built dynamic row components consuming REST API media feeds.',
+        },
+        {
+          stage: 'Testing & Improvements',
+          detail: 'Improved scroll behavior and touch friendliness across smaller screens.',
+        },
+      ],
+      gallery: [
+        {
+          id: 'desktop-streaming',
+          title: 'Streaming Browse Interface',
+          viewport: 'Desktop View',
+          caption: 'Featured spotlight paired with categorized content rows.',
+          variant: 'desktop',
+        },
+        {
+          id: 'mobile-streaming',
+          title: 'Mobile Content Rows',
+          viewport: 'Mobile View',
+          caption: 'Compact media cards optimized for mobile browsing.',
+          variant: 'mobile',
+        },
+      ],
+    },
+  },
+  {
     _id: 'apple-website-concept',
     slug: 'apple-website-concept',
-    number: '02',
+    number: '06',
     title: 'Apple Website Concept',
     projectType: 'Concept Redesign',
     status: 'UI Concept',
-    featured: true,
+    featured: false,
     primaryCategory: 'Web Design / UI Development',
     categories: ['Web Development', 'UI/UX Design', 'Creative Design'],
     summary:
@@ -150,219 +430,9 @@ export const projectsList = [
     },
   },
   {
-    _id: 'netflix-website-concept',
-    slug: 'netflix-website-concept',
-    number: '03',
-    title: 'Netflix Website Concept',
-    projectType: 'Concept Redesign',
-    status: 'Frontend Concept',
-    featured: false,
-    primaryCategory: 'Frontend Development / Entertainment',
-    categories: ['Web Development', 'UI/UX Design', 'Creative Design'],
-    summary:
-      'An entertainment-platform concept showcasing content discovery, responsive layouts, and modern streaming-style interfaces.',
-    techStack: ['React', 'JavaScript', 'CSS', 'REST API', 'JSON'],
-    previewTheme: 'netflix',
-    imageUrl: '',
-    liveUrl: '',
-    repoUrl: '',
-    caseStudy: {
-      intro:
-        'A dark-themed streaming interface concept built to practice media row layouts, featured hero banners, and responsive poster browsing.',
-      objectives: {
-        problem:
-          'Media libraries contain hundreds of titles that require intuitive horizontal grouping and clear visual focus.',
-        purpose:
-          'Practice organizing media categories, featured title previews, and smooth row browsing in React.',
-        targetUsers:
-          'Viewers browsing curated entertainment categories across desktop and mobile.',
-      },
-      features: [
-        'Featured title banner with gradient scrim for readable overlay text',
-        'Categorized horizontal media rows with hover card elevation',
-        'Structured JSON data rendering for genre rows and title metadata',
-        'Responsive grid fallback on compact mobile screens',
-      ],
-      process: [
-        {
-          stage: 'Planning',
-          detail: 'Defined component structure for hero spotlight and reusable media rows.',
-        },
-        {
-          stage: 'UI/UX Design',
-          detail: 'Designed dark-surface contrast and hover focus states on poster tiles.',
-        },
-        {
-          stage: 'Implementation',
-          detail: 'Built dynamic row components consuming structured JSON media lists.',
-        },
-        {
-          stage: 'Testing & Improvements',
-          detail: 'Improved scroll behavior and touch friendliness across smaller screens.',
-        },
-      ],
-      gallery: [
-        {
-          id: 'desktop-streaming',
-          title: 'Streaming Browse Interface',
-          viewport: 'Desktop View',
-          caption: 'Featured spotlight paired with categorized content rows.',
-          variant: 'desktop',
-        },
-        {
-          id: 'mobile-streaming',
-          title: 'Mobile Content Rows',
-          viewport: 'Mobile View',
-          caption: 'Compact media cards optimized for mobile browsing.',
-          variant: 'mobile',
-        },
-      ],
-    },
-  },
-  {
-    _id: 'youtube-website-concept',
-    slug: 'youtube-website-concept',
-    number: '04',
-    title: 'YouTube Website Concept',
-    projectType: 'Concept Redesign',
-    status: 'Frontend Concept',
-    featured: false,
-    primaryCategory: 'Frontend Development / Media',
-    categories: ['Web Development', 'UI/UX Design'],
-    summary:
-      'A video-platform concept focused on content browsing, video presentation, and user-friendly navigation.',
-    techStack: ['React', 'JavaScript', 'CSS', 'REST API', 'JSON'],
-    previewTheme: 'youtube',
-    imageUrl: '',
-    liveUrl: '',
-    repoUrl: '',
-    caseStudy: {
-      intro:
-        'A video-browsing UI concept exploring persistent sidebar navigation, topic filter chips, and clean thumbnail card grids.',
-      objectives: {
-        problem:
-          'Video platforms balance dense content feeds with quick topic filtering and clear channel metadata.',
-        purpose:
-          'Refine multi-region layout composition combining top search, collapsible sidebar, and responsive video cards.',
-        targetUsers:
-          'Users discovering and filtering video content by topic and creator.',
-      },
-      features: [
-        'Topic filter bar with active chip highlighting',
-        'Responsive video card grid with aspect-ratio-locked thumbnails',
-        'Sidebar navigation layout adapting across desktop and tablet breakpoints',
-        'Clean typography hierarchy separating titles, channels, and timestamps',
-      ],
-      process: [
-        {
-          stage: 'Planning',
-          detail: 'Structured page shell into header, collapsible sidebar, and feed grid.',
-        },
-        {
-          stage: 'UI/UX Design',
-          detail: 'Focused on card metadata clarity and comfortable grid spacing.',
-        },
-        {
-          stage: 'Implementation',
-          detail: 'Built reusable feed card and filter chip components in React.',
-        },
-        {
-          stage: 'Testing & Improvements',
-          detail: 'Checked grid column transitions from 4-column desktop to 1-column mobile.',
-        },
-      ],
-      gallery: [
-        {
-          id: 'desktop-feed',
-          title: 'Video Discovery Feed',
-          viewport: 'Desktop View',
-          caption: 'Topic chip bar, left navigation rail, and responsive video grid.',
-          variant: 'desktop',
-        },
-        {
-          id: 'mobile-feed',
-          title: 'Mobile Feed Layout',
-          viewport: 'Mobile View',
-          caption: 'Single-column video cards with scrollable topic filters.',
-          variant: 'mobile',
-        },
-      ],
-    },
-  },
-  {
-    _id: 'ecommerce-application',
-    slug: 'ecommerce-application',
-    number: '05',
-    title: 'E-commerce Application',
-    projectType: 'Original Application',
-    status: 'Full-Stack Build',
-    featured: true,
-    primaryCategory: 'Full-Stack Development',
-    categories: ['Full-Stack Development', 'E-commerce', 'Web Development'],
-    summary:
-      'A digital shopping application demonstrating product management, shopping functionality, and database integration.',
-    techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'REST API'],
-    previewTheme: 'ecommerce',
-    imageUrl: '',
-    liveUrl: '',
-    repoUrl: '',
-    caseStudy: {
-      intro:
-        'An original full-stack shopping application uniting a React storefront with an Express REST API and persistent database product/order records.',
-      objectives: {
-        problem:
-          'Static storefronts cannot manage live product catalogs, persistent carts, or backend order records.',
-        purpose:
-          'Build an end-to-end application connecting UI workflows to REST endpoints and database persistence.',
-        targetUsers:
-          'Customers browsing products and store administrators managing catalog items.',
-      },
-      features: [
-        'Product catalog browsing with category filtering and item detail views',
-        'REST API endpoints for creating, updating, and listing products',
-        'Database schema modeling for products and order workflows',
-        'Structured validation and error handling across frontend and backend',
-      ],
-      process: [
-        {
-          stage: 'Planning',
-          detail: 'Designed database collections and REST endpoints for products and carts.',
-        },
-        {
-          stage: 'UI/UX Design',
-          detail: 'Created clean product cards, cart summary layout, and form states.',
-        },
-        {
-          stage: 'Implementation',
-          detail: 'Connected React components to Node.js/Express APIs backed by MongoDB.',
-        },
-        {
-          stage: 'Testing & Improvements',
-          detail: 'Tested API validation, empty states, and responsive checkout layout.',
-        },
-      ],
-      gallery: [
-        {
-          id: 'desktop-commerce',
-          title: 'Full-Stack Storefront View',
-          viewport: 'Desktop View',
-          caption: 'Catalog view connected to backend product endpoints.',
-          variant: 'desktop',
-        },
-        {
-          id: 'mobile-commerce',
-          title: 'Mobile Shopping Flow',
-          viewport: 'Mobile View',
-          caption: 'Responsive product list and streamlined cart controls.',
-          variant: 'mobile',
-        },
-      ],
-    },
-  },
-  {
     _id: 'analytics-dashboard',
     slug: 'analytics-dashboard',
-    number: '06',
+    number: '07',
     title: 'Analytics Dashboard',
     projectType: 'Original Concept',
     status: 'UI & Data Concept',
@@ -442,7 +512,7 @@ export const projectTechStackGroups = [
   },
   {
     group: 'Database',
-    items: ['MongoDB', 'PostgreSQL', 'MySQL'],
+    items: ['MySQL', 'MongoDB', 'PostgreSQL'],
   },
   {
     group: 'Design',
