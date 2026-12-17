@@ -96,4 +96,14 @@ const projectSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+projectSchema.pre('validate', function ensureSlug() {
+  if (!this.slug && this.title) {
+    this.slug = String(this.title)
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+});
+
 module.exports = mongoose.model('Project', projectSchema);

@@ -1,6 +1,16 @@
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 
+const SYSTEM_FIELDS = ['_id', '__v', 'createdAt', 'updatedAt'];
+
+function sanitizePayload(body = {}) {
+  const cleaned = { ...body };
+  for (const field of SYSTEM_FIELDS) {
+    delete cleaned[field];
+  }
+  return cleaned;
+}
+
 /**
  * Build standard CRUD handlers for ordered portfolio resources.
  */
@@ -19,12 +29,12 @@ function createCrudController(Model, resourceName) {
   });
 
   const create = asyncHandler(async (req, res) => {
-    const item = await Model.create(req.body);
+    const item = await Model.create(sanitizePayload(req.body));
     res.status(201).json({ success: true, data: item });
   });
 
   const update = asyncHandler(async (req, res) => {
-    const item = await Model.findByIdAndUpdate(req.params.id, req.body, {
+    const item = await Model.findByIdAndUpdate(req.params.id, sanitizePayload(req.body), {
       new: true,
       runValidators: true,
     });

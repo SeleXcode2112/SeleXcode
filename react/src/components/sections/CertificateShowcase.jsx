@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Award, CheckCircle2, ExternalLink, ImagePlus, Maximize2, ShieldCheck, X } from 'lucide-react';
+import { ModalDialog } from '../common/ModalDialog';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 import { siteConfig } from '../../data/siteConfig';
@@ -36,55 +37,35 @@ function CertificatePlaceholder({ cert }) {
 }
 
 function CertificateLightbox({ cert, onClose }) {
-  useEffect(() => {
-    if (!cert) return undefined;
-    function onKeyDown(e) {
-      if (e.key === 'Escape') onClose();
-    }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [cert, onClose]);
-
   if (!cert) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${cert.role} preview`}
-      onClick={onClose}
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl rounded-2xl border border-zinc-800 bg-surface p-5 shadow-2xl sm:p-6"
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              {cert.organization} · {cert.period}
-            </p>
-            <h3 className="mt-1 text-lg font-bold text-white sm:text-xl">{cert.role}</h3>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close certificate preview"
-            className="rounded-lg border border-zinc-700 bg-canvas p-2 text-zinc-300 transition hover:border-brand hover:text-white"
-          >
-            <X className="h-4 w-4" />
-          </button>
+    <ModalDialog isOpen={Boolean(cert)} label={`${cert.role} preview`} onClose={onClose} maxWidth="max-w-4xl">
+      <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+            {cert.organization} · {cert.period}
+          </p>
+          <h3 className="mt-1 text-lg font-bold text-white sm:text-xl">{cert.role}</h3>
         </div>
-
-        <div className="mt-5 overflow-hidden rounded-xl border border-zinc-800 bg-canvas">
-          <img
-            src={cert.imageUrl}
-            alt={cert.role}
-            className="max-h-[70vh] w-full object-contain"
-          />
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close certificate preview"
+          className="rounded-lg border border-zinc-700 bg-canvas p-2 text-zinc-300 transition hover:border-brand hover:text-white"
+        >
+          <X className="h-4 w-4" />
+        </button>
       </div>
-    </div>
+
+      <div className="mt-5 overflow-hidden rounded-xl border border-zinc-800 bg-canvas">
+        <img
+          src={cert.imageUrl}
+          alt={cert.role}
+          className="max-h-[70vh] w-full object-contain"
+        />
+      </div>
+    </ModalDialog>
   );
 }
 

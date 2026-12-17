@@ -1,34 +1,15 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { ModalDialog } from '../common/ModalDialog';
 
 export function ServiceDetailModal({ service, onClose }) {
-  useEffect(() => {
-    if (!service) return undefined;
-    function onKeyDown(e) {
-      if (e.key === 'Escape') onClose();
-    }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [service, onClose]);
-
   if (!service) return null;
 
   const deliverables = service.deliverables || service.features || [];
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${service.title} details`}
-      onClick={onClose}
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl rounded-2xl border border-zinc-800 bg-surface p-6 shadow-2xl sm:p-8"
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
+    <ModalDialog isOpen={Boolean(service)} label={`${service.title} details`} onClose={onClose}>
+      <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
           <div>
             {service.number && (
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
@@ -95,8 +76,7 @@ export function ServiceDetailModal({ service, onClose }) {
             <span>Get Started</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-        </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }
