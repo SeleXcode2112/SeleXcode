@@ -43,7 +43,7 @@ export function Experience({ preview = false }) {
   const [activeFilter, setActiveFilter] = useState('all');
 
   const sortedItems = useMemo(
-    () => [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
+    () => (Array.isArray(items) ? [...items] : []).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
     [items]
   );
 

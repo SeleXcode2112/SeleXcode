@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { AppRoutes } from './routes/AppRoutes';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { Loader } from './components/common/Loader';
 
 export default function App() {
@@ -16,7 +17,9 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         {booting && <Loader fullScreen size="lg" label="Build · Innovate · Grow" />}
-        <AppRoutes />
+        <ErrorBoundary>
+          <AppRoutes />
+        </ErrorBoundary>
       </AuthProvider>
     </BrowserRouter>
   );

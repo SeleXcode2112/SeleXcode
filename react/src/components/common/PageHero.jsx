@@ -10,6 +10,7 @@ export function PageHero({ eyebrow, titleStart, titleHighlight, description, chi
         src={heroBanner}
         alt=""
         aria-hidden="true"
+        decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-105 contrast-105"
       />
       <div

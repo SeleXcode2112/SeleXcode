@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Database, Layers, Layout, Server, Terminal } from 'lucide-react';
+import { ArrowRight, Database, Layers, Layout, Palette, Server, Terminal } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { TiltCard } from '../common/TiltCard';
 import { fallbackSkills } from '../../data/portfolioFallback';
 import { useFetch } from '../../hooks/useFetch';
 import { skillService } from '../../services/portfolioService';
 
-const CATEGORY_ORDER = ['Frontend', 'Backend', 'Database', 'DevOps & Tools', 'Other'];
+const CATEGORY_ORDER = ['Frontend', 'Backend', 'Database', 'UI/UX', 'DevOps & Tools', 'Other'];
 
 const CATEGORY_META = {
   Frontend: {
@@ -21,6 +21,10 @@ const CATEGORY_META = {
   Database: {
     icon: Database,
     description: 'Relational and document schema design, indexing, and query tuning.',
+  },
+  'UI/UX': {
+    icon: Palette,
+    description: 'Intuitive interfaces, responsive wireframes, and cohesive design systems.',
   },
   'DevOps & Tools': {
     icon: Terminal,
@@ -152,70 +156,64 @@ export function Skills({ preview = false }) {
           )}
         </div>
 
-        <div className={isSingleView ? 'space-y-6' : 'grid gap-6 md:grid-cols-2'}>
+        <div className="space-y-4">
           {visibleGroups.map(({ category, items, meta }) => (
             <TiltCard
               key={category}
-              maxTilt={4}
-              className={`flex flex-col rounded-2xl border border-zinc-800/90 bg-surface/90 ${
-                isSingleView ? 'p-6 sm:p-8' : 'p-6'
+              maxTilt={3.5}
+              className={`rounded-2xl border border-zinc-800/90 bg-surface/90 ${
+                isSingleView ? 'p-6 sm:p-8' : 'p-5 sm:p-6'
               }`}
             >
-              <div className="relative z-10 flex flex-1 flex-col">
-                <CategoryHeader
-                  category={category}
-                  meta={meta}
-                  compact={preview}
-                  action={
-                    isSingleView ? (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCategory('All')}
-                        className="text-xs font-semibold text-orange-400 hover:underline"
-                      >
-                        View all categories →
-                      </button>
-                    ) : preview ? (
-                      <Link
-                        to="/skills"
-                        aria-label={`Explore ${category} on Skills page`}
-                        className="shrink-0 rounded-lg border border-zinc-800 bg-canvas p-1.5 text-zinc-400 transition hover:border-orange-500/50 hover:text-orange-400"
-                      >
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCategory(category)}
-                        aria-label={`Filter ${category} skills`}
-                        className="shrink-0 rounded-lg border border-zinc-800 bg-canvas p-1.5 text-zinc-400 transition hover:border-orange-500/50 hover:text-orange-400"
-                      >
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    )
-                  }
-                />
+              <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
+                <div className="lg:w-72 lg:shrink-0">
+                  <CategoryHeader
+                    category={category}
+                    meta={meta}
+                    compact={preview}
+                    action={
+                      isSingleView ? (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCategory('All')}
+                          className="text-xs font-semibold text-orange-400 hover:underline"
+                        >
+                          View all →
+                        </button>
+                      ) : preview ? (
+                        <Link
+                          to="/skills"
+                          aria-label={`Explore ${category} on Skills page`}
+                          className="shrink-0 rounded-lg border border-zinc-800 bg-canvas p-1.5 text-zinc-400 transition hover:border-orange-500/50 hover:text-orange-400"
+                        >
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCategory(category)}
+                          aria-label={`Filter ${category} skills`}
+                          className="shrink-0 rounded-lg border border-zinc-800 bg-canvas p-1.5 text-zinc-400 transition hover:border-orange-500/50 hover:text-orange-400"
+                        >
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      )
+                    }
+                  />
+                </div>
 
-                <div
-                  className={
-                    isSingleView
-                      ? 'mt-6 grid gap-3 border-t border-zinc-800/80 pt-6 sm:grid-cols-2 lg:grid-cols-3'
-                      : preview
-                        ? 'mt-4 grid grid-cols-2 gap-2'
-                        : 'mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3'
-                  }
-                >
-                  {(preview ? items.slice(0, 3) : items).map((skill) => (
+                <div className="flex flex-1 flex-wrap gap-2.5 border-t border-zinc-800/80 pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                  {(preview ? items.slice(0, 5) : items).map((skill) => (
                     <SkillBadge
                       key={skill._id || skill.name}
                       skill={skill}
                       detailed={isSingleView}
                     />
                   ))}
-                  {preview && items.length > 3 && (
+                  {preview && items.length > 5 && (
                     <Link
                       to="/skills"
-                      className="flex items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5 px-3 py-2 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-brand/10"
+                      className="inline-flex items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5 px-3.5 py-2 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-brand/10"
                     >
                       + more
                     </Link>

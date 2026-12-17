@@ -72,17 +72,15 @@ export function TechnicalSkillsGrid() {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="space-y-5">
           {visibleCategories.map((category, index) => {
             const Icon = CATEGORY_ICON_MAP[category.icon] || Layout;
-            const spanClass =
-              activeKey === 'All' && category.spanWide ? 'md:col-span-2' : '';
 
             return (
-              <Reveal key={category.number} delay={index * 70} className={spanClass}>
-                <TiltCard className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-7">
-                  <div className="relative z-10 flex h-full flex-col">
-                    <div className="flex items-start justify-between gap-4">
+              <Reveal key={category.number} delay={index * 60}>
+                <TiltCard className="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-7">
+                  <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
+                    <div className="lg:w-80 lg:shrink-0">
                       <div className="flex items-start gap-3.5">
                         <div className="rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand transition-transform duration-300 group-hover:scale-105">
                           <Icon className="h-5 w-5" />
@@ -96,17 +94,17 @@ export function TechnicalSkillsGrid() {
                           </h3>
                         </div>
                       </div>
+
+                      <p className="mt-3 text-sm leading-relaxed text-muted">
+                        {category.description}
+                      </p>
                     </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      {category.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2.5 border-t border-zinc-800/80 pt-5">
+                    <div className="flex flex-1 flex-wrap gap-2.5 border-t border-zinc-800/80 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
                       {category.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="chip-interactive inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-canvas-alt px-3 py-1.5 text-xs font-medium text-zinc-200"
+                          className="chip-interactive inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-canvas-alt px-3.5 py-2 text-xs font-medium text-zinc-200"
                         >
                           <TechIcon
                             name={tag}
