@@ -123,8 +123,8 @@ export function ContactPage() {
                     Every Great Project Starts With a Conversation.
                   </h2>
                   <p className="mt-4 text-base text-muted sm:text-lg">
-                    Reach out with your goals or technical challenges—let&apos;s explore how we can
-                    build a reliable, clean solution together.
+                    Reach out with your goals or technical challenges—let&apos;s explore how I can
+                    help build a clean, reliable solution for your project.
                   </p>
 
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

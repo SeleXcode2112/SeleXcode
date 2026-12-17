@@ -6,6 +6,7 @@ import { siteConfig } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 
 const sectionIds = siteConfig.navLinks.filter((link) => link.href).map((link) => link.id);
+const headerNavLinks = siteConfig.navLinks.filter((link) => link.id !== 'contact');
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -46,7 +47,7 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-          {siteConfig.navLinks.map((item) => {
+          {headerNavLinks.map((item) => {
             const isActive = isNavItemActive(item);
             return (
               <Link
@@ -76,7 +77,7 @@ export function Navbar() {
             to="/contact"
             className="cta-lead inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/30 transition hover:bg-brand-bright"
           >
-            Hire Me
+            Let's talk
           </Link>
         </div>
 
@@ -94,7 +95,7 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-t border-zinc-800/80 bg-canvas/98 px-4 py-4 backdrop-blur-md md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {siteConfig.navLinks.map((item) => {
+            {headerNavLinks.map((item) => {
               const isActive = isNavItemActive(item);
               return (
                 <Link
