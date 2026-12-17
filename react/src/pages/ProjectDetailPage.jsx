@@ -1,42 +1,321 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ExternalLink,
+  Maximize2,
+  Monitor,
+  Smartphone,
+  Target,
+  Users,
+} from 'lucide-react';
+import { projectsList } from '../data/projectsData';
 import { projectService } from '../services/projectService';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { Loader } from '../components/common/Loader';
+import { TechIcon } from '../components/common/TechBrandIcons';
+import { GitHubIcon } from '../components/common/SocialIcons';
+import { ProjectPreviewCanvas } from '../components/projects/ProjectPreviewCanvas';
+import { GalleryLightbox } from '../components/projects/GalleryLightbox';
+
+function findLocalProject(idOrSlug) {
+  const key = String(idOrSlug || '').toLowerCase();
+  return projectsList.find(
+    (p) => p.slug.toLowerCase() === key || p._id.toLowerCase() === key
+  );
+}
 
 export function ProjectDetailPage() {
   const { id } = useParams();
-  const [project, setProject] = useState(null);
+  return <ProjectDetailContent key={id} id={id} />;
+}
+
+function ProjectDetailContent({ id }) {
+  const localMatch = findLocalProject(id);
+  const [project, setProject] = useState(localMatch || null);
+  const [loading, setLoading] = useState(!localMatch);
   const [error, setError] = useState('');
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
+    let active = true;
+    const matched = findLocalProject(id);
+
     projectService
       .getByIdOrSlug(id)
-      .then((res) => setProject(res.data))
-      .catch((err) => setError(err.message));
+      .then((res) => {
+        if (!active || !res?.data) return;
+        setProject((prev) => ({ ...(prev || {}), ...res.data }));
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (!matched) setError(err.message || 'Project not found');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [id]);
 
+  const gallery = project?.caseStudy?.gallery || [];
+
   return (
-    <div className="min-h-screen bg-canvas text-zinc-100">
+    <div className="min-h-screen bg-canvas text-white">
       <Navbar />
-      <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-        <Link to="/" className="text-sm text-orange-400 hover:underline">
-          ← Back to portfolio
+      <main className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+        <Link
+          to="/projects"
+          className="inline-flex items-center gap-2 text-sm font-medium text-brand transition hover:text-orange-400"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to Projects</span>
         </Link>
-        {error && <p className="mt-6 text-rose-400">{error}</p>}
-        {!error && !project && <Loader label="Loading project" />}
+
+        {loading && <Loader label="Loading case study" />}
+        {!loading && error && !project && (
+          <div className="mt-8 rounded-2xl border border-zinc-800 bg-surface p-8 text-center">
+            <h1 className="text-2xl font-bold text-white">Project Not Found</h1>
+            <p className="mt-2 text-sm text-muted">{error}</p>
+            <Link
+              to="/projects"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-bright"
+            >
+              Browse All Projects
+            </Link>
+          </div>
+        )}
+
         {project && (
-          <article className="mt-6 space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-widest text-orange-400">
-              {project.category}
-            </span>
-            <h1 className="text-3xl font-bold text-white sm:text-4xl">{project.title}</h1>
-            <p className="text-zinc-300">{project.description || project.summary}</p>
+          <article className="mt-8 space-y-14">
+            {/* 1. Project Overview */}
+            <header className="space-y-6">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
+                  {project.primaryCategory || project.category}
+                </span>
+                {project.projectType && (
+                  <span className="rounded-full border border-zinc-700 bg-surface px-3 py-0.5 text-xs font-medium text-zinc-200">
+                    {project.projectType}
+                  </span>
+                )}
+                {project.status && (
+                  <span className="rounded-full border border-brand/35 bg-brand/10 px-3 py-0.5 text-xs font-medium text-orange-300">
+                    {project.status}
+                  </span>
+                )}
+              </div>
+
+              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                {project.title}
+              </h1>
+
+              <p className="max-w-3xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+                {project.caseStudy?.intro || project.description || project.summary}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    <span>Live Demo</span>
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-surface px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-white"
+                  >
+                    <GitHubIcon className="h-4 w-4" />
+                    <span>GitHub Repository</span>
+                  </a>
+                )}
+              </div>
+
+              <ProjectPreviewCanvas
+                project={project}
+                className="mt-4 aspect-[16/9] w-full shadow-2xl shadow-black/50"
+              />
+            </header>
+
+            {/* 2. Project Objectives */}
+            {project.caseStudy?.objectives && (
+              <section className="space-y-5">
+                <h2 className="text-2xl font-bold text-white">Project Objectives</h2>
+                <div className="grid gap-4 md:grid-cols-3">
+                  <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
+                      <Target className="h-4 w-4" />
+                    </div>
+                    <h3 className="mt-3 text-sm font-bold text-white">Problem Addressed</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {project.caseStudy.objectives.problem}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
+                      <CheckCircle2 className="h-4 w-4" />
+                    </div>
+                    <h3 className="mt-3 text-sm font-bold text-white">Purpose</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {project.caseStudy.objectives.purpose}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
+                      <Users className="h-4 w-4" />
+                    </div>
+                    <h3 className="mt-3 text-sm font-bold text-white">Target Users</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {project.caseStudy.objectives.targetUsers}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* 3. Main Features & 4. Technologies Used */}
+            <section className="grid gap-6 lg:grid-cols-12">
+              {project.caseStudy?.features?.length > 0 && (
+                <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-7">
+                  <h2 className="text-xl font-bold text-white">Main Features</h2>
+                  <ul className="mt-5 space-y-3">
+                    {project.caseStudy.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-sm text-zinc-300">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div
+                className={`rounded-2xl border border-zinc-800/90 bg-surface p-6 ${
+                  project.caseStudy?.features?.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
+                }`}
+              >
+                <h2 className="text-xl font-bold text-white">Technologies Used</h2>
+                <div className="mt-5 flex flex-wrap gap-2.5">
+                  {(project.techStack || []).map((tech) => (
+                    <span
+                      key={tech}
+                      className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-canvas-alt px-3.5 py-2 text-xs font-semibold text-zinc-100"
+                    >
+                      <TechIcon name={tech} className="h-4 w-4 text-brand" />
+                      <span>{tech}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 5. Design & Development Process */}
+            {project.caseStudy?.process?.length > 0 && (
+              <section className="space-y-5">
+                <h2 className="text-2xl font-bold text-white">Design &amp; Development Process</h2>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {project.caseStudy.process.map((item, idx) => (
+                    <div
+                      key={item.stage}
+                      className="rounded-2xl border border-zinc-800/90 bg-surface p-5"
+                    >
+                      <span className="text-xs font-bold tracking-widest text-brand">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="mt-2 text-base font-bold text-white">{item.stage}</h3>
+                      <p className="mt-2 text-xs leading-relaxed text-muted">{item.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* 6. Project Gallery */}
+            {gallery.length > 0 && (
+              <section className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-2xl font-bold text-white">Project Gallery</h2>
+                  <p className="text-xs text-muted">Select any preview to inspect full size</p>
+                </div>
+
+                <div className="grid gap-6 md:grid-cols-2">
+                  {gallery.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setLightboxIndex(idx)}
+                      className="group rounded-2xl border border-zinc-800/90 bg-surface p-4 text-left transition hover:border-brand/55"
+                    >
+                      <div className="mb-3 flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand">
+                          {item.variant === 'mobile' ? (
+                            <Smartphone className="h-3.5 w-3.5" />
+                          ) : (
+                            <Monitor className="h-3.5 w-3.5" />
+                          )}
+                          {item.viewport}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs text-muted group-hover:text-white">
+                          <Maximize2 className="h-3.5 w-3.5" />
+                          Preview
+                        </span>
+                      </div>
+                      <ProjectPreviewCanvas
+                        project={project}
+                        viewportLabel={item.viewport}
+                        className="aspect-[16/10] w-full"
+                      />
+                      <p className="mt-3 text-sm font-semibold text-white">{item.title}</p>
+                      <p className="mt-1 text-xs text-muted">{item.caption}</p>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* 7. Project Links */}
+            <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-zinc-800/80 pt-8">
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-surface px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-white"
+              >
+                <ArrowLeft className="h-4 w-4 text-brand" />
+                <span>Back to Projects</span>
+              </Link>
+
+              <Link
+                to="/#contact"
+                className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
+              >
+                Discuss a Similar Project
+              </Link>
+            </footer>
           </article>
         )}
       </main>
       <Footer />
+
+      <GalleryLightbox
+        items={gallery}
+        activeIndex={lightboxIndex}
+        project={project || {}}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </div>
   );
 }

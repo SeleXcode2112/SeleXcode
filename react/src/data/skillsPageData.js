@@ -153,15 +153,15 @@ export const workingApproachStrengths = [
       'Breaking ambiguous requirements down into clear data models, clean APIs, and dependable implementations.',
     icon: 'lightbulb',
     linkLabel: 'See applied projects',
-    to: '/#projects',
+    to: '/projects',
   },
   {
     title: 'Creative Thinking',
     description:
       'Combining visual design sensibility with interactive engineering so interfaces feel intentional and memorable.',
     icon: 'sparkles',
-    linkLabel: 'Explore SeleXcode Commerce',
-    to: '/projects/selexcode-commerce',
+    linkLabel: 'Explore E-commerce App',
+    to: '/projects/ecommerce-application',
   },
   {
     title: 'Critical Thinking',
@@ -177,7 +177,7 @@ export const workingApproachStrengths = [
       'Caring about spacing, keyboard accessibility, edge-case validation, and clean error handling across every layer.',
     icon: 'search',
     linkLabel: 'Browse selected work',
-    to: '/#projects',
+    to: '/projects',
   },
   {
     title: 'Continuous Learning',
@@ -228,5 +228,5 @@ export const closingCtaData = {
   primaryLabel: "Let's Work Together",
   primaryTo: '/#contact',
   secondaryLabel: 'Explore My Projects',
-  secondaryTo: '/#projects',
+  secondaryTo: '/projects',
 };
