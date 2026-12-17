@@ -7,7 +7,7 @@ const Skill = require('../models/Skill');
 const Experience = require('../models/Experience');
 const Service = require('../models/Service');
 
-async function seed() {
+async function seed({ resetProjects = false } = {}) {
   await connectDB();
 
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@selexcode.dev';
@@ -18,6 +18,11 @@ async function seed() {
   if (!existingAdmin) {
     await User.create({ name: adminName, email: adminEmail, password: adminPassword });
     console.log(`Seeded admin user: ${adminEmail}`);
+  }
+
+  if (resetProjects) {
+    await Project.deleteMany({});
+    console.log('Cleared existing projects for re-seed');
   }
 
   if ((await Project.countDocuments()) === 0) {
@@ -345,7 +350,8 @@ async function seed() {
 }
 
 if (require.main === module) {
-  seed().catch((err) => {
+  const resetProjects = process.argv.includes('--reset-projects');
+  seed({ resetProjects }).catch((err) => {
     console.error('Seed failed:', err);
     process.exit(1);
   });
