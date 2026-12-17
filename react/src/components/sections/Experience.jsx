@@ -11,6 +11,7 @@ import {
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
+import { CertificateShowcase } from './CertificateShowcase';
 import { fallbackExperience } from '../../data/portfolioFallback';
 import { useFetch } from '../../hooks/useFetch';
 import { experienceService } from '../../services/portfolioService';
@@ -51,6 +52,11 @@ export function Experience({ preview = false }) {
     if (activeFilter === 'all') return sortedItems;
     return sortedItems.filter((item) => item.type === activeFilter);
   }, [sortedItems, activeFilter, preview]);
+
+  const certificates = useMemo(
+    () => sortedItems.filter((item) => item.type === 'certification'),
+    [sortedItems]
+  );
 
   return (
     <section
@@ -229,13 +235,22 @@ export function Experience({ preview = false }) {
                       <Award className="h-5 w-5" />
                     </div>
                     <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-                      Verified Credential
+                      Verified Credentials
                     </p>
-                    <h3 className="mt-1 text-lg font-bold text-white">Evangadi Certificate</h3>
+                    <h3 className="mt-1 text-lg font-bold text-white">
+                      {certificates[0]?.role || 'Evangadi Certificate'}
+                    </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">
-                      AI-Powered Full-Stack Web App Development (6-Month Program) — completed hands-on
-                      training across React, Node.js, REST APIs, and database architecture.
+                      {certificates[0]?.description ||
+                        'AI-Powered Full-Stack Web App Development (6-Month Program) — verified training across React, Node.js, REST APIs, and database architecture.'}
                     </p>
+                    <a
+                      href="#certificates"
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-orange-300 transition hover:text-brand"
+                    >
+                      <span>View Certificate Showcase</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
                   </div>
                 </TiltCard>
               </Reveal>
@@ -260,6 +275,8 @@ export function Experience({ preview = false }) {
             </aside>
           </div>
         )}
+
+        {!preview && <CertificateShowcase certificates={certificates} />}
       </div>
     </section>
   );

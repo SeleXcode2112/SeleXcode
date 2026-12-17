@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  Award,
   Briefcase,
   Cpu,
   FolderKanban,
@@ -29,6 +30,7 @@ const WORKSPACE_TABS = [
   { key: 'services', label: 'Services', icon: Layers },
   { key: 'skills', label: 'Skills', icon: Cpu },
   { key: 'experience', label: 'Experience', icon: Briefcase },
+  { key: 'certificates', label: 'Certificates', icon: Award },
   { key: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote },
 ];
 
@@ -104,12 +106,33 @@ export function AdminDashboardPage() {
 
   const unreadCount = messages.filter((m) => !m.isRead).length;
 
+  const timelineItems = experience.filter((item) => item.type !== 'certification');
+  const certificateItems = experience.filter((item) => item.type === 'certification');
+
+  function makeExperienceSubsetUpdater(predicate) {
+    return (updater) => {
+      setExperience((prev) => {
+        const current = prev.filter(predicate);
+        const others = prev.filter((item) => !predicate(item));
+        const next = typeof updater === 'function' ? updater(current) : updater;
+        return [...next, ...others];
+      });
+    };
+  }
+
   const collections = {
     messages: { items: messages, setItems: setMessages },
     projects: { items: projects, setItems: setProjects },
     services: { items: services, setItems: setServices },
     skills: { items: skills, setItems: setSkills },
-    experience: { items: experience, setItems: setExperience },
+    experience: {
+      items: timelineItems,
+      setItems: makeExperienceSubsetUpdater((item) => item.type !== 'certification'),
+    },
+    certificates: {
+      items: certificateItems,
+      setItems: makeExperienceSubsetUpdater((item) => item.type === 'certification'),
+    },
     testimonials: { items: testimonials, setItems: setTestimonials },
   };
 
@@ -117,7 +140,7 @@ export function AdminDashboardPage() {
     { key: 'projects', label: 'Projects', count: projects.length, accent: 'text-brand' },
     { key: 'services', label: 'Services', count: services.length, accent: 'text-white' },
     { key: 'skills', label: 'Skills', count: skills.length, accent: 'text-white' },
-    { key: 'experience', label: 'Experience', count: experience.length, accent: 'text-white' },
+    { key: 'certificates', label: 'Certificates', count: certificateItems.length, accent: 'text-white' },
     {
       key: 'messages',
       label: unreadCount > 0 ? `Unread (${unreadCount})` : 'Messages',

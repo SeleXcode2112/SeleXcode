@@ -36,6 +36,21 @@ const experienceSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    imageUrl: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    credentialUrl: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    credentialId: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     order: {
       type: Number,
       default: 0,

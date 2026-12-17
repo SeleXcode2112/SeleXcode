@@ -240,6 +240,9 @@ async function seed() {
         highlights: [
           'Validated practical proficiency across React, Node.js, REST APIs, and databases',
         ],
+        imageUrl: '',
+        credentialUrl: '',
+        credentialId: '',
         order: 4,
       },
     ]);

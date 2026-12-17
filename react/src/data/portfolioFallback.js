@@ -108,6 +108,9 @@ export const fallbackExperience = [
     highlights: [
       'Verified full-stack training covering React, Node.js, Express, REST APIs, and databases',
     ],
+    imageUrl: '',
+    credentialUrl: '',
+    credentialId: '',
     order: 4,
   },
 ];
