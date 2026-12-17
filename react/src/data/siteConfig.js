@@ -65,7 +65,7 @@ export const siteConfig = {
   },
   navLinks: [
     { id: 'about', label: 'About', href: '#about' },
-    { id: 'skills', label: 'Skills', href: '#skills' },
+    { id: 'skills', label: 'Skills', to: '/skills' },
     { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'experience', label: 'Experience', href: '#experience' },
     { id: 'services', label: 'Services', href: '#services' },

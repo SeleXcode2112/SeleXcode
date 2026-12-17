@@ -1,19 +1,30 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --color-canvas: #08090c;
-  --color-canvas-alt: #0b0d12;
-  --color-surface: #11131a;
-  --color-surface-hover: #161922;
+  --color-canvas-alt: #16181d;
+  --color-surface: #111318;
+  --color-surface-hover: #16181d;
+  --color-brand: #ea580c;
+  --color-brand-bright: #f97316;
+  --color-muted: #a1a1aa;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     background-color: #08090c;
+    font-family: var(--font-sans);
   }
 
   body {
-    @apply bg-canvas text-zinc-100 antialiased selection:bg-orange-500/30 selection:text-orange-200;
+    @apply bg-canvas text-white antialiased selection:bg-brand/30 selection:text-orange-200;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

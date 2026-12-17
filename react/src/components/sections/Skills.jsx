@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Database, Layers, Layout, Server, Terminal } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Database, Layers, Layout, Server, Terminal } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { fallbackSkills } from '../../data/portfolioFallback';
 import { useFetch } from '../../hooks/useFetch';
@@ -49,32 +50,19 @@ function CategoryHeader({ category, meta, action }) {
 }
 
 function SkillBadge({ skill, detailed = false }) {
-  const level = Math.min(100, Math.max(0, Number(skill.level ?? 80)));
-
   return (
     <div
-      className={`group rounded-xl border border-zinc-800/90 bg-canvas/85 transition hover:border-orange-500/45 hover:bg-surface-hover ${
-        detailed ? 'p-4' : 'px-3.5 py-2.5'
+      className={`group flex items-center gap-2.5 rounded-xl border border-zinc-800/90 bg-canvas/85 transition hover:border-orange-500/45 hover:bg-surface-hover ${
+        detailed ? 'px-4 py-3.5' : 'px-3.5 py-2.5'
       }`}
     >
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-zinc-100 group-hover:text-white">
-          {skill.name}
-        </span>
-        {detailed && (
-          <span className="text-xs font-semibold text-orange-400">{level}%</span>
-        )}
-      </div>
-      <div
-        className={`overflow-hidden rounded-full bg-zinc-800/90 ${
-          detailed ? 'mt-3 h-1.5' : 'mt-2 h-1'
-        }`}
-      >
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-500"
-          style={{ width: `${level}%` }}
-        />
-      </div>
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400/80 transition group-hover:bg-orange-400"
+      />
+      <span className="text-sm font-medium text-zinc-100 group-hover:text-white">
+        {skill.name}
+      </span>
     </div>
   );
 }
@@ -102,10 +90,10 @@ export function Skills() {
 
   const filterTabs = useMemo(
     () => [
-      { key: 'All', label: 'All', count: skills.length },
-      ...grouped.map((g) => ({ key: g.category, label: g.category, count: g.items.length })),
+      { key: 'All', label: 'All' },
+      ...grouped.map((g) => ({ key: g.category, label: g.category })),
     ],
-    [grouped, skills.length]
+    [grouped]
   );
 
   const isSingleView = selectedCategory !== 'All';
@@ -147,13 +135,6 @@ export function Skills() {
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span
-                    className={`rounded-md px-1.5 py-0.5 text-[11px] ${
-                      active ? 'bg-black/20 text-white' : 'bg-zinc-800 text-zinc-400'
-                    }`}
-                  >
-                    {tab.count}
-                  </span>
                 </button>
               );
             })}
@@ -184,9 +165,10 @@ export function Skills() {
                     <button
                       type="button"
                       onClick={() => setSelectedCategory(category)}
-                      className="shrink-0 rounded-lg border border-zinc-800 bg-canvas px-2.5 py-1 text-xs font-medium text-zinc-400 transition hover:border-orange-500/50 hover:text-orange-400"
+                      aria-label={`Filter ${category} skills`}
+                      className="shrink-0 rounded-lg border border-zinc-800 bg-canvas p-1.5 text-zinc-400 transition hover:border-orange-500/50 hover:text-orange-400"
                     >
-                      {items.length} skills
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   )
                 }
@@ -209,6 +191,16 @@ export function Skills() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Link
+            to="/skills"
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-surface px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand"
+          >
+            <span>Explore Full Skills &amp; Ecosystem Page</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

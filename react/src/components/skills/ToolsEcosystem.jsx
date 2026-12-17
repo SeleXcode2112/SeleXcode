@@ -1,0 +1,94 @@
+import { useState } from 'react';
+import { ecosystemGroups } from '../../data/skillsPageData';
+import { SectionHeading } from '../common/SectionHeading';
+import { Reveal } from '../common/Reveal';
+import { TechIcon } from '../common/TechBrandIcons';
+
+export function ToolsEcosystem() {
+  const [selectedGroup, setSelectedGroup] = useState('all');
+
+  const tabs = [
+    { id: 'all', label: 'All Ecosystem' },
+    ...ecosystemGroups.map((g) => ({ id: g.id, label: g.title })),
+  ];
+
+  const visibleGroups =
+    selectedGroup === 'all'
+      ? ecosystemGroups
+      : ecosystemGroups.filter((g) => g.id === selectedGroup);
+
+  return (
+    <section
+      id="tools-ecosystem"
+      className="border-b border-zinc-800/70 bg-canvas-alt py-24 sm:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeading
+            eyebrow="Ecosystem"
+            title="Tools & Technologies"
+            subtitle="Organized across languages, frameworks, API workflows, and DevOps infrastructure."
+          />
+
+          <div
+            className="mb-10 flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Filter technology ecosystem"
+          >
+            {tabs.map((tab) => {
+              const active = selectedGroup === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedGroup(tab.id)}
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+                    active
+                      ? 'bg-brand text-white shadow-md shadow-brand/25'
+                      : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-brand/50 hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-10">
+          {visibleGroups.map((group, groupIndex) => (
+            <Reveal key={group.id} delay={groupIndex * 80}>
+              <div className="rounded-2xl border border-zinc-800/80 bg-surface/80 p-6 sm:p-7">
+                <div className="border-b border-zinc-800/80 pb-4">
+                  <h3 className="text-lg font-bold text-white">{group.title}</h3>
+                  <p className="mt-1 text-xs text-muted">{group.subtitle}</p>
+                </div>
+
+                <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                  {group.items.map((item) => (
+                    <div
+                      key={item.name}
+                      className="group flex items-center gap-3 rounded-xl border border-zinc-800/90 bg-canvas p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-brand/55 hover:bg-surface-hover"
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand/25 bg-brand/10 text-brand transition-transform duration-200 group-hover:scale-110 group-hover:bg-brand/15">
+                        <TechIcon name={item.name} className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-white">
+                          {item.name}
+                        </p>
+                        <p className="truncate text-[11px] text-muted">{item.category}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

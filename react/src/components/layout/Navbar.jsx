@@ -5,7 +5,7 @@ import { Logo } from '../common/Logo';
 import { siteConfig } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 
-const sectionIds = siteConfig.navLinks.map((link) => link.id);
+const sectionIds = siteConfig.navLinks.filter((link) => link.href).map((link) => link.id);
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -22,7 +22,9 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const linkHref = (href) => (pathname === '/' ? href : `/${href}`);
+  const navTarget = (item) => item.to || (pathname === '/' ? item.href : `/${item.href}`);
+  const isNavItemActive = (item) =>
+    item.to ? pathname === item.to : pathname === '/' && activeId === item.id;
 
   return (
     <header
@@ -45,19 +47,19 @@ export function Navbar() {
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
           {siteConfig.navLinks.map((item) => {
-            const isActive = pathname === '/' && activeId === item.id;
+            const isActive = isNavItemActive(item);
             return (
-              <a
+              <Link
                 key={item.id}
-                href={linkHref(item.href)}
+                to={navTarget(item)}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                   isActive
-                    ? 'bg-orange-500/15 text-orange-400'
+                    ? 'bg-brand/15 text-orange-400'
                     : 'text-zinc-300 hover:bg-surface hover:text-white'
                 }`}
               >
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -70,12 +72,12 @@ export function Navbar() {
             <ShieldCheck className="h-3.5 w-3.5" />
             Admin
           </Link>
-          <a
-            href={linkHref('#contact')}
-            className="rounded-lg bg-orange-500 px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-orange-500/25 transition hover:bg-orange-400"
+          <Link
+            to="/#contact"
+            className="rounded-lg bg-brand px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
           >
             Hire Me
-          </a>
+          </Link>
         </div>
 
         <button
@@ -93,30 +95,30 @@ export function Navbar() {
         <div className="border-t border-zinc-800/80 bg-canvas/98 px-4 py-4 backdrop-blur-md md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {siteConfig.navLinks.map((item) => {
-              const isActive = pathname === '/' && activeId === item.id;
+              const isActive = isNavItemActive(item);
               return (
-                <a
+                <Link
                   key={item.id}
-                  href={linkHref(item.href)}
+                  to={navTarget(item)}
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-orange-500/15 text-orange-400'
+                      ? 'bg-brand/15 text-orange-400'
                       : 'text-zinc-300 hover:bg-surface hover:text-white'
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
             <div className="mt-3 flex items-center gap-3 border-t border-zinc-800/80 pt-3">
-              <a
-                href={linkHref('#contact')}
+              <Link
+                to="/#contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex-1 rounded-lg bg-orange-500 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-orange-400"
+                className="flex-1 rounded-lg bg-brand px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-brand-bright"
               >
                 Hire Me
-              </a>
+              </Link>
               <Link
                 to="/admin"
                 onClick={() => setMobileOpen(false)}
