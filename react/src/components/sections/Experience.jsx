@@ -219,10 +219,10 @@ export function Experience({ preview = false }) {
                   {pathname !== '/experience' && (
                     <Link
                       to="/experience"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-canvas px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:border-brand/60 hover:text-brand"
+                      className="cta-lead inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-canvas px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:border-brand/60 hover:text-brand"
                     >
                       <span>Explore Experience Page</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="cta-lead-arrow h-3.5 w-3.5 text-brand" />
                     </Link>
                   )}
                 </div>

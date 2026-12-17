@@ -218,10 +218,10 @@ export function Skills({ preview = false }) {
         <div className="mt-10 flex justify-center">
           <Link
             to="/skills"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-surface px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand"
+            className="cta-lead inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-surface px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand"
           >
             <span>Explore Full Skills &amp; Ecosystem Page</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="cta-lead-arrow h-4 w-4 text-brand" />
           </Link>
         </div>
       </div>

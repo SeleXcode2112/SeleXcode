@@ -55,9 +55,10 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:bg-orange-400"
+              className="cta-lead inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
             >
-              View Projects <ArrowRight className="h-4 w-4" />
+              <span>View Projects</span>
+              <ArrowRight className="cta-lead-arrow h-4 w-4" />
             </a>
             <a
               href="#contact"

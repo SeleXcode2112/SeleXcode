@@ -32,10 +32,10 @@ export function Services({ preview = false }) {
           />
           <Link
             to="/services"
-            className="mb-10 inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800 bg-surface px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand sm:self-auto"
+            className="cta-lead mb-10 inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800 bg-surface px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand sm:self-auto"
           >
             <span>Explore Services &amp; Process</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="cta-lead-arrow h-3.5 w-3.5 text-brand" />
           </Link>
         </div>
 

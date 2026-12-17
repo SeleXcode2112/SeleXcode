@@ -48,10 +48,10 @@ export function Contact({ preview = false }) {
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
+                className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
               >
                 <span>Open Inquiry Form</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="cta-lead-arrow h-4 w-4" />
               </Link>
               <a
                 href={siteConfig.cvUrl}

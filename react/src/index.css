@@ -4,11 +4,31 @@
   --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --color-canvas: #08090c;
   --color-canvas-alt: #16181d;
-  --color-surface: #111318;
+  --color-surface: #11131a;
   --color-surface-hover: #16181d;
   --color-brand: #ea580c;
   --color-brand-bright: #f97316;
   --color-muted: #a1a1aa;
+}
+
+@keyframes cta-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes cta-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
 }
 
 @layer base {
@@ -26,5 +46,25 @@
     html {
       scroll-behavior: auto;
     }
+
+    .cta-lead,
+    .cta-lead-arrow {
+      animation: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  .cta-lead {
+    animation: cta-breathe 2.8s ease-in-out infinite;
+  }
+
+  .cta-lead:hover {
+    animation-play-state: paused;
+    transform: translateY(-2px);
+  }
+
+  .cta-lead-arrow {
+    animation: cta-nudge 1.8s ease-in-out infinite;
   }
 }
