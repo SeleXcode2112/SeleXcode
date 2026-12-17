@@ -25,11 +25,11 @@ export function AdminDashboardPage() {
         <Loader size="sm" label="Loading dashboard" />
       ) : (
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
+          <div className="rounded-xl border border-zinc-800/90 bg-surface/90 p-6">
             <p className="text-sm text-zinc-400">Projects</p>
             <p className="mt-2 text-3xl font-bold text-orange-400">{projects.length}</p>
           </div>
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
+          <div className="rounded-xl border border-zinc-800/90 bg-surface/90 p-6">
             <p className="text-sm text-zinc-400">Contact Messages</p>
             <p className="mt-2 text-3xl font-bold text-orange-400">{messages.length}</p>
           </div>

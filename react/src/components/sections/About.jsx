@@ -16,13 +16,13 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative border-t border-zinc-900 bg-zinc-950 py-24 sm:py-28"
+      className="relative border-t border-zinc-800/60 bg-canvas-alt py-24 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Portrait & Quick Trust Card */}
           <div className="lg:col-span-5">
-            <div className="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/60 shadow-2xl shadow-black/50 ring-1 ring-orange-500/15">
+            <div className="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-surface shadow-2xl shadow-black/50 ring-1 ring-orange-500/15">
               <div className="aspect-[4/5] w-full overflow-hidden">
                 <img
                   src={profileImg}
@@ -32,15 +32,15 @@ export function About() {
               </div>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#08090C] via-[#08090C]/75 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-canvas via-canvas/75 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-800/90 bg-zinc-950/85 px-4 py-3 backdrop-blur-md">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-800/90 bg-canvas/85 px-4 py-3 backdrop-blur-md">
                   <div>
                     <p className="text-sm font-bold text-white">{siteConfig.brand}</p>
                     <p className="text-xs text-orange-400">{siteConfig.role}</p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-zinc-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-surface px-2.5 py-1 text-[11px] font-medium text-zinc-300">
                     <MapPin className="h-3 w-3 text-orange-400" />
                     {siteConfig.location}
                   </span>
@@ -53,7 +53,7 @@ export function About() {
               {about.highlights.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3.5 transition hover:border-orange-500/40"
+                  className="rounded-xl border border-zinc-800/80 bg-surface/90 px-4 py-3.5 transition hover:border-orange-500/45 hover:bg-surface-hover"
                 >
                   <p className="text-base font-bold text-orange-400">{item.value}</p>
                   <p className="mt-0.5 text-xs text-zinc-400">{item.label}</p>
@@ -78,7 +78,7 @@ export function About() {
                 return (
                   <div
                     key={pillar.title}
-                    className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition hover:border-orange-500/40 hover:bg-zinc-900/70"
+                    className="rounded-xl border border-zinc-800/90 bg-surface/90 p-5 transition hover:border-orange-500/45 hover:bg-surface-hover"
                   >
                     <div className="inline-flex rounded-lg border border-orange-500/25 bg-orange-500/10 p-2 text-orange-400">
                       <Icon className="h-4 w-4" />
@@ -101,7 +101,7 @@ export function About() {
                 {about.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 text-xs font-medium text-zinc-300"
+                    className="rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300"
                   >
                     {tech}
                   </span>
@@ -110,7 +110,7 @@ export function About() {
             </div>
 
             {/* Action Links */}
-            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-zinc-900 pt-6">
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-zinc-800/80 pt-6">
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/20 transition hover:bg-orange-400"

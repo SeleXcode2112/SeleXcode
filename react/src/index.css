@@ -1,11 +1,19 @@
 @import "tailwindcss";
 
+@theme {
+  --color-canvas: #08090c;
+  --color-canvas-alt: #0b0d12;
+  --color-surface: #11131a;
+  --color-surface-hover: #161922;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #08090c;
   }
 
   body {
-    @apply bg-zinc-950 text-zinc-100 antialiased selection:bg-orange-500/30 selection:text-orange-200;
+    @apply bg-canvas text-zinc-100 antialiased selection:bg-orange-500/30 selection:text-orange-200;
   }
 }

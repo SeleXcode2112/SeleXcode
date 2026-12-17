@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[calc(100vh-4.25rem)] flex-col justify-center overflow-hidden bg-[#08090C]"
+      className="relative isolate flex min-h-[calc(100vh-4.25rem)] flex-col justify-center overflow-hidden bg-canvas"
     >
       <img
         src={heroBanner}
@@ -18,16 +18,16 @@ export function Hero() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08090C]/85 via-[#08090C]/40 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/85 via-canvas/40 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-canvas-alt via-canvas-alt/50 to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-orange-500/30 bg-zinc-950/75 px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-orange-500/30 bg-canvas/80 px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-sm">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -41,7 +41,7 @@ export function Hero() {
 
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
             Building scalable web products at{' '}
-            <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
               {siteConfig.brand}
             </span>
             .
@@ -61,7 +61,7 @@ export function Hero() {
             </a>
             <a
               href="#contact"
-              className="rounded-lg border border-zinc-700/80 bg-zinc-950/70 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-orange-500/60 hover:text-white"
+              className="rounded-lg border border-zinc-700/80 bg-canvas/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-orange-500/60 hover:text-white"
             >
               Get in Touch
             </a>
@@ -100,7 +100,7 @@ export function Hero() {
       <a
         href="#about"
         aria-label="Scroll to About section"
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1.5 rounded-full border border-zinc-800/80 bg-zinc-950/70 px-3 py-1 text-xs text-zinc-400 backdrop-blur-sm transition hover:border-orange-500/50 hover:text-orange-400 sm:inline-flex"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1.5 rounded-full border border-zinc-800/80 bg-canvas/80 px-3 py-1 text-xs text-zinc-400 backdrop-blur-sm transition hover:border-orange-500/50 hover:text-orange-400 sm:inline-flex"
       >
         <span>Scroll</span>
         <ArrowDown className="h-3.5 w-3.5 animate-bounce" />

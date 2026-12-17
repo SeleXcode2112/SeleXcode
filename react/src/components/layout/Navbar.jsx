@@ -28,8 +28,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
         scrolled
-          ? 'border-zinc-800/90 bg-[#08090C]/95 shadow-lg shadow-black/30 backdrop-blur-md'
-          : 'border-zinc-800/40 bg-[#08090C]/80 backdrop-blur-sm'
+          ? 'border-zinc-800/90 bg-canvas/95 shadow-lg shadow-black/40 backdrop-blur-md'
+          : 'border-zinc-800/40 bg-canvas/80 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
@@ -53,7 +53,7 @@ export function Navbar() {
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                   isActive
                     ? 'bg-orange-500/15 text-orange-400'
-                    : 'text-zinc-300 hover:bg-zinc-900 hover:text-white'
+                    : 'text-zinc-300 hover:bg-surface hover:text-white'
                 }`}
               >
                 {item.label}
@@ -65,7 +65,7 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-orange-500/60 hover:text-orange-400"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-orange-500/60 hover:text-orange-400"
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             Admin
@@ -83,14 +83,14 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
-          className="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 p-2 text-zinc-200 transition hover:border-orange-500/60 hover:text-orange-400 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-surface p-2 text-zinc-200 transition hover:border-orange-500/60 hover:text-orange-400 md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-zinc-800/80 bg-[#08090C]/98 px-4 py-4 backdrop-blur-md md:hidden">
+        <div className="border-t border-zinc-800/80 bg-canvas/98 px-4 py-4 backdrop-blur-md md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {siteConfig.navLinks.map((item) => {
               const isActive = pathname === '/' && activeId === item.id;
@@ -102,7 +102,7 @@ export function Navbar() {
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     isActive
                       ? 'bg-orange-500/15 text-orange-400'
-                      : 'text-zinc-300 hover:bg-zinc-900 hover:text-white'
+                      : 'text-zinc-300 hover:bg-surface hover:text-white'
                   }`}
                 >
                   {item.label}

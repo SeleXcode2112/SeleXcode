@@ -11,7 +11,7 @@ import { Contact } from '../components/sections/Contact';
 
 export function HomePage() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen bg-canvas text-zinc-100">
       <Navbar />
       <main>
         <Hero />

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Fetch remote data with graceful fallback data if the API is offline.
+ * Fetch remote data with graceful fallback data if the API is offline or unseeded.
  */
-export function useFetch(fetcher, fallbackData = []) {
+export function useFetch(fetcher, fallbackData = [], { allowEmpty = false } = {}) {
   const [data, setData] = useState(fallbackData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -14,7 +14,10 @@ export function useFetch(fetcher, fallbackData = []) {
     fetcher()
       .then((res) => {
         if (!active) return;
-        setData(res.data ?? fallbackData);
+        const incoming = res.data;
+        const useFallback =
+          Array.isArray(incoming) && incoming.length === 0 && !allowEmpty;
+        setData(useFallback ? fallbackData : (incoming ?? fallbackData));
         setError(null);
       })
       .catch((err) => {
@@ -28,7 +31,7 @@ export function useFetch(fetcher, fallbackData = []) {
     return () => {
       active = false;
     };
-  }, [fetcher, fallbackData]);
+  }, [fetcher, fallbackData, allowEmpty]);
 
   return { data, loading, error, setData };
 }

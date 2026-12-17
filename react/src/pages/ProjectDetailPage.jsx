@@ -18,7 +18,7 @@ export function ProjectDetailPage() {
   }, [id]);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen bg-canvas text-zinc-100">
       <Navbar />
       <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
         <Link to="/" className="text-sm text-orange-400 hover:underline">
