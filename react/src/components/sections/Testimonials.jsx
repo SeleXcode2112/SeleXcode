@@ -1,10 +1,17 @@
 import { SectionHeading } from '../common/SectionHeading';
-import { fallbackTestimonials } from '../../data/portfolioFallback';
 import { useFetch } from '../../hooks/useFetch';
 import { testimonialService } from '../../services/portfolioService';
 
+const EMPTY_TESTIMONIALS = [];
+
 export function Testimonials() {
-  const { data: testimonials } = useFetch(testimonialService.list, fallbackTestimonials);
+  const { data: testimonials } = useFetch(testimonialService.list, EMPTY_TESTIMONIALS, {
+    allowEmpty: true,
+  });
+
+  if (!testimonials.length) {
+    return null;
+  }
 
   return (
     <section id="testimonials" className="border-t border-zinc-800/60 bg-canvas py-24 sm:py-28">

@@ -71,7 +71,7 @@ export const siteConfig = {
     { id: 'skills', label: 'Skills', to: '/skills' },
     { id: 'projects', label: 'Projects', to: '/projects' },
     { id: 'experience', label: 'Experience', href: '#experience' },
-    { id: 'services', label: 'Services', href: '#services' },
+    { id: 'services', label: 'Services', to: '/services' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ],
 };

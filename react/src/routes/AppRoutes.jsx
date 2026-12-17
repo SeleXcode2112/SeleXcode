@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from '../pages/HomePage';
 import { SkillsPage } from '../pages/SkillsPage';
 import { ProjectsPage } from '../pages/ProjectsPage';
+import { ServicesPage } from '../pages/ServicesPage';
 import { ProjectDetailPage } from '../pages/ProjectDetailPage';
 import { AdminLoginPage } from '../pages/AdminLoginPage';
 import { AdminDashboardPage } from '../pages/AdminDashboardPage';
@@ -39,6 +40,7 @@ export function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/skills" element={<SkillsPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/services" element={<ServicesPage />} />
         <Route path="/projects/:id" element={<ProjectDetailPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route

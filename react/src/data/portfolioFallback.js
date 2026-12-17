@@ -114,20 +114,45 @@ export const fallbackExperience = [
 
 export const fallbackServices = [
   {
-    _id: 'sv1',
-    title: 'Full-Stack Web Applications',
-    description: 'End-to-end architecture with React, Node.js, Express, and MongoDB.',
-    icon: 'layers',
-    features: ['REST API Design', 'Database Modeling', 'JWT Auth'],
+    _id: 'web-development',
+    title: 'Web Development',
+    description:
+      'Responsive websites, frontend development, backend integration, and e-commerce applications.',
+    icon: 'code',
+    features: ['Responsive Websites', 'React & Next.js', 'Node.js & REST APIs'],
+  },
+  {
+    _id: 'ui-ux-design',
+    title: 'UI/UX Design',
+    description:
+      'Modern interfaces, wireframes, prototypes, and user-centered digital experiences.',
+    icon: 'palette',
+    features: ['Wireframes', 'Prototypes', 'Design Systems'],
+  },
+  {
+    _id: 'backend-api-engineering',
+    title: 'Backend & API Engineering',
+    description:
+      'Scalable server-side logic, RESTful APIs, authentication, and AI or third-party integrations.',
+    icon: 'api',
+    features: ['Node.js, Express & NestJS', 'REST APIs', 'JWT Authentication'],
+  },
+  {
+    _id: 'database-architecture',
+    title: 'Database Architecture & Management',
+    description:
+      'Relational and NoSQL schema design, data relationships, query optimization, and data integrity.',
+    icon: 'database',
+    features: ['PostgreSQL & MySQL', 'MongoDB', 'Query Optimization'],
+  },
+  {
+    _id: 'devops-deployment',
+    title: 'DevOps & Deployment',
+    description:
+      'Application deployment, server configuration, Docker, CI/CD workflows, and hosting setup.',
+    icon: 'server',
+    features: ['Docker', 'CI/CD Workflows', 'Nginx & Hosting'],
   },
 ];
 
-export const fallbackTestimonials = [
-  {
-    _id: 't1',
-    author: 'Daniel Bekele',
-    role: 'Product Lead',
-    company: 'Horizon Digital',
-    quote: 'SeleXcode delivered our web platform ahead of schedule with clean code and thoughtful UX.',
-  },
-];
+export const fallbackTestimonials = [];

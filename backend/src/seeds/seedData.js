@@ -6,7 +6,6 @@ const Project = require('../models/Project');
 const Skill = require('../models/Skill');
 const Experience = require('../models/Experience');
 const Service = require('../models/Service');
-const Testimonial = require('../models/Testimonial');
 
 async function seed() {
   await connectDB();
@@ -148,35 +147,47 @@ async function seed() {
   if ((await Service.countDocuments()) === 0) {
     await Service.insertMany([
       {
-        title: 'Full-Stack Web Applications',
-        description: 'End-to-end architecture from responsive React interfaces to scalable Node APIs.',
-        icon: 'layers',
-        features: ['REST API Design', 'MongoDB Modeling', 'JWT Authentication'],
+        title: 'Web Development',
+        description:
+          'Responsive websites, frontend development, backend integration, and e-commerce applications.',
+        icon: 'code',
+        features: ['Responsive Websites', 'React & Next.js', 'Node.js & REST APIs'],
         order: 1,
       },
       {
-        title: 'Frontend & UI Engineering',
-        description: 'Fast, accessible, mobile-first interfaces crafted with React and Tailwind CSS.',
-        icon: 'layout',
-        features: ['Design Systems', 'Performance Optimization', 'Responsive Layouts'],
+        title: 'UI/UX Design',
+        description:
+          'Modern interfaces, wireframes, prototypes, and user-centered digital experiences.',
+        icon: 'palette',
+        features: ['Wireframes', 'Prototypes', 'Design Systems'],
         order: 2,
+      },
+      {
+        title: 'Backend & API Engineering',
+        description:
+          'Scalable server-side logic, RESTful APIs, authentication, and AI or third-party integrations.',
+        icon: 'api',
+        features: ['Node.js, Express & NestJS', 'REST APIs', 'JWT Authentication'],
+        order: 3,
+      },
+      {
+        title: 'Database Architecture & Management',
+        description:
+          'Relational and NoSQL schema design, data relationships, query optimization, and data integrity.',
+        icon: 'database',
+        features: ['PostgreSQL & MySQL', 'MongoDB', 'Query Optimization'],
+        order: 4,
+      },
+      {
+        title: 'DevOps & Deployment',
+        description:
+          'Application deployment, server configuration, Docker, CI/CD workflows, and hosting setup.',
+        icon: 'server',
+        features: ['Docker', 'CI/CD Workflows', 'Nginx & Hosting'],
+        order: 5,
       },
     ]);
     console.log('Seeded initial services');
-  }
-
-  if ((await Testimonial.countDocuments()) === 0) {
-    await Testimonial.insertMany([
-      {
-        author: 'Daniel Bekele',
-        role: 'Product Lead',
-        company: 'Horizon Digital',
-        quote:
-          'SeleXcode delivered our web platform ahead of schedule with clean code and thoughtful UX details.',
-        order: 1,
-      },
-    ]);
-    console.log('Seeded initial testimonials');
   }
 
   await mongoose.disconnect();
