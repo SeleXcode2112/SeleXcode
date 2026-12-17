@@ -298,7 +298,7 @@ function ProjectDetailContent({ id }) {
               </Link>
 
               <Link
-                to="/#contact"
+                to="/contact"
                 className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
               >
                 Discuss a Similar Project

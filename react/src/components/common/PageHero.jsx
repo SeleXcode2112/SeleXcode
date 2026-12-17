@@ -1,0 +1,46 @@
+import heroBanner from '../../assets/hero-banner.png';
+
+/**
+ * Shared atmospheric hero header for dedicated portfolio pages.
+ */
+export function PageHero({ eyebrow, titleStart, titleHighlight, description, children }) {
+  return (
+    <section className="relative isolate flex min-h-[54vh] items-center overflow-hidden border-b border-zinc-800/70 bg-canvas">
+      <img
+        src={heroBanner}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-105 contrast-105"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/75 to-canvas/35"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas to-transparent"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+        <div className="max-w-3xl">
+          <p className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-surface/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-brand backdrop-blur-sm">
+            {eyebrow}
+          </p>
+
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
+            {titleStart}
+            <span className="text-brand">{titleHighlight}</span>
+          </h1>
+
+          {description && (
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+              {description}
+            </p>
+          )}
+
+          {children && <div className="mt-8 flex flex-wrap items-center gap-4">{children}</div>}
+        </div>
+      </div>
+    </section>
+  );
+}

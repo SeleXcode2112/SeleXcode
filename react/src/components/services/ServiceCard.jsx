@@ -75,7 +75,7 @@ export function ServiceCard({ service, onLearnMore }) {
             </button>
           )}
           <Link
-            to="/#contact"
+            to="/contact"
             state={{ subject: `Project Inquiry: ${service.title}` }}
             className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
           >

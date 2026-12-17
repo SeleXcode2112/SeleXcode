@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from '../pages/HomePage';
+import { AboutPage } from '../pages/AboutPage';
 import { SkillsPage } from '../pages/SkillsPage';
 import { ProjectsPage } from '../pages/ProjectsPage';
+import { ExperiencePage } from '../pages/ExperiencePage';
 import { ServicesPage } from '../pages/ServicesPage';
+import { ContactPage } from '../pages/ContactPage';
 import { ProjectDetailPage } from '../pages/ProjectDetailPage';
 import { AdminLoginPage } from '../pages/AdminLoginPage';
 import { AdminDashboardPage } from '../pages/AdminDashboardPage';
@@ -38,10 +41,13 @@ export function AppRoutes() {
       <ScrollManager />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/skills" element={<SkillsPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/services" element={<ServicesPage />} />
         <Route path="/projects/:id" element={<ProjectDetailPage />} />
+        <Route path="/experience" element={<ExperiencePage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route
           path="/admin"

@@ -169,7 +169,7 @@ export const workingApproachStrengths = [
       'Evaluating trade-offs in performance, security, and maintainability before committing to an architecture.',
     icon: 'compass',
     linkLabel: 'Review engineering approach',
-    to: '/#about',
+    to: '/about',
   },
   {
     title: 'Attention to Detail',
@@ -185,7 +185,7 @@ export const workingApproachStrengths = [
       'Actively practicing modern frameworks, deployment tooling, and cleaner code patterns with every new build.',
     icon: 'book',
     linkLabel: 'View background timeline',
-    to: '/#experience',
+    to: '/experience',
   },
   {
     title: 'Adaptability',
@@ -193,7 +193,7 @@ export const workingApproachStrengths = [
       'Moving comfortably between frontend UI, backend services, SQL/NoSQL schemas, and Linux server setups.',
     icon: 'refresh',
     linkLabel: 'Start a conversation',
-    to: '/#contact',
+    to: '/contact',
   },
 ];
 
@@ -226,7 +226,7 @@ export const closingCtaData = {
   description:
     "Have a project in mind? Let's combine creativity and technology to make it happen.",
   primaryLabel: "Let's Work Together",
-  primaryTo: '/#contact',
+  primaryTo: '/contact',
   secondaryLabel: 'Explore My Projects',
   secondaryTo: '/projects',
 };

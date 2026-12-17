@@ -67,11 +67,11 @@ export const siteConfig = {
     ],
   },
   navLinks: [
-    { id: 'about', label: 'About', href: '#about' },
+    { id: 'about', label: 'About', to: '/about' },
     { id: 'skills', label: 'Skills', to: '/skills' },
     { id: 'projects', label: 'Projects', to: '/projects' },
-    { id: 'experience', label: 'Experience', href: '#experience' },
+    { id: 'experience', label: 'Experience', to: '/experience' },
     { id: 'services', label: 'Services', to: '/services' },
-    { id: 'contact', label: 'Contact', href: '#contact' },
+    { id: 'contact', label: 'Contact', to: '/contact' },
   ],
 };

@@ -25,7 +25,7 @@ export function ServicesClosingCta() {
 
               <div className="mt-8 flex justify-center">
                 <Link
-                  to="/#contact"
+                  to="/contact"
                   className="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-bright"
                 >
                   <span>Start a Project</span>

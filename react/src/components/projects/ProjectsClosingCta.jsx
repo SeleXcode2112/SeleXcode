@@ -31,14 +31,14 @@ export function ProjectsClosingCta() {
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
-                  to="/#contact"
+                  to="/contact"
                   className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-bright"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  to="/#contact"
+                  to="/contact"
                   className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-canvas px-6 py-3.5 text-sm font-semibold text-zinc-100 transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white"
                 >
                   <MessageSquare className="h-4 w-4 text-brand" />

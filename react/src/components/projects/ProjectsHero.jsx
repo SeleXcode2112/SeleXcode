@@ -56,7 +56,7 @@ export function ProjectsHero() {
             </button>
 
             <Link
-              to="/#contact"
+              to="/contact"
               className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-brand/60 hover:text-white"
             >
               <span>Contact Me</span>

@@ -87,7 +87,7 @@ export function ServiceDetailModal({ service, onClose }) {
             Close
           </button>
           <Link
-            to="/#contact"
+            to="/contact"
             state={{ subject: `Project Inquiry: ${service.title}` }}
             onClick={onClose}
             className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2 text-xs font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"

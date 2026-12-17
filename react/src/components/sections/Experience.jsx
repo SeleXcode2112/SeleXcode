@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
+  ArrowRight,
   Award,
   Briefcase,
   CheckCircle2,
@@ -40,6 +42,7 @@ const FILTER_TABS = [
 export function Experience() {
   const { data: items } = useFetch(experienceService.list, fallbackExperience);
   const [activeFilter, setActiveFilter] = useState('all');
+  const { pathname } = useLocation();
 
   const sortedItems = useMemo(
     () => [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
@@ -201,7 +204,7 @@ export function Experience() {
                   structures, and database theory with modern web engineering.
                 </p>
 
-                <div className="mt-6 border-t border-zinc-800/80 pt-5">
+                <div className="mt-6 space-y-3 border-t border-zinc-800/80 pt-5">
                   <a
                     href={siteConfig.cvUrl}
                     download={siteConfig.cvFilename}
@@ -210,6 +213,15 @@ export function Experience() {
                     <Download className="h-4 w-4" />
                     <span>Download CV (PDF)</span>
                   </a>
+                  {pathname !== '/experience' && (
+                    <Link
+                      to="/experience"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-canvas px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:border-brand/60 hover:text-brand"
+                    >
+                      <span>Explore Experience Page</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
                 </div>
               </div>
             </Reveal>
