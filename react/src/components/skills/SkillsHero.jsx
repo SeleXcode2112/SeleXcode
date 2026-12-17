@@ -67,7 +67,7 @@ export function SkillsHero() {
               return (
                 <span
                   key={pillar}
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-surface/80 px-3.5 py-2 text-xs font-medium text-zinc-200 backdrop-blur-sm"
+                  className="chip-interactive inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-surface/80 px-3.5 py-2 text-xs font-medium text-zinc-200 backdrop-blur-sm"
                 >
                   <Icon className="h-3.5 w-3.5 text-brand" />
                   {pillar}
@@ -80,15 +80,15 @@ export function SkillsHero() {
             <button
               type="button"
               onClick={scrollToSkills}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
+              className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
             >
               <span>{skillsHeroData.ctaLabel}</span>
-              <ArrowDown className="h-4 w-4" />
+              <ArrowDown className="cta-lead-arrow h-4 w-4" />
             </button>
 
             <a
               href="#tools-ecosystem"
-              className="rounded-xl border border-zinc-700/80 bg-surface/75 px-5 py-3 text-sm font-semibold text-zinc-200 backdrop-blur-sm transition hover:border-brand/60 hover:text-white"
+              className="rounded-xl border border-zinc-700/80 bg-surface/75 px-5 py-3 text-sm font-semibold text-zinc-200 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white"
             >
               Tools Ecosystem
             </a>

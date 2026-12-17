@@ -2,6 +2,7 @@ import { ClipboardList, Code2, Compass, Rocket } from 'lucide-react';
 import { serviceWorkProcess } from '../../data/servicesData';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
+import { TiltCard } from '../common/TiltCard';
 
 const PROCESS_ICONS = {
   '01': Compass,
@@ -34,20 +35,22 @@ export function ServicesProcess() {
               const Icon = PROCESS_ICONS[item.step] || Compass;
               return (
                 <Reveal key={item.step} delay={idx * 75}>
-                  <div className="flex h-full flex-col rounded-2xl border border-zinc-800/90 bg-surface p-6 transition hover:border-brand/50">
-                    <div className="flex items-center justify-between">
-                      <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-brand/40 bg-canvas text-brand">
-                        <Icon className="h-5 w-5" />
+                  <TiltCard maxTilt={4} className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <div className="relative z-10 flex h-full flex-col">
+                      <div className="flex items-center justify-between">
+                        <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-brand/40 bg-canvas text-brand">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span className="text-xs font-extrabold tracking-widest text-brand">
+                          {item.step}
+                        </span>
                       </div>
-                      <span className="text-xs font-extrabold tracking-widest text-brand">
-                        {item.step}
-                      </span>
-                    </div>
 
-                    <h3 className="mt-5 text-lg font-bold text-white">{item.title}</h3>
-                    <p className="mt-1 text-sm font-medium text-zinc-200">{item.description}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-muted">{item.detail}</p>
-                  </div>
+                      <h3 className="mt-5 text-lg font-bold text-white">{item.title}</h3>
+                      <p className="mt-1 text-sm font-medium text-zinc-200">{item.description}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-muted">{item.detail}</p>
+                    </div>
+                  </TiltCard>
                 </Reveal>
               );
             })}

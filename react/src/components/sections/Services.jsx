@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Code2, Database, Palette, Server, ServerCog } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
+import { TiltCard } from '../common/TiltCard';
 import { servicesCatalog } from '../../data/servicesData';
 import { ServiceCard } from '../services/ServiceCard';
 import { ServiceDetailModal } from '../services/ServiceDetailModal';
@@ -49,26 +50,31 @@ export function Services({ preview = false }) {
             {servicesCatalog.map((service) => {
               const Icon = COMPACT_ICONS[service.icon] || Code2;
               return (
-                <Link
+                <TiltCard
                   key={service.id}
-                  to="/services"
-                  className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-surface p-5 transition hover:-translate-y-0.5 hover:border-brand/50 hover:bg-surface-hover"
+                  maxTilt={4}
+                  className="rounded-2xl border border-zinc-800/90 bg-surface p-5"
                 >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="rounded-xl border border-brand/30 bg-brand/10 p-2 text-brand">
-                        <Icon className="h-4 w-4" />
+                  <Link
+                    to="/services"
+                    className="relative z-10 flex h-full flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="rounded-xl border border-brand/30 bg-brand/10 p-2 text-brand transition-transform duration-300 group-hover:scale-105">
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <span className="text-xs font-bold tracking-widest text-brand">
+                          {service.number}
+                        </span>
                       </div>
-                      <span className="text-xs font-bold tracking-widest text-brand">
-                        {service.number}
-                      </span>
+                      <h3 className="mt-3.5 text-base font-bold text-white">{service.title}</h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                        {service.shortDescription}
+                      </p>
                     </div>
-                    <h3 className="mt-3.5 text-base font-bold text-white">{service.title}</h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
-                      {service.shortDescription}
-                    </p>
-                  </div>
-                </Link>
+                  </Link>
+                </TiltCard>
               );
             })}
           </div>

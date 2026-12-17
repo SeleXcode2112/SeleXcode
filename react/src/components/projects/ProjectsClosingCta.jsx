@@ -1,13 +1,17 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageSquare } from 'lucide-react';
 import { Reveal } from '../common/Reveal';
+import { TiltCard } from '../common/TiltCard';
 
 export function ProjectsClosingCta() {
   return (
     <section id="projects-cta" className="bg-canvas-alt py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-brand/30 bg-surface p-8 text-center sm:p-14">
+          <TiltCard
+            maxTilt={2.5}
+            className="relative overflow-hidden rounded-3xl border border-brand/30 bg-surface p-8 text-center sm:p-14"
+          >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-28 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-brand/20 blur-3xl"
@@ -32,10 +36,10 @@ export function ProjectsClosingCta() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-bright"
+                  className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
                 >
                   <span>Start a Project</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="cta-lead-arrow h-4 w-4" />
                 </Link>
                 <Link
                   to="/contact"
@@ -46,7 +50,7 @@ export function ProjectsClosingCta() {
                 </Link>
               </div>
             </div>
-          </div>
+          </TiltCard>
         </Reveal>
       </div>
     </section>

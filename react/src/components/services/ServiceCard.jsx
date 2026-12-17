@@ -26,8 +26,8 @@ export function ServiceCard({ service, onLearnMore }) {
 
   return (
     <TiltCard
-      maxTilt={3}
-      className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/55 sm:p-7"
+      maxTilt={4}
+      className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-7"
     >
       <article className="relative z-10 flex h-full flex-col justify-between">
         <div>

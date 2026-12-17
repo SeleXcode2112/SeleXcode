@@ -21,8 +21,8 @@ export function ContactInfoCards() {
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <Reveal delay={0}>
         <TiltCard
-          maxTilt={3}
-          className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/50"
+          maxTilt={4}
+          className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6"
         >
           <div className="relative z-10 flex h-full flex-col justify-between">
             <div>
@@ -64,8 +64,8 @@ export function ContactInfoCards() {
 
       <Reveal delay={60}>
         <TiltCard
-          maxTilt={3}
-          className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/50"
+          maxTilt={4}
+          className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6"
         >
           <div className="relative z-10 flex h-full flex-col justify-between">
             <div>
@@ -84,8 +84,8 @@ export function ContactInfoCards() {
 
       <Reveal delay={120}>
         <TiltCard
-          maxTilt={3}
-          className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/50"
+          maxTilt={4}
+          className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6"
         >
           <div className="relative z-10 flex h-full flex-col justify-between">
             <div>
@@ -119,8 +119,8 @@ export function ContactInfoCards() {
 
       <Reveal delay={180}>
         <TiltCard
-          maxTilt={3}
-          className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/50"
+          maxTilt={4}
+          className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6"
         >
           <div className="relative z-10 flex h-full flex-col justify-between">
             <div>

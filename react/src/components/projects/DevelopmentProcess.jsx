@@ -2,6 +2,7 @@ import { Compass, Layers, Rocket, Terminal } from 'lucide-react';
 import { developmentProcessStages } from '../../data/projectsData';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
+import { TiltCard } from '../common/TiltCard';
 
 const STAGE_ICONS = {
   '01': Compass,
@@ -35,19 +36,21 @@ export function DevelopmentProcess() {
               const Icon = STAGE_ICONS[stage.step] || Compass;
               return (
                 <Reveal key={stage.step} delay={idx * 75}>
-                  <div className="relative flex h-full flex-col rounded-2xl border border-zinc-800/90 bg-surface p-6 transition hover:border-brand/50">
-                    <div className="flex items-center justify-between">
-                      <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-brand/40 bg-canvas text-brand">
-                        <Icon className="h-5 w-5" />
+                  <TiltCard maxTilt={4} className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <div className="relative z-10 flex h-full flex-col">
+                      <div className="flex items-center justify-between">
+                        <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-brand/40 bg-canvas text-brand">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span className="text-xs font-extrabold tracking-widest text-brand">
+                          {stage.step}
+                        </span>
                       </div>
-                      <span className="text-xs font-extrabold tracking-widest text-brand">
-                        {stage.step}
-                      </span>
-                    </div>
 
-                    <h3 className="mt-5 text-lg font-bold text-white">{stage.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{stage.description}</p>
-                  </div>
+                      <h3 className="mt-5 text-lg font-bold text-white">{stage.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{stage.description}</p>
+                    </div>
+                  </TiltCard>
                 </Reveal>
               );
             })}

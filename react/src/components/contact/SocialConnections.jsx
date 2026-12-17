@@ -3,6 +3,7 @@ import { siteConfig } from '../../data/siteConfig';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
+import { TiltCard } from '../common/TiltCard';
 
 const socialProfiles = [
   {
@@ -36,26 +37,28 @@ export function SocialConnections() {
             const Icon = profile.icon;
             return (
               <Reveal key={profile.name} delay={idx * 75}>
-                <a
-                  href={profile.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-start justify-between gap-4 rounded-2xl border border-zinc-800/90 bg-surface p-6 transition hover:-translate-y-0.5 hover:border-brand/55 hover:bg-surface-hover"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="rounded-xl border border-brand/30 bg-brand/10 p-3 text-brand transition group-hover:scale-105">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold text-white">{profile.name}</h3>
-                        <span className="text-xs font-medium text-brand">{profile.handle}</span>
+                <TiltCard maxTilt={4} className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="relative z-10 flex items-start justify-between gap-4"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="rounded-xl border border-brand/30 bg-brand/10 p-3 text-brand transition group-hover:scale-105">
+                        <Icon className="h-5 w-5" />
                       </div>
-                      <p className="mt-1.5 text-sm text-muted">{profile.description}</p>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-lg font-bold text-white">{profile.name}</h3>
+                          <span className="text-xs font-medium text-brand">{profile.handle}</span>
+                        </div>
+                        <p className="mt-1.5 text-sm text-muted">{profile.description}</p>
+                      </div>
                     </div>
-                  </div>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-zinc-500 transition group-hover:text-brand" />
-                </a>
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-zinc-500 transition group-hover:text-brand" />
+                  </a>
+                </TiltCard>
               </Reveal>
             );
           })}

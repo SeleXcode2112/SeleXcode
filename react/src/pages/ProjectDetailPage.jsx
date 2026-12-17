@@ -15,6 +15,7 @@ import { projectService } from '../services/projectService';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { Loader } from '../components/common/Loader';
+import { TiltCard } from '../components/common/TiltCard';
 import { TechIcon } from '../components/common/TechBrandIcons';
 import { GitHubIcon } from '../components/common/SocialIcons';
 import { ProjectPreviewCanvas } from '../components/projects/ProjectPreviewCanvas';
@@ -154,35 +155,41 @@ function ProjectDetailContent({ id }) {
               <section className="space-y-5">
                 <h2 className="text-2xl font-bold text-white">Project Objectives</h2>
                 <div className="grid gap-4 md:grid-cols-3">
-                  <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
-                    <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
-                      <Target className="h-4 w-4" />
+                  <TiltCard maxTilt={4} className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <div className="relative z-10">
+                      <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
+                        <Target className="h-4 w-4" />
+                      </div>
+                      <h3 className="mt-3 text-sm font-bold text-white">Problem Addressed</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {project.caseStudy.objectives.problem}
+                      </p>
                     </div>
-                    <h3 className="mt-3 text-sm font-bold text-white">Problem Addressed</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {project.caseStudy.objectives.problem}
-                    </p>
-                  </div>
+                  </TiltCard>
 
-                  <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
-                    <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
-                      <CheckCircle2 className="h-4 w-4" />
+                  <TiltCard maxTilt={4} className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <div className="relative z-10">
+                      <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
+                        <CheckCircle2 className="h-4 w-4" />
+                      </div>
+                      <h3 className="mt-3 text-sm font-bold text-white">Purpose</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {project.caseStudy.objectives.purpose}
+                      </p>
                     </div>
-                    <h3 className="mt-3 text-sm font-bold text-white">Purpose</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {project.caseStudy.objectives.purpose}
-                    </p>
-                  </div>
+                  </TiltCard>
 
-                  <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
-                    <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
-                      <Users className="h-4 w-4" />
+                  <TiltCard maxTilt={4} className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <div className="relative z-10">
+                      <div className="inline-flex rounded-lg border border-brand/30 bg-brand/10 p-2 text-brand">
+                        <Users className="h-4 w-4" />
+                      </div>
+                      <h3 className="mt-3 text-sm font-bold text-white">Target Users</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {project.caseStudy.objectives.targetUsers}
+                      </p>
                     </div>
-                    <h3 className="mt-3 text-sm font-bold text-white">Target Users</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {project.caseStudy.objectives.targetUsers}
-                    </p>
-                  </div>
+                  </TiltCard>
                 </div>
               </section>
             )}
@@ -190,37 +197,42 @@ function ProjectDetailContent({ id }) {
             {/* 3. Main Features & 4. Technologies Used */}
             <section className="grid gap-6 lg:grid-cols-12">
               {project.caseStudy?.features?.length > 0 && (
-                <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-7">
-                  <h2 className="text-xl font-bold text-white">Main Features</h2>
-                  <ul className="mt-5 space-y-3">
-                    {project.caseStudy.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3 text-sm text-zinc-300">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <TiltCard maxTilt={3} className="rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-7">
+                  <div className="relative z-10">
+                    <h2 className="text-xl font-bold text-white">Main Features</h2>
+                    <ul className="mt-5 space-y-3">
+                      {project.caseStudy.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3 text-sm text-zinc-300">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </TiltCard>
               )}
 
-              <div
+              <TiltCard
+                maxTilt={3}
                 className={`rounded-2xl border border-zinc-800/90 bg-surface p-6 ${
                   project.caseStudy?.features?.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
                 }`}
               >
-                <h2 className="text-xl font-bold text-white">Technologies Used</h2>
-                <div className="mt-5 flex flex-wrap gap-2.5">
-                  {(project.techStack || []).map((tech) => (
-                    <span
-                      key={tech}
-                      className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-canvas-alt px-3.5 py-2 text-xs font-semibold text-zinc-100"
-                    >
-                      <TechIcon name={tech} className="h-4 w-4 text-brand" />
-                      <span>{tech}</span>
-                    </span>
-                  ))}
+                <div className="relative z-10">
+                  <h2 className="text-xl font-bold text-white">Technologies Used</h2>
+                  <div className="mt-5 flex flex-wrap gap-2.5">
+                    {(project.techStack || []).map((tech) => (
+                      <span
+                        key={tech}
+                        className="chip-interactive inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-canvas-alt px-3.5 py-2 text-xs font-semibold text-zinc-100"
+                      >
+                        <TechIcon name={tech} className="h-4 w-4 text-brand" />
+                        <span>{tech}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             </section>
 
             {/* 5. Design & Development Process */}
@@ -229,16 +241,19 @@ function ProjectDetailContent({ id }) {
                 <h2 className="text-2xl font-bold text-white">Design &amp; Development Process</h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {project.caseStudy.process.map((item, idx) => (
-                    <div
+                    <TiltCard
                       key={item.stage}
+                      maxTilt={4}
                       className="rounded-2xl border border-zinc-800/90 bg-surface p-5"
                     >
-                      <span className="text-xs font-bold tracking-widest text-brand">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="mt-2 text-base font-bold text-white">{item.stage}</h3>
-                      <p className="mt-2 text-xs leading-relaxed text-muted">{item.detail}</p>
-                    </div>
+                      <div className="relative z-10">
+                        <span className="text-xs font-bold tracking-widest text-brand">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="mt-2 text-base font-bold text-white">{item.stage}</h3>
+                        <p className="mt-2 text-xs leading-relaxed text-muted">{item.detail}</p>
+                      </div>
+                    </TiltCard>
                   ))}
                 </div>
               </section>
@@ -254,34 +269,39 @@ function ProjectDetailContent({ id }) {
 
                 <div className="grid gap-6 md:grid-cols-2">
                   {gallery.map((item, idx) => (
-                    <button
+                    <TiltCard
                       key={item.id}
-                      type="button"
-                      onClick={() => setLightboxIndex(idx)}
-                      className="group rounded-2xl border border-zinc-800/90 bg-surface p-4 text-left transition hover:border-brand/55"
+                      maxTilt={4}
+                      className="rounded-2xl border border-zinc-800/90 bg-surface p-4"
                     >
-                      <div className="mb-3 flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand">
-                          {item.variant === 'mobile' ? (
-                            <Smartphone className="h-3.5 w-3.5" />
-                          ) : (
-                            <Monitor className="h-3.5 w-3.5" />
-                          )}
-                          {item.viewport}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-muted group-hover:text-white">
-                          <Maximize2 className="h-3.5 w-3.5" />
-                          Preview
-                        </span>
-                      </div>
-                      <ProjectPreviewCanvas
-                        project={project}
-                        viewportLabel={item.viewport}
-                        className="aspect-[16/10] w-full"
-                      />
-                      <p className="mt-3 text-sm font-semibold text-white">{item.title}</p>
-                      <p className="mt-1 text-xs text-muted">{item.caption}</p>
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setLightboxIndex(idx)}
+                        className="relative z-10 w-full text-left"
+                      >
+                        <div className="mb-3 flex items-center justify-between">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand">
+                            {item.variant === 'mobile' ? (
+                              <Smartphone className="h-3.5 w-3.5" />
+                            ) : (
+                              <Monitor className="h-3.5 w-3.5" />
+                            )}
+                            {item.viewport}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-xs text-muted group-hover:text-white">
+                            <Maximize2 className="h-3.5 w-3.5" />
+                            Preview
+                          </span>
+                        </div>
+                        <ProjectPreviewCanvas
+                          project={project}
+                          viewportLabel={item.viewport}
+                          className="aspect-[16/10] w-full"
+                        />
+                        <p className="mt-3 text-sm font-semibold text-white">{item.title}</p>
+                        <p className="mt-1 text-xs text-muted">{item.caption}</p>
+                      </button>
+                    </TiltCard>
                   ))}
                 </div>
               </section>
@@ -299,7 +319,7 @@ function ProjectDetailContent({ id }) {
 
               <Link
                 to="/contact"
-                className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
+                className="cta-lead rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
               >
                 Discuss a Similar Project
               </Link>

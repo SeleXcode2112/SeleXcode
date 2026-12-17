@@ -5,6 +5,7 @@ import { Footer } from '../components/layout/Footer';
 import { PageHero } from '../components/common/PageHero';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { Reveal } from '../components/common/Reveal';
+import { TiltCard } from '../components/common/TiltCard';
 import { ContactInfoCards } from '../components/contact/ContactInfoCards';
 import { ContactInquiryForm } from '../components/contact/ContactInquiryForm';
 import { SocialConnections } from '../components/contact/SocialConnections';
@@ -33,10 +34,10 @@ export function ContactPage() {
           <button
             type="button"
             onClick={scrollToForm}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
+            className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
           >
             <span>Send a Message</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="cta-lead-arrow h-4 w-4" />
           </button>
           <a
             href={siteConfig.cvUrl}
@@ -73,15 +74,20 @@ export function ContactPage() {
                   title="Tell Me About Your Idea"
                   subtitle="Share your scope, preferred service, and optional budget range—your message goes straight into the SeleXcode backend."
                 />
-                <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6 text-sm leading-relaxed text-muted">
-                  <p className="font-semibold text-white">
-                    {siteConfig.ownerName} · {siteConfig.role}
-                  </p>
-                  <p className="mt-2">
-                    Open to full-stack web application builds, REST API &amp; database engineering,
-                    UI/UX work, and DevOps deployments.
-                  </p>
-                </div>
+                <TiltCard
+                  maxTilt={4}
+                  className="rounded-2xl border border-zinc-800/90 bg-surface p-6 text-sm leading-relaxed text-muted"
+                >
+                  <div className="relative z-10">
+                    <p className="font-semibold text-white">
+                      {siteConfig.ownerName} · {siteConfig.role}
+                    </p>
+                    <p className="mt-2">
+                      Open to full-stack web application builds, REST API &amp; database engineering,
+                      UI/UX work, and DevOps deployments.
+                    </p>
+                  </div>
+                </TiltCard>
               </div>
 
               <div className="lg:col-span-7">
@@ -101,7 +107,10 @@ export function ContactPage() {
         <section className="border-t border-zinc-800/70 bg-canvas-alt py-24 sm:py-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <Reveal>
-              <div className="relative overflow-hidden rounded-3xl border border-brand/30 bg-surface p-8 text-center sm:p-14">
+              <TiltCard
+                maxTilt={2.5}
+                className="relative overflow-hidden rounded-3xl border border-brand/30 bg-surface p-8 text-center sm:p-14"
+              >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-28 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-brand/20 blur-3xl"
@@ -122,10 +131,10 @@ export function ContactPage() {
                     <button
                       type="button"
                       onClick={scrollToForm}
-                      className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-bright"
+                      className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
                     >
                       <span>Start the Conversation</span>
-                      <ArrowUp className="h-4 w-4" />
+                      <ArrowUp className="cta-lead-arrow h-4 w-4" />
                     </button>
                     <Link
                       to="/projects"
@@ -136,7 +145,7 @@ export function ContactPage() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </TiltCard>
             </Reveal>
           </div>
         </section>

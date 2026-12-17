@@ -2,6 +2,7 @@ import { Code2, Compass, Workflow } from 'lucide-react';
 import { growthHighlights } from '../../data/skillsPageData';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
+import { TiltCard } from '../common/TiltCard';
 
 const GROWTH_ICONS = {
   code: Code2,
@@ -41,20 +42,22 @@ export function SkillsGrowth() {
               const Icon = GROWTH_ICONS[item.icon] || Code2;
               return (
                 <Reveal key={item.title} delay={idx * 80}>
-                  <article className="group flex flex-col gap-4 rounded-2xl border border-zinc-800/90 bg-surface p-6 transition hover:border-brand/50 sm:flex-row sm:items-start">
-                    <div className="inline-flex shrink-0 self-start rounded-xl border border-brand/30 bg-brand/10 p-3 text-brand transition group-hover:scale-105">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
-                        {item.tag}
-                      </span>
-                      <h3 className="mt-1 text-lg font-bold text-white">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">
-                        {item.description}
-                      </p>
-                    </div>
-                  </article>
+                  <TiltCard maxTilt={4} className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                    <article className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-start">
+                      <div className="inline-flex shrink-0 self-start rounded-xl border border-brand/30 bg-brand/10 p-3 text-brand transition group-hover:scale-105">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+                          {item.tag}
+                        </span>
+                        <h3 className="mt-1 text-lg font-bold text-white">{item.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted">
+                          {item.description}
+                        </p>
+                      </div>
+                    </article>
+                  </TiltCard>
                 </Reveal>
               );
             })}

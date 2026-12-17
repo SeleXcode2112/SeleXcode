@@ -11,8 +11,8 @@ export function ProjectCard({ project, variant = 'standard' }) {
 
   return (
     <TiltCard
-      maxTilt={3}
-      className={`h-full rounded-2xl border border-zinc-800/90 bg-surface transition-colors duration-300 hover:border-brand/50 ${
+      maxTilt={4}
+      className={`h-full rounded-2xl border border-zinc-800/90 bg-surface ${
         isFeatured ? 'p-5 sm:p-6' : 'p-5'
       }`}
     >
@@ -72,7 +72,7 @@ export function ProjectCard({ project, variant = 'standard' }) {
               {(project.techStack || []).map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-canvas-alt px-2.5 py-1 text-xs font-medium text-zinc-200"
+                  className="chip-interactive inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-canvas-alt px-2.5 py-1 text-xs font-medium text-zinc-200"
                 >
                   <TechIcon name={tech} className="h-3.5 w-3.5 text-brand" />
                   <span>{tech}</span>

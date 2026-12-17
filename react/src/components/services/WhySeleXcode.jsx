@@ -35,8 +35,8 @@ export function WhySeleXcode() {
                 className={idx === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}
               >
                 <TiltCard
-                  maxTilt={3}
-                  className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/50"
+                  maxTilt={4}
+                  className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6"
                 >
                   <div className="relative z-10">
                     <div className="inline-flex rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand">

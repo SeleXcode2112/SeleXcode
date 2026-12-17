@@ -12,6 +12,7 @@ import {
 import profileImg from '../../assets/profile.png';
 import { siteConfig } from '../../data/siteConfig';
 import { SectionHeading } from '../common/SectionHeading';
+import { TiltCard } from '../common/TiltCard';
 
 const pillarIcons = {
   code: Code2,
@@ -76,13 +77,16 @@ export function About({ preview = false }) {
             {!preview && (
               <div className="mt-4 grid grid-cols-2 gap-3">
                 {about.highlights.map((item) => (
-                  <div
+                  <TiltCard
                     key={item.label}
-                    className="rounded-xl border border-zinc-800/80 bg-surface/90 px-4 py-3.5 transition hover:border-orange-500/45 hover:bg-surface-hover"
+                    maxTilt={4}
+                    className="rounded-xl border border-zinc-800/80 bg-surface/90 px-4 py-3.5"
                   >
-                    <p className="text-base font-bold text-orange-400">{item.value}</p>
-                    <p className="mt-0.5 text-xs text-zinc-400">{item.label}</p>
-                  </div>
+                    <div className="relative z-10">
+                      <p className="text-base font-bold text-orange-400">{item.value}</p>
+                      <p className="mt-0.5 text-xs text-zinc-400">{item.label}</p>
+                    </div>
+                  </TiltCard>
                 ))}
               </div>
             )}
@@ -100,13 +104,16 @@ export function About({ preview = false }) {
             {preview ? (
               <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {about.highlights.map((item) => (
-                  <div
+                  <TiltCard
                     key={item.label}
+                    maxTilt={4}
                     className="rounded-xl border border-zinc-800/80 bg-surface/80 px-3.5 py-2.5"
                   >
-                    <p className="text-sm font-bold text-orange-400">{item.value}</p>
-                    <p className="mt-0.5 text-[11px] text-zinc-400">{item.label}</p>
-                  </div>
+                    <div className="relative z-10">
+                      <p className="text-sm font-bold text-orange-400">{item.value}</p>
+                      <p className="mt-0.5 text-[11px] text-zinc-400">{item.label}</p>
+                    </div>
+                  </TiltCard>
                 ))}
               </div>
             ) : (
@@ -115,18 +122,21 @@ export function About({ preview = false }) {
                   {about.pillars.map((pillar) => {
                     const Icon = pillarIcons[pillar.icon] || Code2;
                     return (
-                      <div
+                      <TiltCard
                         key={pillar.title}
-                        className="rounded-xl border border-zinc-800/90 bg-surface/90 p-5 transition hover:border-orange-500/45 hover:bg-surface-hover"
+                        maxTilt={4}
+                        className="rounded-xl border border-zinc-800/90 bg-surface/90 p-5"
                       >
-                        <div className="inline-flex rounded-lg border border-orange-500/25 bg-orange-500/10 p-2 text-orange-400">
-                          <Icon className="h-4 w-4" />
+                        <div className="relative z-10">
+                          <div className="inline-flex rounded-lg border border-orange-500/25 bg-orange-500/10 p-2 text-orange-400">
+                            <Icon className="h-4 w-4" />
+                          </div>
+                          <h3 className="mt-3 text-sm font-semibold text-white">{pillar.title}</h3>
+                          <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                            {pillar.description}
+                          </p>
                         </div>
-                        <h3 className="mt-3 text-sm font-semibold text-white">{pillar.title}</h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                          {pillar.description}
-                        </p>
-                      </div>
+                      </TiltCard>
                     );
                   })}
                 </div>
@@ -139,7 +149,7 @@ export function About({ preview = false }) {
                     {about.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300"
+                        className="chip-interactive rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300"
                       >
                         {tech}
                       </span>

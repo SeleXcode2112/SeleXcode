@@ -121,7 +121,7 @@ export function ContactInquiryForm({ initialSubject = '' }) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-zinc-800/90 bg-surface p-6 shadow-xl shadow-black/30 sm:p-8"
+      className="space-y-5 rounded-2xl border border-zinc-800/90 bg-surface p-6 shadow-xl shadow-black/30 transition-colors duration-200 hover:border-brand/40 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 pb-4">
         <div>

@@ -71,7 +71,7 @@ export function TechnicalSkillsGrid() {
 
             return (
               <Reveal key={category.number} delay={index * 70} className={spanClass}>
-                <TiltCard className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/50 sm:p-7">
+                <TiltCard className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-7">
                   <div className="relative z-10 flex h-full flex-col">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-3.5">
@@ -97,7 +97,7 @@ export function TechnicalSkillsGrid() {
                       {category.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-canvas-alt px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-brand/50 hover:text-white"
+                          className="chip-interactive inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-canvas-alt px-3 py-1.5 text-xs font-medium text-zinc-200"
                         >
                           <TechIcon
                             name={tag}

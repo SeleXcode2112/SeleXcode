@@ -49,15 +49,15 @@ export function ProjectsHero() {
             <button
               type="button"
               onClick={scrollToShowcase}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
+              className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
             >
               <span>Explore Projects</span>
-              <ArrowDown className="h-4 w-4" />
+              <ArrowDown className="cta-lead-arrow h-4 w-4" />
             </button>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-brand/60 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white"
             >
               <span>Contact Me</span>
               <ArrowRight className="h-4 w-4 text-brand" />

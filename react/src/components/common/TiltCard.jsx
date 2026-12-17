@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Interactive card container with subtle pointer-driven 3D tilt and ambient spotlight.
+ * Interactive card container with pointer-driven 3D tilt, elevated hover lift, and spotlight.
  */
-export function TiltCard({ children, className = '', maxTilt = 4 }) {
+export function TiltCard({ children, className = '', maxTilt = 5 }) {
   const cardRef = useRef(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [style, setStyle] = useState({});
@@ -25,7 +25,7 @@ export function TiltCard({ children, className = '', maxTilt = 4 }) {
     const rotateX = (0.5 - y) * maxTilt * 2;
 
     setStyle({
-      transform: `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`,
+      transform: `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-5px)`,
       '--spot-x': `${(x * 100).toFixed(1)}%`,
       '--spot-y': `${(y * 100).toFixed(1)}%`,
     });
@@ -41,14 +41,14 @@ export function TiltCard({ children, className = '', maxTilt = 4 }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={style}
-      className={`group relative transition-transform duration-300 ease-out will-change-transform ${className}`}
+      className={`group card-interactive relative will-change-transform ${className}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            'radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(234, 88, 12, 0.12), transparent 60%)',
+            'radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(234, 88, 12, 0.16), transparent 62%)',
         }}
       />
       {children}

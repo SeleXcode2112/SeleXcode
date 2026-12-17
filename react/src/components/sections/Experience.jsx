@@ -109,25 +109,28 @@ export function Experience({ preview = false }) {
                 const meta = TYPE_META[item.type] || TYPE_META.work;
                 const Icon = meta.icon;
                 return (
-                  <div
+                  <TiltCard
                     key={item._id || `${item.role}-${idx}`}
-                    className="flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-surface p-5 transition hover:border-brand/45"
+                    maxTilt={4}
+                    className="flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-surface p-5"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-orange-300">
-                          <Icon className="h-3 w-3" />
-                          {meta.label}
-                        </span>
-                        <span className="text-xs text-zinc-400">{item.period}</span>
+                    <div className="relative z-10 flex h-full flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-orange-300">
+                            <Icon className="h-3 w-3" />
+                            {meta.label}
+                          </span>
+                          <span className="text-xs text-zinc-400">{item.period}</span>
+                        </div>
+                        <h3 className="mt-3 text-base font-bold text-white">{item.role}</h3>
+                        <p className="mt-1 text-xs font-semibold text-brand">{item.organization}</p>
                       </div>
-                      <h3 className="mt-3 text-base font-bold text-white">{item.role}</h3>
-                      <p className="mt-1 text-xs font-semibold text-brand">{item.organization}</p>
+                      <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-muted">
+                        {item.description}
+                      </p>
                     </div>
-                    <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-muted">
-                      {item.description}
-                    </p>
-                  </div>
+                  </TiltCard>
                 );
               })}
             </div>
@@ -173,8 +176,8 @@ export function Experience({ preview = false }) {
                       </div>
 
                       <TiltCard
-                        maxTilt={2.5}
-                        className="rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/50"
+                        maxTilt={4}
+                        className="rounded-2xl border border-zinc-800/90 bg-surface p-6"
                       >
                         <div className="relative z-10">
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -230,46 +233,50 @@ export function Experience({ preview = false }) {
 
             <aside className="space-y-6 lg:col-span-4">
               <Reveal delay={100}>
-                <div className="rounded-2xl border border-brand/30 bg-surface p-6">
-                  <div className="inline-flex rounded-xl border border-brand/30 bg-brand/10 p-3 text-brand">
-                    <Award className="h-5 w-5" />
+                <TiltCard maxTilt={4} className="rounded-2xl border border-brand/30 bg-surface p-6">
+                  <div className="relative z-10">
+                    <div className="inline-flex rounded-xl border border-brand/30 bg-brand/10 p-3 text-brand">
+                      <Award className="h-5 w-5" />
+                    </div>
+                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                      Verified Credential
+                    </p>
+                    <h3 className="mt-1 text-lg font-bold text-white">Evangadi Certificate</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      AI-Powered Full-Stack Web App Development (6-Month Program) — completed hands-on
+                      training across React, Node.js, REST APIs, and database architecture.
+                    </p>
                   </div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-                    Verified Credential
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold text-white">Evangadi Certificate</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    AI-Powered Full-Stack Web App Development (6-Month Program) — completed hands-on
-                    training across React, Node.js, REST APIs, and database architecture.
-                  </p>
-                </div>
+                </TiltCard>
               </Reveal>
 
               <Reveal delay={160}>
-                <div className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
-                  <div className="inline-flex rounded-xl border border-brand/30 bg-brand/10 p-3 text-brand">
-                    <GraduationCap className="h-5 w-5" />
-                  </div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-                    Academic Foundation
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold text-white">University of Gondar</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    Computer Science (3rd Year) — combining university-level algorithms, data
-                    structures, and database theory with modern web engineering.
-                  </p>
+                <TiltCard maxTilt={4} className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
+                  <div className="relative z-10">
+                    <div className="inline-flex rounded-xl border border-brand/30 bg-brand/10 p-3 text-brand">
+                      <GraduationCap className="h-5 w-5" />
+                    </div>
+                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                      Academic Foundation
+                    </p>
+                    <h3 className="mt-1 text-lg font-bold text-white">University of Gondar</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      Computer Science (3rd Year) — combining university-level algorithms, data
+                      structures, and database theory with modern web engineering.
+                    </p>
 
-                  <div className="mt-6 border-t border-zinc-800/80 pt-5">
-                    <a
-                      href={siteConfig.cvUrl}
-                      download={siteConfig.cvFilename}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
-                    >
-                      <Download className="h-4 w-4" />
-                      <span>Download CV (PDF)</span>
-                    </a>
+                    <div className="mt-6 border-t border-zinc-800/80 pt-5">
+                      <a
+                        href={siteConfig.cvUrl}
+                        download={siteConfig.cvFilename}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
+                      >
+                        <Download className="h-4 w-4" />
+                        <span>Download CV (PDF)</span>
+                      </a>
+                    </div>
                   </div>
-                </div>
+                </TiltCard>
               </Reveal>
             </aside>
           </div>

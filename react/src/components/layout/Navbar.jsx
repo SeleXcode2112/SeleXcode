@@ -74,7 +74,7 @@ export function Navbar() {
           </Link>
           <Link
             to="/contact"
-            className="rounded-lg bg-brand px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
+            className="cta-lead inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/30 transition hover:bg-brand-bright"
           >
             Hire Me
           </Link>
@@ -115,7 +115,7 @@ export function Navbar() {
               <Link
                 to="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex-1 rounded-lg bg-brand px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-brand-bright"
+                className="cta-lead flex-1 rounded-lg bg-brand px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-brand-bright"
               >
                 Hire Me
               </Link>

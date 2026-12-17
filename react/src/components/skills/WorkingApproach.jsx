@@ -40,7 +40,7 @@ export function WorkingApproach() {
             const Icon = STRENGTH_ICONS[strength.icon] || Lightbulb;
             return (
               <Reveal key={strength.title} delay={idx * 65}>
-                <TiltCard className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 transition-colors duration-300 hover:border-brand/50">
+                <TiltCard className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6">
                   <div className="relative z-10 flex h-full flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between">
