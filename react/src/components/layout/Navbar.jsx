@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, ShieldCheck, User, X } from 'lucide-react';
 import { Logo } from '../common/Logo';
+import { ThemeToggle } from '../common/ThemeToggle';
 import { siteConfig } from '../../data/siteConfig';
 import { useAuth } from '../../context/AuthContext';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
@@ -67,7 +68,8 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeToggle />
           <Link
             to={isAuthenticated ? (isAdmin ? '/admin' : '/account') : '/login'}
             className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-orange-500/60 hover:text-orange-400"
@@ -83,15 +85,18 @@ export function Navbar() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileOpen}
-          className="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-surface p-2 text-zinc-200 transition hover:border-orange-500/60 hover:text-orange-400 md:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            className="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-surface p-2 text-zinc-200 transition hover:border-orange-500/60 hover:text-orange-400"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (

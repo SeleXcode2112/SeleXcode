@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Logo } from '../common/Logo';
+import { ThemeToggle } from '../common/ThemeToggle';
 
 export function AdminLayout({ children }) {
   const { user, logout } = useAuth();
@@ -19,6 +20,7 @@ export function AdminLayout({ children }) {
             </span>
           </div>
           <div className="flex items-center gap-3 text-sm">
+            <ThemeToggle />
             <Link
               to="/"
               className="hidden items-center gap-1.5 rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-brand/55 hover:text-white sm:inline-flex"

@@ -13,7 +13,7 @@ export function Hero() {
         src={heroBanner}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-115 contrast-105 saturate-110"
+        className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-115 contrast-105 saturate-110"
       />
 
       <div

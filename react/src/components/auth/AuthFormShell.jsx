@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Logo } from '../common/Logo';
+import { ThemeToggle } from '../common/ThemeToggle';
 
 /**
  * Shared dark-tech backdrop and card container for login and registration pages.
@@ -16,6 +17,10 @@ export function AuthFormShell({ icon, title, subtitle, children }) {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/15 blur-3xl"
       />
+
+      <div className="absolute top-4 right-4 z-20">
+        <ThemeToggle />
+      </div>
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center">
         <Link to="/" className="mb-8" aria-label="Back to SeleXcode">
