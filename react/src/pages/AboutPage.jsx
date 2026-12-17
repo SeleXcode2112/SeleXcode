@@ -16,7 +16,7 @@ export function AboutPage() {
           eyebrow="ABOUT ME"
           titleStart="Meet "
           titleHighlight={siteConfig.ownerName}
-          description="Computer Science student at the University of Gondar and Full-Stack Software Engineer behind SeleXcode—focused on clean architecture, maintainable code, and practical web solutions."
+          description="Full-Stack Software Engineer and founder of SeleXcode—building reliable web applications, scalable REST APIs, and intuitive user interfaces from concept to deployment."
         >
           <Link
             to="/projects"

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.png';
+import { siteConfig } from '../../data/siteConfig';
 
 export function ProjectsHero() {
   function scrollToShowcase() {
@@ -62,6 +63,14 @@ export function ProjectsHero() {
               <span>Contact Me</span>
               <ArrowRight className="h-4 w-4 text-brand" />
             </Link>
+            <a
+              href={siteConfig.cvUrl}
+              download={siteConfig.cvFilename}
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-5 py-3 text-sm font-semibold text-zinc-200 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white"
+            >
+              <Download className="h-4 w-4 text-brand" />
+              <span>Download CV</span>
+            </a>
           </div>
         </div>
       </div>

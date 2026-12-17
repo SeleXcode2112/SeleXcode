@@ -5,7 +5,6 @@ import {
   Award,
   Briefcase,
   CheckCircle2,
-  Download,
   GraduationCap,
   MapPin,
 } from 'lucide-react';
@@ -13,7 +12,6 @@ import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 import { fallbackExperience } from '../../data/portfolioFallback';
-import { siteConfig } from '../../data/siteConfig';
 import { useFetch } from '../../hooks/useFetch';
 import { experienceService } from '../../services/portfolioService';
 
@@ -143,14 +141,6 @@ export function Experience({ preview = false }) {
                 <span>Explore Full Timeline &amp; Certificate</span>
                 <ArrowRight className="cta-lead-arrow h-4 w-4" />
               </Link>
-              <a
-                href={siteConfig.cvUrl}
-                download={siteConfig.cvFilename}
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-surface px-4 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-brand/60 hover:text-white"
-              >
-                <Download className="h-4 w-4 text-brand" />
-                <span>Download CV</span>
-              </a>
             </div>
           </>
         ) : (
@@ -264,17 +254,6 @@ export function Experience({ preview = false }) {
                       Computer Science (3rd Year) — combining university-level algorithms, data
                       structures, and database theory with modern web engineering.
                     </p>
-
-                    <div className="mt-6 border-t border-zinc-800/80 pt-5">
-                      <a
-                        href={siteConfig.cvUrl}
-                        download={siteConfig.cvFilename}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
-                      >
-                        <Download className="h-4 w-4" />
-                        <span>Download CV (PDF)</span>
-                      </a>
-                    </div>
                   </div>
                 </TiltCard>
               </Reveal>

@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Code2,
-  Download,
   MapPin,
   ShieldCheck,
   Zap,
@@ -42,7 +41,7 @@ export function About({ preview = false }) {
           <div className={preview ? 'lg:col-span-4' : 'lg:col-span-5'}>
             <div
               className={`group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-surface shadow-2xl shadow-black/50 ring-1 ring-orange-500/15 ${
-                preview ? 'mx-auto max-w-[260px] lg:max-w-none' : ''
+                preview ? 'mx-auto max-w-[260px] lg:max-w-none' : 'mx-auto w-[85%]'
               }`}
             >
               <div className={`${preview ? 'aspect-square' : 'aspect-[4/5]'} w-full overflow-hidden`}>
@@ -177,15 +176,6 @@ export function About({ preview = false }) {
                   <ArrowUpRight className="cta-lead-arrow h-4 w-4" />
                 </Link>
               )}
-
-              <a
-                href={siteConfig.cvUrl}
-                download={siteConfig.cvFilename}
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-700/80 bg-surface px-4 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-brand/60 hover:text-white"
-              >
-                <Download className="h-4 w-4 text-brand" />
-                <span>Download CV</span>
-              </a>
             </div>
           </div>
         </div>

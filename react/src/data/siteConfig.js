@@ -15,7 +15,7 @@ export const siteConfig = {
   about: {
     eyebrow: 'About Solomon Tareke',
     title: 'Build apps. Solve problems. Make impact.',
-    lead: 'I am Solomon Tareke, a Computer Science student at the University of Gondar and Full-Stack Software Engineer behind SeleXcode—dedicated to building fast, maintainable web applications that solve real problems.',
+    lead: 'I am Solomon Tareke, the Full-Stack Software Engineer behind SeleXcode—dedicated to turning complex ideas into fast, secure, and maintainable web applications that create real impact.',
     body: 'Trained through Evangadi Tech’s 6-month AI-powered Full-Stack Web App Development program and backed by hands-on builds like EvangadiForum and AutoCoreGarage, I engineer clean SQL/NoSQL schemas, resilient Node.js & NestJS APIs, and responsive React & Next.js interfaces.',
     highlights: [
       { value: 'MERN', label: 'Core Full-Stack Architecture' },

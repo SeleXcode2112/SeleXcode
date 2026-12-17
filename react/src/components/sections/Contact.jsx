@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Download, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { TiltCard } from '../common/TiltCard';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
@@ -91,14 +91,6 @@ export function Contact({ preview = false }) {
                   <span>Open Inquiry Form</span>
                   <ArrowRight className="cta-lead-arrow h-4 w-4" />
                 </Link>
-                <a
-                  href={siteConfig.cvUrl}
-                  download={siteConfig.cvFilename}
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-canvas px-5 py-3 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-white"
-                >
-                  <Download className="h-4 w-4 text-brand" />
-                  <span>Download CV</span>
-                </a>
               </div>
             </div>
           </TiltCard>
@@ -122,16 +114,6 @@ export function Contact({ preview = false }) {
                     Whether you need a full-stack web application, REST API architecture, UI/UX design,
                     or deployment support, share your requirements and I will follow up promptly.
                   </p>
-                  <div className="border-t border-zinc-800/80 pt-4">
-                    <a
-                      href={siteConfig.cvUrl}
-                      download={siteConfig.cvFilename}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand/40 bg-canvas px-4 py-2.5 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-surface-hover hover:text-white"
-                    >
-                      <Download className="h-4 w-4 text-brand" />
-                      <span>Download CV (PDF)</span>
-                    </a>
-                  </div>
                 </div>
               </TiltCard>
 
