@@ -1,0 +1,26 @@
+import { apiRequest } from './apiClient';
+
+function createResourceService(resourcePath) {
+  return {
+    list: () => apiRequest(`/${resourcePath}`),
+    create: (data) =>
+      apiRequest(`/${resourcePath}`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+    update: (id, data) =>
+      apiRequest(`/${resourcePath}/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data),
+      }),
+    remove: (id) =>
+      apiRequest(`/${resourcePath}/${id}`, {
+        method: 'DELETE',
+      }),
+  };
+}
+
+export const skillService = createResourceService('skills');
+export const experienceService = createResourceService('experience');
+export const serviceItemService = createResourceService('services');
+export const testimonialService = createResourceService('testimonials');
