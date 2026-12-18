@@ -11,11 +11,12 @@ export const authService = {
       method: 'POST',
       body: JSON.stringify(credentials),
     }),
-  logout: () =>
+  logout: (token) =>
     apiRequest('/auth/logout', {
       method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     }),
-  getMe: () => apiRequest('/auth/me'),
+  getMe: () => apiRequest('/auth/me', { cache: 'no-store' }),
   updateProfile: (payload) =>
     apiRequest('/auth/me', {
       method: 'PUT',

@@ -5,9 +5,16 @@ const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_NAME_LENGTH = 80;
+const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_LENGTH = 128;
 
-function signToken(userId) {
-  return jwt.sign({ id: userId }, env.jwtSecret, { expiresIn: env.jwtExpiresIn });
+function signToken(user) {
+  return jwt.sign(
+    { id: user._id, tv: user.tokenVersion ?? 0 },
+    env.jwtSecret,
+    { algorithm: 'HS256', expiresIn: env.jwtExpiresIn }
+  );
 }
 
 function serializeUser(user) {
@@ -21,22 +28,33 @@ function serializeUser(user) {
   };
 }
 
+function readStringField(value) {
+  return typeof value === 'string' ? value : '';
+}
+
 const register = asyncHandler(async (req, res) => {
-  const fName = String(req.body.f_name || req.body.firstName || '').trim();
-  const lName = String(req.body.l_name || req.body.lastName || '').trim();
-  const email = String(req.body.email || '').trim().toLowerCase();
-  const password = String(req.body.password || '');
+  const fName = readStringField(req.body.f_name || req.body.firstName).trim();
+  const lName = readStringField(req.body.l_name || req.body.lastName).trim();
+  const email = readStringField(req.body.email).trim().toLowerCase();
+  const password = readStringField(req.body.password);
 
   if (!fName || !lName || !email || !password) {
     throw new ApiError(400, 'First name, last name, email, and password are required');
+  }
+
+  if (fName.length > MAX_NAME_LENGTH || lName.length > MAX_NAME_LENGTH) {
+    throw new ApiError(400, `Names cannot exceed ${MAX_NAME_LENGTH} characters`);
   }
 
   if (!EMAIL_PATTERN.test(email)) {
     throw new ApiError(400, 'Please enter a valid email address');
   }
 
-  if (password.length < 8) {
-    throw new ApiError(400, 'Password must be at least 8 characters long');
+  if (password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH) {
+    throw new ApiError(
+      400,
+      `Password must be between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters`
+    );
   }
 
   const existing = await User.findOne({ email });
@@ -53,7 +71,7 @@ const register = asyncHandler(async (req, res) => {
     role: 'user',
   });
 
-  const token = signToken(user._id);
+  const token = signToken(user);
   res.status(201).json({
     success: true,
     token,
@@ -62,11 +80,11 @@ const register = asyncHandler(async (req, res) => {
 });
 
 const login = asyncHandler(async (req, res) => {
-  const email = String(req.body.email || '').trim().toLowerCase();
-  const password = String(req.body.password || '');
+  const email = readStringField(req.body.email).trim().toLowerCase();
+  const password = readStringField(req.body.password);
 
-  if (!email || !password) {
-    throw new ApiError(400, 'Email and password are required');
+  if (!email || !password || !EMAIL_PATTERN.test(email) || password.length > MAX_PASSWORD_LENGTH) {
+    throw new ApiError(401, 'Invalid email or password');
   }
 
   const user = await User.findOne({ email }).select('+password');
@@ -74,7 +92,7 @@ const login = asyncHandler(async (req, res) => {
     throw new ApiError(401, 'Invalid email or password');
   }
 
-  const token = signToken(user._id);
+  const token = signToken(user);
   res.json({
     success: true,
     token,
@@ -83,15 +101,20 @@ const login = asyncHandler(async (req, res) => {
 });
 
 const getMe = asyncHandler(async (req, res) => {
+  res.set('Cache-Control', 'no-store');
   res.json({ success: true, user: serializeUser(req.user) });
 });
 
 const updateProfile = asyncHandler(async (req, res) => {
-  const fName = String(req.body.f_name || req.body.firstName || '').trim();
-  const lName = String(req.body.l_name || req.body.lastName || '').trim();
+  const fName = readStringField(req.body.f_name || req.body.firstName).trim();
+  const lName = readStringField(req.body.l_name || req.body.lastName).trim();
 
   if (!fName || !lName) {
     throw new ApiError(400, 'First name and last name are required');
+  }
+
+  if (fName.length > MAX_NAME_LENGTH || lName.length > MAX_NAME_LENGTH) {
+    throw new ApiError(400, `Names cannot exceed ${MAX_NAME_LENGTH} characters`);
   }
 
   const updated = await User.findByIdAndUpdate(
@@ -108,15 +131,22 @@ const updateProfile = asyncHandler(async (req, res) => {
 });
 
 const changePassword = asyncHandler(async (req, res) => {
-  const currentPassword = String(req.body.currentPassword || '');
-  const newPassword = String(req.body.newPassword || '');
+  const currentPassword = readStringField(req.body.currentPassword);
+  const newPassword = readStringField(req.body.newPassword);
 
   if (!currentPassword || !newPassword) {
     throw new ApiError(400, 'Current password and new password are required');
   }
 
-  if (newPassword.length < 8) {
-    throw new ApiError(400, 'New password must be at least 8 characters long');
+  if (newPassword.length < MIN_PASSWORD_LENGTH || newPassword.length > MAX_PASSWORD_LENGTH) {
+    throw new ApiError(
+      400,
+      `New password must be between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters`
+    );
+  }
+
+  if (currentPassword === newPassword) {
+    throw new ApiError(400, 'New password must differ from current password');
   }
 
   const user = await User.findById(req.user._id).select('+password');
@@ -125,12 +155,29 @@ const changePassword = asyncHandler(async (req, res) => {
   }
 
   user.password = newPassword;
+  user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+  user.passwordChangedAt = new Date();
   await user.save();
 
-  res.json({ success: true, message: 'Password updated successfully' });
+  const token = signToken(user);
+  res.json({
+    success: true,
+    message: 'Password updated successfully',
+    token,
+  });
 });
 
-const logout = asyncHandler(async (_req, res) => {
+const logout = asyncHandler(async (req, res) => {
+  const authHeader = req.headers.authorization || '';
+  if (authHeader.startsWith('Bearer ')) {
+    const token = authHeader.slice(7).trim();
+    try {
+      const decoded = jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] });
+      await User.findByIdAndUpdate(decoded.id, { $inc: { tokenVersion: 1 } });
+    } catch {
+      // Ignore expired/invalid tokens on logout
+    }
+  }
   res.json({ success: true, message: 'Signed out successfully' });
 });
 

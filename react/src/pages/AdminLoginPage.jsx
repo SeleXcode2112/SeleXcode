@@ -53,6 +53,7 @@ export function AdminLoginPage() {
           <input
             id="login-email"
             type="email"
+            autoComplete="email"
             placeholder="you@example.com"
             required
             value={email}
@@ -67,6 +68,7 @@ export function AdminLoginPage() {
           </label>
           <PasswordInput
             id="login-password"
+            autoComplete="current-password"
             placeholder="••••••••"
             required
             value={password}

@@ -82,6 +82,7 @@ export function RegisterPage() {
             <input
               id="reg-fname"
               type="text"
+              autoComplete="given-name"
               placeholder="First name"
               required
               value={form.f_name}
@@ -96,6 +97,7 @@ export function RegisterPage() {
             <input
               id="reg-lname"
               type="text"
+              autoComplete="family-name"
               placeholder="Last name"
               required
               value={form.l_name}
@@ -112,6 +114,7 @@ export function RegisterPage() {
           <input
             id="reg-email"
             type="email"
+            autoComplete="email"
             placeholder="you@example.com"
             required
             value={form.email}
@@ -126,6 +129,7 @@ export function RegisterPage() {
           </label>
           <PasswordInput
             id="reg-password"
+            autoComplete="new-password"
             placeholder="••••••••"
             required
             minLength={8}
@@ -141,6 +145,7 @@ export function RegisterPage() {
           </label>
           <PasswordInput
             id="reg-confirm"
+            autoComplete="new-password"
             placeholder="••••••••"
             required
             minLength={8}
