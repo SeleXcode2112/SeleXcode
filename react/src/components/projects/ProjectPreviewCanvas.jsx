@@ -220,23 +220,108 @@ function WireframeScene({ theme }) {
   );
 }
 
+function MobileWireframeScene() {
+  return (
+    <div className="flex h-full flex-col justify-between gap-2 p-2.5">
+      <div className="flex items-center justify-between rounded-md border border-zinc-800 bg-zinc-900/90 px-2 py-1.5">
+        <div className="h-1.5 w-10 rounded bg-brand/85" />
+        <div className="h-1.5 w-4 rounded bg-zinc-600" />
+      </div>
+      <div className="rounded-lg border border-brand/25 bg-zinc-900/90 p-2.5">
+        <div className="h-2 w-16 rounded bg-white/75" />
+        <div className="mt-1.5 h-1.5 w-full rounded bg-zinc-600/70" />
+        <div className="mt-2 h-4 w-12 rounded bg-brand/75" />
+      </div>
+      <div className="space-y-1.5">
+        {[1, 2].map((row) => (
+          <div
+            key={row}
+            className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-2"
+          >
+            <div className="h-1.5 w-3/4 rounded bg-zinc-300/70" />
+            <div className="mt-1 h-1 w-1/2 rounded bg-zinc-600/70" />
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-around rounded-md border border-zinc-800 bg-zinc-900/90 py-1.5">
+        <span className="h-1.5 w-3 rounded bg-brand" />
+        <span className="h-1.5 w-3 rounded bg-zinc-600" />
+        <span className="h-1.5 w-3 rounded bg-zinc-600" />
+      </div>
+    </div>
+  );
+}
+
 /**
- * Renders an authentic project screenshot when provided, or an editorial wireframe preview.
+ * Renders an authentic project screenshot (fully visible via object-contain) or wireframe preview.
+ * Supports both 'desktop' browser frames and 'mobile' phone frames.
  */
-export function ProjectPreviewCanvas({ project, className = '', viewportLabel = '' }) {
+export function ProjectPreviewCanvas({
+  project,
+  className = '',
+  viewportLabel = '',
+  variant = 'desktop',
+}) {
   const accent = THEME_ACCENTS[project.previewTheme] || THEME_ACCENTS.ecommerce;
+  const isMobile = variant === 'mobile';
+  const activeImage = isMobile ? project.mobileImageUrl || project.imageUrl : project.imageUrl;
+
+  if (isMobile) {
+    return (
+      <div
+        className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-zinc-800/90 bg-canvas p-3 sm:p-4 ${className}`}
+      >
+        <div
+          className={`flex h-full aspect-[9/16] max-w-full flex-col overflow-hidden rounded-[1.35rem] border-2 border-zinc-700/90 bg-surface shadow-xl transition-transform duration-500 group-hover:scale-[1.03]`}
+        >
+          {/* Phone Notch & Status Header */}
+          <div className="flex items-center justify-between border-b border-zinc-800/90 bg-surface px-3 py-1.5">
+            <span className="text-[9px] font-medium text-zinc-400">Mobile</span>
+            <span className="h-1.5 w-8 rounded-full bg-zinc-700" />
+            <span className={`rounded px-1.5 py-0.5 text-[8px] font-medium ${accent.pill}`}>
+              9:16
+            </span>
+          </div>
+
+          {activeImage ? (
+            <div className="relative flex-1 overflow-hidden bg-canvas-alt">
+              <img
+                src={activeImage}
+                alt={`${project.title} mobile preview`}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-contain p-1"
+              />
+            </div>
+          ) : (
+            <div className={`relative flex-1 bg-gradient-to-br ${accent.bar}`}>
+              <MobileWireframeScene />
+            </div>
+          )}
+
+          {/* Home Indicator */}
+          <div className="flex justify-center border-t border-zinc-800/80 bg-surface py-1.5">
+            <span className="h-1 w-10 rounded-full bg-zinc-700" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
       className={`relative overflow-hidden rounded-xl border border-zinc-800/90 bg-canvas ${className}`}
     >
-      {project.imageUrl ? (
-        <img
-          src={project.imageUrl}
-          alt={`${project.title} preview`}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+      {activeImage ? (
+        <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${accent.bar} bg-canvas-alt`}>
+          <img
+            src={activeImage}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </div>
       ) : (
         <div className="flex h-full flex-col transition-transform duration-500 group-hover:scale-[1.03]">
           {/* Browser Chrome */}

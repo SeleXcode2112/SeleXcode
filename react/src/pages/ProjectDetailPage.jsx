@@ -28,6 +28,27 @@ function findLocalProject(idOrSlug) {
   );
 }
 
+function getProjectGallery(project) {
+  if (!project) return [];
+  if (project.caseStudy?.gallery?.length > 0) return project.caseStudy.gallery;
+  return [
+    {
+      id: 'desktop-view',
+      title: `${project.title} — Desktop Layout`,
+      viewport: 'Desktop View',
+      caption: 'Full-screen desktop interface overview.',
+      variant: 'desktop',
+    },
+    {
+      id: 'mobile-view',
+      title: `${project.title} — Mobile Layout`,
+      viewport: 'Mobile View',
+      caption: 'Responsive mobile phone viewport.',
+      variant: 'mobile',
+    },
+  ];
+}
+
 export function ProjectDetailPage() {
   const { id } = useParams();
   return <ProjectDetailContent key={id} id={id} />;
@@ -38,6 +59,7 @@ function ProjectDetailContent({ id }) {
   const [project, setProject] = useState(localMatch || null);
   const [loading, setLoading] = useState(!localMatch);
   const [error, setError] = useState('');
+  const [heroViewport, setHeroViewport] = useState('desktop');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
@@ -63,7 +85,7 @@ function ProjectDetailContent({ id }) {
     };
   }, [id]);
 
-  const gallery = project?.caseStudy?.gallery || [];
+  const gallery = getProjectGallery(project);
 
   return (
     <div className="min-h-screen bg-canvas text-white">
@@ -144,10 +166,50 @@ function ProjectDetailContent({ id }) {
                 )}
               </div>
 
-              <ProjectPreviewCanvas
-                project={project}
-                className="mt-4 aspect-[16/9] w-full shadow-2xl shadow-black/50"
-              />
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                    Interactive Preview
+                  </span>
+                  <div className="inline-flex rounded-xl border border-zinc-800 bg-surface p-1">
+                    <button
+                      type="button"
+                      onClick={() => setHeroViewport('desktop')}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                        heroViewport === 'desktop'
+                          ? 'bg-brand text-white'
+                          : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <Monitor className="h-3.5 w-3.5" />
+                      <span>Desktop</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHeroViewport('mobile')}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                        heroViewport === 'mobile'
+                          ? 'bg-brand text-white'
+                          : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <Smartphone className="h-3.5 w-3.5" />
+                      <span>Mobile</span>
+                    </button>
+                  </div>
+                </div>
+
+                <ProjectPreviewCanvas
+                  project={project}
+                  variant={heroViewport}
+                  viewportLabel={heroViewport === 'mobile' ? 'Mobile View' : 'Desktop View'}
+                  className={
+                    heroViewport === 'mobile'
+                      ? 'mx-auto h-[460px] w-full max-w-sm shadow-2xl shadow-black/50'
+                      : 'aspect-[16/9] w-full shadow-2xl shadow-black/50'
+                  }
+                />
+              </div>
             </header>
 
             {/* 2. Project Objectives */}
@@ -296,6 +358,7 @@ function ProjectDetailContent({ id }) {
                         <ProjectPreviewCanvas
                           project={project}
                           viewportLabel={item.viewport}
+                          variant={item.variant}
                           className="aspect-[16/10] w-full"
                         />
                         <p className="mt-3 text-sm font-semibold text-white">{item.title}</p>

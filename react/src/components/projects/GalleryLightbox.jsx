@@ -55,10 +55,11 @@ export function GalleryLightbox({ items, activeIndex, project, onClose, onNaviga
           <ProjectPreviewCanvas
             project={project}
             viewportLabel={item.viewport}
+            variant={item.variant}
             className={
               item.variant === 'mobile'
-                ? 'aspect-[9/14] w-full max-w-xs'
-                : 'aspect-[16/10] w-full'
+                ? 'h-[65vh] max-h-[540px] w-full max-w-sm'
+                : 'aspect-[16/10] max-h-[70vh] w-full'
             }
           />
         </div>

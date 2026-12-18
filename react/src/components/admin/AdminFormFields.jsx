@@ -82,7 +82,7 @@ function ImageFieldControl({ field, value, onChange }) {
           className="inline-flex items-center gap-1.5 rounded-xl border border-brand/45 bg-brand/10 px-3.5 py-2 text-xs font-semibold text-orange-300 transition hover:bg-brand/20 hover:text-white disabled:opacity-60"
         >
           <Upload className="h-3.5 w-3.5" />
-          <span>{processing ? 'Optimizing...' : 'Upload Image'}</span>
+          <span>{processing ? 'Optimizing...' : field.uploadLabel || 'Upload Image'}</span>
         </button>
       </div>
 
@@ -93,7 +93,11 @@ function ImageFieldControl({ field, value, onChange }) {
           <img
             src={value}
             alt="Preview"
-            className="max-h-40 w-full rounded-lg bg-canvas-alt object-contain"
+            className={
+              field.previewAspect === 'mobile'
+                ? 'mx-auto aspect-[9/16] max-h-48 rounded-lg border border-zinc-800 bg-canvas-alt object-contain p-1'
+                : 'max-h-40 w-full rounded-lg bg-canvas-alt object-contain'
+            }
           />
           <button
             type="button"
@@ -107,7 +111,7 @@ function ImageFieldControl({ field, value, onChange }) {
       ) : (
         <div className="flex items-center gap-2 rounded-xl border border-dashed border-zinc-800 bg-canvas/50 px-3.5 py-2.5 text-[11px] text-muted">
           <ImagePlus className="h-4 w-4 text-brand" />
-          <span>Leave blank to display the SeleXcode placeholder frame.</span>
+          <span>{field.emptyHint || 'Leave blank to display the SeleXcode placeholder frame.'}</span>
         </div>
       )}
     </div>

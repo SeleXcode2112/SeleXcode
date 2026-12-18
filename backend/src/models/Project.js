@@ -74,6 +74,11 @@ const projectSchema = new mongoose.Schema(
       default: '',
       trim: true,
     },
+    mobileImageUrl: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     liveUrl: {
       type: String,
       default: '',

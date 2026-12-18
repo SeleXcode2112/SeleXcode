@@ -101,9 +101,19 @@ export const projectConfig = {
     },
     {
       name: 'imageUrl',
-      label: 'Screenshot / Cover Image (URL or Upload, optional)',
+      label: 'Desktop Screenshot / Cover Image (URL or Upload, optional)',
       type: 'image',
-      placeholder: 'https://... or upload an image',
+      uploadLabel: 'Upload Desktop',
+      placeholder: 'https://... or upload desktop screenshot',
+    },
+    {
+      name: 'mobileImageUrl',
+      label: 'Mobile View Screenshot (URL or Upload, optional)',
+      type: 'image',
+      uploadLabel: 'Upload Mobile',
+      previewAspect: 'mobile',
+      emptyHint: 'Optional dedicated mobile screenshot (falls back to Desktop or mobile wireframe).',
+      placeholder: 'https://... or upload mobile screenshot',
     },
     {
       name: 'liveUrl',
@@ -141,6 +151,7 @@ export const projectConfig = {
     techStack: '',
     categories: '',
     imageUrl: '',
+    mobileImageUrl: '',
     liveUrl: '',
     repoUrl: '',
     order: 0,
@@ -159,6 +170,7 @@ export const projectConfig = {
       techStack: Array.isArray(item.techStack) ? item.techStack.join(', ') : '',
       categories: Array.isArray(item.categories) ? item.categories.join(', ') : '',
       imageUrl: item.imageUrl || '',
+      mobileImageUrl: item.mobileImageUrl || '',
       liveUrl: item.liveUrl || '',
       repoUrl: item.repoUrl || '',
       order: item.order ?? 0,
@@ -180,6 +192,7 @@ export const projectConfig = {
       description: values.description.trim(),
       techStack: splitCsv(values.techStack),
       imageUrl: values.imageUrl.trim(),
+      mobileImageUrl: values.mobileImageUrl.trim(),
       liveUrl: values.liveUrl.trim(),
       repoUrl: values.repoUrl.trim(),
       order: toOrderNumber(values.order),
@@ -193,7 +206,12 @@ export const projectConfig = {
       title: item.title,
       subtitle: item.summary,
       chips: item.techStack || [],
-      metaLine: [item.liveUrl ? 'Live URL set' : '', item.repoUrl ? 'Repo URL set' : '']
+      metaLine: [
+        item.imageUrl ? 'Desktop img' : '',
+        item.mobileImageUrl ? 'Mobile img' : '',
+        item.liveUrl ? 'Live URL' : '',
+        item.repoUrl ? 'Repo URL' : '',
+      ]
         .filter(Boolean)
         .join(' · '),
     };
