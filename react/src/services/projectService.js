@@ -31,7 +31,7 @@ export const projectService = {
     return res;
   },
   getByIdOrSlug: async (idOrSlug) => {
-    const res = await apiRequest(`/projects/${idOrSlug}`);
+    const res = await apiRequest(`/projects/${encodeURIComponent(idOrSlug)}`);
     if (res?.data) {
       cachedDetails.set(String(idOrSlug).toLowerCase(), res.data);
       if (res.data.slug) cachedDetails.set(res.data.slug.toLowerCase(), res.data);

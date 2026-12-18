@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { siteConfig } from '../data/siteConfig';
+import { API_BASE_URL } from '../services/apiClient';
 import { resumeService } from '../services/portfolioService';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const ResumeContext = createContext(null);
 
 export function ResumeProvider({ children }) {

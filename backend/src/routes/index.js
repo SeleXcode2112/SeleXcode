@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const authRoutes = require('./authRoutes');
 const projectRoutes = require('./projectRoutes');
 const messageRoutes = require('./messageRoutes');
@@ -14,7 +15,13 @@ const ContactInfo = require('../models/ContactInfo');
 const router = express.Router();
 
 router.get('/health', (_req, res) => {
-  res.json({ success: true, status: 'ok', service: 'selexcode-api' });
+  const dbReady = mongoose.connection.readyState === 1;
+  res.status(dbReady ? 200 : 503).json({
+    success: dbReady,
+    status: dbReady ? 'ok' : 'degraded',
+    db: dbReady ? 'connected' : 'disconnected',
+    service: 'selexcode-api',
+  });
 });
 
 router.use('/auth', authRoutes);

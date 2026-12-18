@@ -7,19 +7,28 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const VALID_STATUSES = ['new', 'read', 'replied', 'archived'];
 
 const submitMessage = asyncHandler(async (req, res) => {
+  const body = req.body || {};
   const authenticatedName = req.user
     ? `${req.user.f_name || ''} ${req.user.l_name || ''}`.trim()
     : '';
-  const fullName = String(req.body.full_name || req.body.name || authenticatedName).trim();
-  const senderEmail = String(req.body.email || req.user?.email || '').trim();
-  const { subject, service, budget, message, website } = req.body;
+  const fullName =
+    typeof (body.full_name ?? body.name) === 'string'
+      ? (body.full_name ?? body.name).trim()
+      : authenticatedName;
+  const senderEmail =
+    typeof body.email === 'string' ? body.email.trim() : req.user?.email || '';
+  const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+  const service = typeof body.service === 'string' ? body.service.trim() : '';
+  const budget = typeof body.budget === 'string' ? body.budget.trim() : '';
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
+  const website = typeof body.website === 'string' ? body.website.trim() : '';
 
   // Honeypot anti-spam check: bots often populate hidden "website" fields
-  if (website && String(website).trim().length > 0) {
+  if (website.length > 0) {
     throw new ApiError(400, 'Submission rejected by spam protection');
   }
 
-  if (!fullName || !senderEmail || !subject?.trim() || !message?.trim()) {
+  if (!fullName || !senderEmail || !subject || !message) {
     throw new ApiError(400, 'Full name, email, subject, and message are required');
   }
 
@@ -27,7 +36,7 @@ const submitMessage = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Please enter a valid email address');
   }
 
-  if (message.trim().length < 10) {
+  if (message.length < 10) {
     throw new ApiError(400, 'Message must be at least 10 characters long');
   }
 
@@ -35,10 +44,10 @@ const submitMessage = asyncHandler(async (req, res) => {
     user_id: req.user._id,
     full_name: fullName,
     email: senderEmail,
-    subject: subject.trim(),
-    service: service?.trim() || 'General Inquiry',
-    budget: budget?.trim() || '',
-    message: message.trim(),
+    subject,
+    service: service || 'General Inquiry',
+    budget,
+    message,
     status: 'new',
   });
 
@@ -85,8 +94,11 @@ const updateMessage = asyncHandler(async (req, res) => {
     }
   }
 
-  if (req.body.admin_notes !== undefined) {
-    updates.admin_notes = String(req.body.admin_notes).trim();
+  if (req.body?.admin_notes !== undefined) {
+    if (typeof req.body.admin_notes !== 'string') {
+      throw new ApiError(400, 'Admin notes must be text');
+    }
+    updates.admin_notes = req.body.admin_notes.trim();
   }
 
   const updated = await Message.findByIdAndUpdate(req.params.id, updates, {

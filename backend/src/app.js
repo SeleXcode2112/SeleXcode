@@ -3,6 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const env = require('./config/env');
 const apiRoutes = require('./routes');
+const ApiError = require('./utils/ApiError');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
@@ -20,7 +21,7 @@ app.use(
       if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(new Error('Not allowed by CORS'));
+      return callback(new ApiError(403, 'Not allowed by CORS'));
     },
     credentials: true,
   })

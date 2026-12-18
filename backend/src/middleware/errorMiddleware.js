@@ -18,7 +18,7 @@ function formatMongooseError(err) {
     return { statusCode: 409, message: `Duplicate value for ${field}` };
   }
   if (err.type === 'entity.too.large') {
-    return { statusCode: 413, message: 'Uploaded payload is too large (max 5MB)' };
+    return { statusCode: 413, message: 'Uploaded payload is too large (max 10MB)' };
   }
   return null;
 }
