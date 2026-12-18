@@ -15,12 +15,12 @@ export const projectsList = [
     number: '01',
     title: 'EvangadiForum',
     projectType: 'Original Application',
-    status: 'Full-Stack Build',
+    status: 'Full-Stack AI Build',
     featured: true,
     primaryCategory: 'Full-Stack Development',
     categories: ['Full-Stack Development', 'Web Development'],
     summary:
-      'A full-stack developer Q&A community platform enabling authenticated users to ask technical questions, post answers, and browse discussions.',
+      'An AI-powered full-stack developer Q&A platform featuring semantic search, similar-question matching, RAG document retrieval, answer summarization, and AI quality checks.',
     techStack: ['React', 'Node.js', 'Express', 'MySQL', 'REST API'],
     previewTheme: 'forum',
     imageUrl: '',
@@ -28,37 +28,42 @@ export const projectsList = [
     repoUrl: '',
     caseStudy: {
       intro:
-        'EvangadiForum is a full-stack community discussion platform built to connect developers for structured Q&A, problem solving, and peer knowledge sharing.',
+        'EvangadiForum is an AI-powered full-stack community Q&A platform built to help developers ask clearer technical questions, uncover similar discussions semantically, retrieve grounded answers from RAG documents, and synthesize community threads cleanly.',
       objectives: {
         problem:
-          'Learners and developers need an organized, searchable space to ask technical questions and receive structured answers from peers.',
+          'Developers often struggle with duplicate questions, keyword-only search limits, long multi-answer threads, and unclear or off-topic replies.',
         purpose:
-          'Implement end-to-end authentication, relational database modeling, and responsive Q&A discussion threads.',
+          'Combine relational Q&A workflows with AI semantic search, RAG document retrieval, automated answer summarization, and real-time quality & answer-fit checks.',
         targetUsers:
-          'Students and developers collaborating on coding questions and technical troubleshooting.',
+          'Students and developers seeking accurate technical answers, relevant past discussions, and high-signal peer knowledge sharing.',
       },
       features: [
         'User registration and JWT-based authentication flow',
-        'Create, list, and inspect detailed technical questions and answers',
-        'Relational SQL data modeling linking users, questions, and replies',
-        'Responsive React UI with protected routes and clean validation feedback',
+        'Create, browse, and manage structured technical questions and threaded answers',
+        'AI semantic search to find relevant discussions by intent rather than exact keywords',
+        'AI similar-question detection to surface existing threads before posting duplicates',
+        'RAG (Retrieval-Augmented Generation) document support for grounded, context-aware technical answers',
+        'AI multi-answer summarization condensing multiple replies on a question into one clear takeaway',
+        'Real-time AI quality & clarity check while drafting and posting questions or answers',
+        'AI answer-fit verification checking how accurately a posted answer addresses the question',
+        'Relational MySQL data modeling and responsive React UI with protected routes',
       ],
       process: [
         {
           stage: 'Planning',
-          detail: 'Designed relational schema for users, questions, and answer threads.',
+          detail: 'Designed relational schemas and mapped AI workflows for search, RAG, and moderation.',
         },
         {
           stage: 'UI/UX Design',
-          detail: 'Created scannable discussion feed cards and clean question/answer forms.',
+          detail: 'Created scannable discussion cards, AI feedback prompts, and clean Q&A forms.',
         },
         {
           stage: 'Implementation',
-          detail: 'Built Express REST endpoints connected to MySQL and a modular React frontend.',
+          detail: 'Built Express REST endpoints, MySQL persistence, AI pipelines, and a modular React UI.',
         },
         {
           stage: 'Testing & Improvements',
-          detail: 'Verified auth guards, input validation, and responsive screen behavior.',
+          detail: 'Verified auth guards, AI validation prompts, search relevance, and mobile responsiveness.',
         },
       ],
       gallery: [

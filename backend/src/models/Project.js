@@ -69,6 +69,10 @@ const projectSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    features: {
+      type: [String],
+      default: [],
+    },
     imageUrl: {
       type: String,
       default: '',

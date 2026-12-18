@@ -86,6 +86,8 @@ function ProjectDetailContent({ id }) {
   }, [id]);
 
   const gallery = getProjectGallery(project);
+  const mainFeatures =
+    project?.features?.length > 0 ? project.features : project?.caseStudy?.features || [];
 
   return (
     <div className="min-h-screen bg-canvas text-white">
@@ -258,12 +260,12 @@ function ProjectDetailContent({ id }) {
 
             {/* 3. Main Features & 4. Technologies Used */}
             <section className="grid gap-6 lg:grid-cols-12">
-              {project.caseStudy?.features?.length > 0 && (
+              {mainFeatures.length > 0 && (
                 <TiltCard maxTilt={3} className="rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-7">
                   <div className="relative z-10">
                     <h2 className="text-xl font-bold text-white">Main Features</h2>
                     <ul className="mt-5 space-y-3">
-                      {project.caseStudy.features.map((feature) => (
+                      {mainFeatures.map((feature) => (
                         <li key={feature} className="flex items-start gap-3 text-sm text-zinc-300">
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                           <span>{feature}</span>
@@ -277,7 +279,7 @@ function ProjectDetailContent({ id }) {
               <TiltCard
                 maxTilt={3}
                 className={`rounded-2xl border border-zinc-800/90 bg-surface p-6 ${
-                  project.caseStudy?.features?.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
+                  mainFeatures.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
                 }`}
               >
                 <div className="relative z-10">

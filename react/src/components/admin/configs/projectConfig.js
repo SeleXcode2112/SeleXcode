@@ -1,5 +1,5 @@
 import { projectService } from '../../../services/projectService';
-import { splitCsv, toOrderNumber, toSlug } from './helpers';
+import { splitCsv, splitLines, toOrderNumber, toSlug } from './helpers';
 
 const PROJECT_CATEGORIES = [
   'Full-Stack Development',
@@ -88,6 +88,13 @@ export const projectConfig = {
       placeholder: 'Detailed introduction displayed on the project detail page...',
     },
     {
+      name: 'features',
+      label: 'Main Features (one per line, optional)',
+      type: 'textarea',
+      rows: 4,
+      placeholder: 'AI semantic search...\nRAG document retrieval...',
+    },
+    {
       name: 'techStack',
       label: 'Tech Stack (comma-separated)',
       type: 'text',
@@ -148,6 +155,7 @@ export const projectConfig = {
     previewTheme: 'ecommerce',
     summary: '',
     description: '',
+    features: '',
     techStack: '',
     categories: '',
     imageUrl: '',
@@ -167,6 +175,7 @@ export const projectConfig = {
       previewTheme: item.previewTheme || 'ecommerce',
       summary: item.summary || '',
       description: item.description || '',
+      features: Array.isArray(item.features) ? item.features.join('\n') : '',
       techStack: Array.isArray(item.techStack) ? item.techStack.join(', ') : '',
       categories: Array.isArray(item.categories) ? item.categories.join(', ') : '',
       imageUrl: item.imageUrl || '',
@@ -190,6 +199,7 @@ export const projectConfig = {
       previewTheme: values.previewTheme || 'ecommerce',
       summary: values.summary.trim(),
       description: values.description.trim(),
+      features: splitLines(values.features),
       techStack: splitCsv(values.techStack),
       imageUrl: values.imageUrl.trim(),
       mobileImageUrl: values.mobileImageUrl.trim(),
