@@ -70,7 +70,7 @@ export function ForgotPasswordPage() {
           </Link>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
             <label htmlFor="forgot-email" className="mb-1.5 block text-xs font-semibold text-zinc-300">
               Email Address

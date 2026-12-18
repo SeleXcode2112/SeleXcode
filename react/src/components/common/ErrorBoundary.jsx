@@ -7,11 +7,17 @@ import { AlertTriangle, RotateCcw } from 'lucide-react';
 export class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, message: '' };
+    this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
-    return { hasError: true, message: error?.message || 'Unexpected rendering error' };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error) {
+    if (import.meta.env.DEV) {
+      console.error('UI ErrorBoundary caught:', error);
+    }
   }
 
   render() {
@@ -23,7 +29,9 @@ export class ErrorBoundary extends Component {
               <AlertTriangle className="h-6 w-6" />
             </div>
             <h1 className="mt-4 text-xl font-bold">Something went wrong</h1>
-            <p className="mt-2 text-xs text-muted">{this.state.message}</p>
+            <p className="mt-2 text-xs text-muted">
+              We ran into an unexpected display issue. Please reload the page to continue.
+            </p>
             <button
               type="button"
               onClick={() => window.location.reload()}

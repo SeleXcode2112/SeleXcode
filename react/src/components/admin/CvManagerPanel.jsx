@@ -56,7 +56,11 @@ export function CvManagerPanel({ onError }) {
 
     const targetUrl = pendingDataUrl || urlInput.trim();
     if (!targetUrl) {
-      onError('Upload a PDF file or enter a hosted CV URL before saving.');
+      onError('Please upload a PDF file or enter a hosted CV link before saving.');
+      return;
+    }
+    if (!pendingDataUrl && !/^https?:\/\/.+/i.test(targetUrl)) {
+      onError('Please enter a valid CV link starting with https:// or http://.');
       return;
     }
 
@@ -97,6 +101,7 @@ export function CvManagerPanel({ onError }) {
     <div className="mt-6 grid gap-8 lg:grid-cols-12">
       <form
         onSubmit={handleSave}
+        noValidate
         className="space-y-4 rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-6"
       >
         <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-3">

@@ -4,6 +4,7 @@ import { Loader2, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AuthFormShell } from '../components/auth/AuthFormShell';
 import { PasswordInput } from '../components/common/PasswordInput';
+import { isValidEmail } from '../utils/validators';
 
 const INPUT_CLASS =
   'w-full rounded-xl border border-zinc-700/80 bg-canvas px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand/40';
@@ -21,9 +22,20 @@ export function AdminLoginPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+
+    const cleanEmail = email.trim();
+    if (!isValidEmail(cleanEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (!password) {
+      setError('Please enter your password.');
+      return;
+    }
+
     setSubmitting(true);
     try {
-      await login({ email, password });
+      await login({ email: cleanEmail, password });
       const rawFrom = location.state?.from;
       const target = rawFrom && !rawFrom.startsWith('/admin') ? rawFrom : '/';
       navigate(target, { replace: true });
@@ -40,7 +52,7 @@ export function AdminLoginPage() {
       title="Sign In"
       subtitle="Sign in to access your SeleXcode account."
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
           <label htmlFor="login-email" className="mb-1.5 block text-xs font-semibold text-zinc-300">
             Email Address

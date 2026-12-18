@@ -92,7 +92,7 @@ export function AdminDashboardPage() {
     if (snapshot.experience) setExperience(snapshot.experience);
     if (snapshot.testimonials) setTestimonials(snapshot.testimonials);
     if (snapshot.allFailed) {
-      setError('Could not load dashboard data. Verify the backend API and MongoDB connection.');
+      setError('Unable to load dashboard data right now. Please refresh and try again.');
     }
   }
 

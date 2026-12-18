@@ -40,8 +40,8 @@ export function RegisterPage() {
       setError('Please enter a valid email address.');
       return;
     }
-    if (form.password.length < 8) {
-      setError('Password must be at least 8 characters long.');
+    if (form.password.length < 8 || form.password.length > 128) {
+      setError('Password must be between 8 and 128 characters.');
       return;
     }
     if (form.password !== form.confirmPassword) {
@@ -73,7 +73,7 @@ export function RegisterPage() {
       title="Create Account"
       subtitle="Sign up with your name, email, and a secure password."
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="reg-fname" className="mb-1.5 block text-xs font-semibold text-zinc-300">

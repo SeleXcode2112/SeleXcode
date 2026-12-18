@@ -55,9 +55,24 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setSaving(true);
     setFeedback('');
     onError('');
+
+    for (const field of config.fields) {
+      if (field.showWhen && !field.showWhen(formValues)) continue;
+      const raw = formValues[field.name];
+      const text = typeof raw === 'string' ? raw.trim() : raw;
+      if (field.required && (text === '' || text === undefined || text === null)) {
+        onError(`Please enter ${field.label}.`);
+        return;
+      }
+      if (field.type === 'url' && typeof raw === 'string' && raw.trim() && !/^https?:\/\/.+/i.test(raw.trim())) {
+        onError(`Please enter a valid URL for ${field.label} starting with https:// or http://.`);
+        return;
+      }
+    }
+
+    setSaving(true);
 
     try {
       const payload = config.toPayload(formValues);
@@ -104,6 +119,7 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
       <form
         ref={formRef}
         onSubmit={handleSubmit}
+        noValidate
         className={`space-y-4 self-start rounded-2xl border bg-surface p-6 transition-colors duration-200 lg:sticky lg:top-20 lg:col-span-5 ${
           editingId ? 'border-brand/60 shadow-lg shadow-brand/10' : 'border-zinc-800/90 hover:border-brand/40'
         }`}

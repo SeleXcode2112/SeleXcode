@@ -255,9 +255,10 @@ const forgotPassword = asyncHandler(async (req, res) => {
         user.resetPasswordExpiresAt = null;
         await user.save({ validateBeforeSave: false });
       }
+      console.warn('Password reset email skipped: SMTP settings are not configured.');
       throw new ApiError(
         503,
-        'Email delivery is not configured yet. Add SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS in backend/.env and restart the server.'
+        'Password reset email is temporarily unavailable. Please contact support or try again shortly.'
       );
     }
   } catch (err) {

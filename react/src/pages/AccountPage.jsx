@@ -30,8 +30,14 @@ export function AccountPage() {
 
   async function handleProfileSubmit(e) {
     e.preventDefault();
-    setSavingProfile(true);
     setProfileMsg({ type: 'idle', text: '' });
+
+    if (!profileForm.f_name.trim() || !profileForm.l_name.trim()) {
+      setProfileMsg({ type: 'error', text: 'First name and last name are required.' });
+      return;
+    }
+
+    setSavingProfile(true);
     try {
       await updateProfile({
         f_name: profileForm.f_name.trim(),
@@ -49,8 +55,12 @@ export function AccountPage() {
     e.preventDefault();
     setPwdMsg({ type: 'idle', text: '' });
 
-    if (pwdForm.newPassword.length < 8) {
-      setPwdMsg({ type: 'error', text: 'New password must be at least 8 characters.' });
+    if (!pwdForm.currentPassword) {
+      setPwdMsg({ type: 'error', text: 'Please enter your current password.' });
+      return;
+    }
+    if (pwdForm.newPassword.length < 8 || pwdForm.newPassword.length > 128) {
+      setPwdMsg({ type: 'error', text: 'New password must be between 8 and 128 characters.' });
       return;
     }
     if (pwdForm.newPassword !== pwdForm.confirmPassword) {
@@ -135,6 +145,7 @@ export function AccountPage() {
           {/* Edit Profile */}
           <form
             onSubmit={handleProfileSubmit}
+            noValidate
             className="space-y-4 rounded-2xl border border-zinc-800/90 bg-surface p-6"
           >
             <h2 className="flex items-center gap-2 text-lg font-bold text-white">
@@ -196,6 +207,7 @@ export function AccountPage() {
           {/* Change Password */}
           <form
             onSubmit={handlePasswordSubmit}
+            noValidate
             className="space-y-4 rounded-2xl border border-zinc-800/90 bg-surface p-6"
           >
             <h2 className="flex items-center gap-2 text-lg font-bold text-white">
