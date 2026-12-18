@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Loader2, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AuthFormShell } from '../components/auth/AuthFormShell';
+import { PasswordInput } from '../components/common/PasswordInput';
 
 const INPUT_CLASS =
   'w-full rounded-xl border border-zinc-700/80 bg-canvas px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand/40';
@@ -64,9 +65,8 @@ export function AdminLoginPage() {
           <label htmlFor="login-password" className="mb-1.5 block text-xs font-semibold text-zinc-300">
             Password
           </label>
-          <input
+          <PasswordInput
             id="login-password"
-            type="password"
             placeholder="••••••••"
             required
             value={password}

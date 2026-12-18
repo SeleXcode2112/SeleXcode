@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Loader2, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AuthFormShell } from '../components/auth/AuthFormShell';
+import { PasswordInput } from '../components/common/PasswordInput';
 import { isValidEmail } from '../utils/validators';
 
 const INPUT_CLASS =
@@ -121,9 +122,8 @@ export function RegisterPage() {
           <label htmlFor="reg-password" className="mb-1.5 block text-xs font-semibold text-zinc-300">
             Password (min 8 characters)
           </label>
-          <input
+          <PasswordInput
             id="reg-password"
-            type="password"
             placeholder="••••••••"
             required
             minLength={8}
@@ -137,9 +137,8 @@ export function RegisterPage() {
           <label htmlFor="reg-confirm" className="mb-1.5 block text-xs font-semibold text-zinc-300">
             Confirm Password
           </label>
-          <input
+          <PasswordInput
             id="reg-confirm"
-            type="password"
             placeholder="••••••••"
             required
             minLength={8}

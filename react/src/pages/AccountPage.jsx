@@ -4,6 +4,7 @@ import { Check, KeyRound, LogOut, ShieldCheck, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
+import { PasswordInput } from '../components/common/PasswordInput';
 import { TiltCard } from '../components/common/TiltCard';
 
 const INPUT_CLASS =
@@ -206,9 +207,8 @@ export function AccountPage() {
               <label htmlFor="acc-curpwd" className="mb-1.5 block text-xs font-medium text-zinc-300">
                 Current Password
               </label>
-              <input
+              <PasswordInput
                 id="acc-curpwd"
-                type="password"
                 required
                 value={pwdForm.currentPassword}
                 onChange={(e) => setPwdForm((p) => ({ ...p, currentPassword: e.target.value }))}
@@ -220,9 +220,8 @@ export function AccountPage() {
               <label htmlFor="acc-newpwd" className="mb-1.5 block text-xs font-medium text-zinc-300">
                 New Password (min 8 characters)
               </label>
-              <input
+              <PasswordInput
                 id="acc-newpwd"
-                type="password"
                 required
                 minLength={8}
                 value={pwdForm.newPassword}
@@ -235,9 +234,8 @@ export function AccountPage() {
               <label htmlFor="acc-confpwd" className="mb-1.5 block text-xs font-medium text-zinc-300">
                 Confirm New Password
               </label>
-              <input
+              <PasswordInput
                 id="acc-confpwd"
-                type="password"
                 required
                 minLength={8}
                 value={pwdForm.confirmPassword}
