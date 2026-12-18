@@ -1,9 +1,23 @@
 import { useMemo, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Loader2, Send, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  Lock,
+  LogIn,
+  Mail,
+  Send,
+  ShieldCheck,
+  UserPlus,
+} from 'lucide-react';
 import { servicesCatalog } from '../../data/servicesData';
+import { siteConfig } from '../../data/siteConfig';
 import { messageService } from '../../services/messageService';
 import { serviceItemService } from '../../services/portfolioService';
+import { useAuth } from '../../context/AuthContext';
 import { useFetch } from '../../hooks/useFetch';
+import { Loader } from '../common/Loader';
 import { isValidEmail } from '../../utils/validators';
 
 const DEFAULT_SERVICE_TITLES = servicesCatalog.map((s) => s.title);
@@ -24,7 +38,59 @@ function resolveInitialService(subject, catalog) {
   return matched ? matched.title : catalog[0]?.title || 'Web Development';
 }
 
-export function ContactInquiryForm({ initialSubject = '' }) {
+function SignInRequiredGate() {
+  return (
+    <div className="rounded-2xl border border-brand/30 bg-surface p-7 shadow-xl shadow-black/30 sm:p-9">
+      <div className="flex items-start gap-4">
+        <div className="rounded-xl border border-brand/35 bg-brand/10 p-3 text-brand">
+          <Lock className="h-5 w-5" />
+        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+            Authentication Required
+          </p>
+          <h3 className="mt-1 text-xl font-bold text-white">
+            Sign In to Send a Message
+          </h3>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
+            To keep project inquiries verified and spam-free, please sign in or create an account
+            before submitting a message through the form.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-800/80 pt-6">
+        <Link
+          to="/login"
+          state={{ from: '/contact' }}
+          className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
+        >
+          <LogIn className="h-4 w-4" />
+          <span>Sign In</span>
+        </Link>
+
+        <Link
+          to="/register"
+          state={{ from: '/contact' }}
+          className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-canvas px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-white"
+        >
+          <UserPlus className="h-4 w-4 text-brand" />
+          <span>Create Account</span>
+        </Link>
+
+        <a
+          href={`mailto:${siteConfig.email}`}
+          className="inline-flex items-center gap-1.5 px-2 text-xs font-medium text-muted transition hover:text-brand"
+        >
+          <Mail className="h-3.5 w-3.5 text-brand" />
+          <span>Or email {siteConfig.email}</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function AuthenticatedInquiryForm({ user, initialSubject }) {
   const { data: liveServices } = useFetch(serviceItemService.list, servicesCatalog);
 
   const serviceOptions = useMemo(() => {
@@ -34,10 +100,11 @@ export function ContactInquiryForm({ initialSubject = '' }) {
     return [...new Set([...titles, 'Full-Stack Project Collaboration', 'General Inquiry / Other'])];
   }, [liveServices]);
 
+  const defaultFullName = `${user?.f_name || ''} ${user?.l_name || ''}`.trim();
   const mountedAtRef = useRef(null);
   const [form, setForm] = useState({
-    name: '',
-    email: '',
+    name: defaultFullName,
+    email: user?.email || '',
     subject: initialSubject,
     service: resolveInitialService(initialSubject, servicesCatalog),
     budget: '',
@@ -77,7 +144,6 @@ export function ContactInquiryForm({ initialSubject = '' }) {
       mountedAtRef.current = Date.now();
     }
 
-    // Honeypot & fast-bot spam check
     if (form.website.trim().length > 0) {
       setStatus({ type: 'error', text: 'Submission blocked by spam protection.' });
       return;
@@ -102,15 +168,14 @@ export function ContactInquiryForm({ initialSubject = '' }) {
         website: form.website,
       });
 
-      setForm({
-        name: '',
-        email: '',
+      setForm((prev) => ({
+        ...prev,
         subject: '',
         service: serviceOptions[0],
         budget: '',
         message: '',
         website: '',
-      });
+      }));
       setFieldErrors({});
       setStatus({
         type: 'success',
@@ -134,12 +199,12 @@ export function ContactInquiryForm({ initialSubject = '' }) {
         <div>
           <h3 className="text-xl font-bold text-white">Send a Message</h3>
           <p className="mt-1 text-xs text-muted">
-            Fill out the form below and your inquiry will be saved directly for Solomon Tareke.
+            Signed in as <span className="font-semibold text-zinc-200">{user.email}</span>
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-canvas px-3 py-1 text-[11px] font-medium text-zinc-400">
           <ShieldCheck className="h-3.5 w-3.5 text-brand" />
-          Spam Protected
+          Verified &amp; Spam Protected
         </span>
       </div>
 
@@ -316,4 +381,22 @@ export function ContactInquiryForm({ initialSubject = '' }) {
       </div>
     </form>
   );
+}
+
+export function ContactInquiryForm({ initialSubject = '' }) {
+  const { user, isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="rounded-2xl border border-zinc-800/90 bg-surface p-8">
+        <Loader size="sm" label="Verifying sign-in status" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || !user) {
+    return <SignInRequiredGate />;
+  }
+
+  return <AuthenticatedInquiryForm key={user.id} user={user} initialSubject={initialSubject} />;
 }

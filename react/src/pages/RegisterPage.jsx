@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Loader2, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AuthFormShell } from '../components/auth/AuthFormShell';
@@ -11,6 +11,7 @@ const INPUT_CLASS =
 export function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [form, setForm] = useState({
     f_name: '',
@@ -55,7 +56,7 @@ export function RegisterPage() {
         email: form.email.trim(),
         password: form.password,
       });
-      navigate('/account', { replace: true });
+      navigate(location.state?.from || '/account', { replace: true });
     } catch (err) {
       setError(err.message || 'Registration failed.');
     } finally {
@@ -168,7 +169,11 @@ export function RegisterPage() {
 
         <p className="text-center text-xs text-muted">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-brand hover:underline">
+          <Link
+            to="/login"
+            state={location.state}
+            className="font-semibold text-brand hover:underline"
+          >
             Sign in
           </Link>
         </p>

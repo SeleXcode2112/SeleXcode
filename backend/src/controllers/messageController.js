@@ -7,19 +7,23 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const VALID_STATUSES = ['new', 'read', 'replied', 'archived'];
 
 const submitMessage = asyncHandler(async (req, res) => {
-  const fullName = String(req.body.full_name || req.body.name || '').trim();
-  const { email, subject, service, budget, message, website } = req.body;
+  const authenticatedName = req.user
+    ? `${req.user.f_name || ''} ${req.user.l_name || ''}`.trim()
+    : '';
+  const fullName = String(req.body.full_name || req.body.name || authenticatedName).trim();
+  const senderEmail = String(req.body.email || req.user?.email || '').trim();
+  const { subject, service, budget, message, website } = req.body;
 
   // Honeypot anti-spam check: bots often populate hidden "website" fields
   if (website && String(website).trim().length > 0) {
     throw new ApiError(400, 'Submission rejected by spam protection');
   }
 
-  if (!fullName || !email?.trim() || !subject?.trim() || !message?.trim()) {
+  if (!fullName || !senderEmail || !subject?.trim() || !message?.trim()) {
     throw new ApiError(400, 'Full name, email, subject, and message are required');
   }
 
-  if (!EMAIL_PATTERN.test(email.trim())) {
+  if (!EMAIL_PATTERN.test(senderEmail)) {
     throw new ApiError(400, 'Please enter a valid email address');
   }
 
@@ -28,8 +32,9 @@ const submitMessage = asyncHandler(async (req, res) => {
   }
 
   const created = await Message.create({
+    user_id: req.user._id,
     full_name: fullName,
-    email: email.trim(),
+    email: senderEmail,
     subject: subject.trim(),
     service: service?.trim() || 'General Inquiry',
     budget: budget?.trim() || '',

@@ -95,7 +95,11 @@ export function AdminLoginPage() {
 
         <p className="text-center text-xs text-muted">
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-semibold text-brand hover:underline">
+          <Link
+            to="/register"
+            state={location.state}
+            className="font-semibold text-brand hover:underline"
+          >
             Create one
           </Link>
         </p>

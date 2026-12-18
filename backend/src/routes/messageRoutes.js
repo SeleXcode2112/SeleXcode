@@ -11,7 +11,7 @@ const {
 
 const router = express.Router();
 
-router.post('/', contactLimiter, submitMessage);
+router.post('/', protect, contactLimiter, submitMessage);
 router.get('/', protect, requireAdmin, listMessages);
 router.patch('/:id', protect, requireAdmin, updateMessage);
 router.patch('/:id/read', protect, requireAdmin, markMessageRead);
