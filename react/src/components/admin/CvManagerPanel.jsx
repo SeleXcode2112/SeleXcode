@@ -61,12 +61,13 @@ export function CvManagerPanel({ onError }) {
 
     setSaving(true);
     try {
-      await updateCv({
+      const saved = await updateCv({
         url: targetUrl,
         filename: filenameInput.trim() || 'Solomon-Tareke-CV.pdf',
       });
       setPendingDataUrl('');
-      setFeedback('Resume / CV updated across all Download CV buttons.');
+      setUrlInput(saved?.url && !saved.url.startsWith('data:') ? saved.url : '');
+      setFeedback('Old CV removed and new Resume / CV saved.');
     } catch (err) {
       onError(err.message || 'Failed to update CV.');
     } finally {

@@ -1,6 +1,7 @@
 const express = require('express');
 const { protect, requireAdmin } = require('../middleware/authMiddleware');
 const Resume = require('../models/Resume');
+const ContactInfo = require('../models/ContactInfo');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 
@@ -40,15 +41,9 @@ router.put(
       throw new ApiError(400, 'Please upload a PDF file or provide a valid CV URL.');
     }
 
-    const existing = await Resume.findOne().sort({ updatedAt: -1 });
-    let doc;
-    if (existing) {
-      existing.url = url;
-      existing.filename = filename;
-      doc = await existing.save();
-    } else {
-      doc = await Resume.create({ url, filename });
-    }
+    await Resume.deleteMany({});
+    await ContactInfo.deleteMany({ type: 'cv' });
+    const doc = await Resume.create({ url, filename });
 
     return res.json({
       success: true,
@@ -68,6 +63,7 @@ router.delete(
   requireAdmin,
   asyncHandler(async (_req, res) => {
     await Resume.deleteMany({});
+    await ContactInfo.deleteMany({ type: 'cv' });
     return res.json({
       success: true,
       data: { url: '', filename: '', isCustom: false, updatedAt: null },
