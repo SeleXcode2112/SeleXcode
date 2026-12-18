@@ -13,7 +13,7 @@ export function ProjectCard({ project, variant = 'standard' }) {
     <TiltCard
       maxTilt={4}
       className={`h-full rounded-2xl border border-zinc-800/90 bg-surface ${
-        isFeatured ? 'p-5 sm:p-6' : 'p-5'
+        isFeatured ? 'p-2.5 sm:p-6' : 'p-2.5 sm:p-5'
       }`}
     >
       <article
@@ -28,15 +28,12 @@ export function ProjectCard({ project, variant = 'standard' }) {
             isFeatured ? 'lg:col-span-6' : ''
           }`}
         >
-          <ProjectPreviewCanvas
-            project={project}
-            className={isFeatured ? 'aspect-[16/10] w-full' : 'aspect-[16/10] w-full'}
-          />
+          <ProjectPreviewCanvas project={project} className="w-full" />
         </Link>
 
         <div
-          className={`flex flex-1 flex-col justify-between ${
-            isFeatured ? 'mt-5 lg:col-span-6 lg:mt-0' : 'mt-5'
+          className={`flex flex-1 flex-col justify-between px-1.5 pb-1.5 sm:px-0 sm:pb-0 ${
+            isFeatured ? 'mt-4 lg:col-span-6 lg:mt-0' : 'mt-4 sm:mt-5'
           }`}
         >
           <div>

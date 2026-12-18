@@ -223,8 +223,8 @@ function ProjectDetailContent({ id }) {
                   viewportLabel={heroViewport === 'mobile' ? 'Mobile View' : 'Desktop View'}
                   className={
                     heroViewport === 'mobile'
-                      ? 'mx-auto h-[460px] w-full max-w-sm shadow-2xl shadow-black/50'
-                      : 'aspect-[16/9] w-full shadow-2xl shadow-black/50'
+                      ? 'mx-auto h-[440px] w-full max-w-[270px] shadow-2xl shadow-black/50 sm:h-[460px] sm:max-w-[290px]'
+                      : 'w-full shadow-2xl shadow-black/50'
                   }
                 />
               </div>
@@ -349,14 +349,14 @@ function ProjectDetailContent({ id }) {
                     <TiltCard
                       key={item.id}
                       maxTilt={4}
-                      className="rounded-2xl border border-zinc-800/90 bg-surface p-4"
+                      className="rounded-2xl border border-zinc-800/90 bg-surface p-2.5 sm:p-4"
                     >
                       <button
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
                         className="relative z-10 w-full text-left"
                       >
-                        <div className="mb-3 flex items-center justify-between">
+                        <div className="mb-2.5 flex items-center justify-between px-1 sm:mb-3 sm:px-0">
                           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand">
                             {item.variant === 'mobile' ? (
                               <Smartphone className="h-3.5 w-3.5" />
@@ -374,10 +374,16 @@ function ProjectDetailContent({ id }) {
                           project={project}
                           viewportLabel={item.viewport}
                           variant={item.variant}
-                          className="aspect-[16/10] w-full"
+                          className={
+                            item.variant === 'mobile'
+                              ? 'mx-auto h-[380px] w-full max-w-[240px] sm:h-[400px] sm:max-w-[260px]'
+                              : 'w-full'
+                          }
                         />
-                        <p className="mt-3 text-sm font-semibold text-white">{item.title}</p>
-                        <p className="mt-1 text-xs text-muted">{item.caption}</p>
+                        <div className="px-1 pb-1 sm:px-0 sm:pb-0">
+                          <p className="mt-3 text-sm font-semibold text-white">{item.title}</p>
+                          <p className="mt-1 text-xs text-muted">{item.caption}</p>
+                        </div>
                       </button>
                     </TiltCard>
                   ))}

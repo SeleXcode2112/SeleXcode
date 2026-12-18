@@ -16,7 +16,9 @@ function EmptyScreenshotFrame({ title, label, isMobile = false, accentClass }) {
   const Icon = isMobile ? Smartphone : Monitor;
   return (
     <div
-      className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br ${accentClass} p-4 text-center`}
+      className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br ${accentClass} p-4 text-center ${
+        isMobile ? '' : 'aspect-[16/10]'
+      }`}
     >
       <div className="rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand">
         <Icon className="h-5 w-5" />
@@ -28,8 +30,8 @@ function EmptyScreenshotFrame({ title, label, isMobile = false, accentClass }) {
 }
 
 /**
- * Renders an authentic project screenshot (fully visible via object-contain) or clean empty frame.
- * Supports both 'desktop' and 'mobile' phone-bezel viewports without fake wireframe skeletons.
+ * Renders an authentic uncropped project screenshot filling its container cleanly,
+ * or a clean placeholder frame when no image is uploaded.
  */
 export function ProjectPreviewCanvas({
   project,
@@ -41,12 +43,12 @@ export function ProjectPreviewCanvas({
   const accentClass = THEME_ACCENTS[project.previewTheme] || THEME_ACCENTS.ecommerce;
   const isMobile = variant === 'mobile';
   const activeImage = isMobile ? project.mobileImageUrl || project.imageUrl : project.imageUrl;
-  const isContainOnly = fit === 'contain';
+  const isLightbox = fit === 'contain';
 
   if (isMobile) {
     return (
       <div
-        className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-zinc-800/90 bg-canvas p-1.5 sm:p-4 ${className}`}
+        className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-zinc-800/90 bg-canvas p-2 sm:p-3 ${className}`}
       >
         <div className="flex aspect-[9/16] h-full max-w-full flex-col overflow-hidden rounded-[1.35rem] border-2 border-zinc-700/90 bg-surface shadow-xl transition-transform duration-500 group-hover:scale-[1.03]">
           <div className="flex items-center justify-between border-b border-zinc-800/90 bg-surface px-3 py-1.5">
@@ -56,17 +58,13 @@ export function ProjectPreviewCanvas({
           </div>
 
           {activeImage ? (
-            <div className="relative flex-1 overflow-hidden bg-canvas-alt">
+            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-canvas-alt">
               <img
                 src={activeImage}
                 alt={`${project.title} mobile preview`}
                 loading="lazy"
                 decoding="async"
-                className={`h-full w-full ${
-                  isContainOnly
-                    ? 'object-contain p-1'
-                    : 'object-cover object-top sm:object-contain sm:p-1'
-                }`}
+                className="block h-full w-full object-contain"
               />
             </div>
           ) : (
@@ -94,17 +92,17 @@ export function ProjectPreviewCanvas({
     >
       {activeImage ? (
         <div
-          className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${accentClass} bg-canvas-alt`}
+          className={`flex w-full items-center justify-center bg-gradient-to-br ${accentClass} bg-canvas-alt ${
+            isLightbox ? 'h-full' : ''
+          }`}
         >
           <img
             src={activeImage}
             alt={`${project.title} preview`}
             loading="lazy"
             decoding="async"
-            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${
-              isContainOnly
-                ? 'object-contain p-1.5'
-                : 'object-cover object-top sm:object-contain sm:p-1.5'
+            className={`block w-full object-contain transition-transform duration-500 group-hover:scale-[1.02] ${
+              isLightbox ? 'h-full max-h-[70vh]' : 'h-auto'
             }`}
           />
         </div>
