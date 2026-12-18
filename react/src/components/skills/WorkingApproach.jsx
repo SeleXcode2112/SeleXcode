@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { workingApproachStrengths } from '../../data/skillsPageData';
+import { useAuth } from '../../context/AuthContext';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
@@ -23,6 +24,7 @@ const STRENGTH_ICONS = {
 };
 
 export function WorkingApproach() {
+  const { isAdmin } = useAuth();
   return (
     <section
       id="working-approach"
@@ -55,15 +57,17 @@ export function WorkingApproach() {
                       </p>
                     </div>
 
-                    <div className="mt-6 border-t border-zinc-800/80 pt-4">
-                      <Link
-                        to={strength.to}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-orange-400"
-                      >
-                        <span>{strength.linkLabel}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
+                    {!(isAdmin && strength.to === '/contact') && (
+                      <div className="mt-6 border-t border-zinc-800/80 pt-4">
+                        <Link
+                          to={strength.to}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition hover:text-orange-400"
+                        >
+                          <span>{strength.linkLabel}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 </TiltCard>
               </Reveal>

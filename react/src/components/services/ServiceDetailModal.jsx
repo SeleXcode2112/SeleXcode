@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { ModalDialog } from '../common/ModalDialog';
 
 export function ServiceDetailModal({ service, onClose }) {
+  const { isAdmin } = useAuth();
   if (!service) return null;
 
   const deliverables = service.deliverables || service.features || [];
@@ -65,15 +67,17 @@ export function ServiceDetailModal({ service, onClose }) {
           >
             Close
           </button>
-          <Link
-            to="/contact"
-            state={{ subject: `Project Inquiry: ${service.title}` }}
-            onClick={onClose}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2 text-xs font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
-          >
-            <span>Get Started</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          {!isAdmin && (
+            <Link
+              to="/contact"
+              state={{ subject: `Project Inquiry: ${service.title}` }}
+              onClick={onClose}
+              className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2 text-xs font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
+            >
+              <span>Get Started</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
       </div>
     </ModalDialog>
   );

@@ -9,6 +9,7 @@ import {
   Zap,
 } from 'lucide-react';
 import profileImg from '../../assets/profile.png';
+import { useAuth } from '../../context/AuthContext';
 import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
 import { SectionHeading } from '../common/SectionHeading';
@@ -23,6 +24,7 @@ const pillarIcons = {
 
 export function About({ preview = false }) {
   const { about } = siteConfig;
+  const { isAdmin } = useAuth();
   const { summary } = useContactInfo();
   const { pathname } = useLocation();
 
@@ -170,13 +172,15 @@ export function About({ preview = false }) {
                   <ArrowRight className="cta-lead-arrow h-4 w-4" />
                 </Link>
               ) : (
-                <Link
-                  to="/contact"
-                  className="cta-lead inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
-                >
-                  <span>Work With Me</span>
-                  <ArrowUpRight className="cta-lead-arrow h-4 w-4" />
-                </Link>
+                !isAdmin && (
+                  <Link
+                    to="/contact"
+                    className="cta-lead inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
+                  >
+                    <span>Work With Me</span>
+                    <ArrowUpRight className="cta-lead-arrow h-4 w-4" />
+                  </Link>
+                )
               )}
             </div>
           </div>

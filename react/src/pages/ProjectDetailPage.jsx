@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { projectsList } from '../data/projectsData';
 import { projectService } from '../services/projectService';
+import { useAuth } from '../context/AuthContext';
 import { useDelayedLoading } from '../hooks/useDelayedLoading';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
@@ -56,6 +57,7 @@ export function ProjectDetailPage() {
 }
 
 function ProjectDetailContent({ id }) {
+  const { isAdmin } = useAuth();
   const matched = findLocalProject(id);
   const cachedProject = projectService.getCachedDetail(id);
   const [project, setProject] = useState(() =>
@@ -393,12 +395,14 @@ function ProjectDetailContent({ id }) {
                 <span>Back to Projects</span>
               </Link>
 
-              <Link
-                to="/contact"
-                className="cta-lead rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
-              >
-                Discuss a Similar Project
-              </Link>
+              {!isAdmin && (
+                <Link
+                  to="/contact"
+                  className="cta-lead rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
+                >
+                  Discuss a Similar Project
+                </Link>
+              )}
             </footer>
           </article>
         )}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.png';
 import heroVideo from '../../assets/videos/video-banner.mp4';
+import { useAuth } from '../../context/AuthContext';
 import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
 import { DownloadCvLink } from '../common/DownloadCvLink';
@@ -9,6 +10,7 @@ import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 
 export function Hero() {
   const videoRef = useRef(null);
+  const { isAdmin } = useAuth();
   const { summary } = useContactInfo();
 
   useEffect(() => {
@@ -81,12 +83,14 @@ export function Hero() {
               <span>View Projects</span>
               <ArrowRight className="cta-lead-arrow h-4 w-4" />
             </a>
-            <a
-              href="#contact"
-              className="inline-flex w-full items-center justify-center rounded-lg border border-zinc-700/80 bg-canvas/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-orange-500/60 hover:text-white sm:w-auto"
-            >
-              Get in Touch
-            </a>
+            {!isAdmin && (
+              <a
+                href="#contact"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-zinc-700/80 bg-canvas/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-orange-500/60 hover:text-white sm:w-auto"
+              >
+                Get in Touch
+              </a>
+            )}
             <DownloadCvLink className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand/40 bg-surface/80 px-5 py-3 text-sm font-semibold text-orange-300 backdrop-blur-sm transition hover:border-brand hover:bg-surface-hover hover:text-white sm:w-auto" />
           </div>
 

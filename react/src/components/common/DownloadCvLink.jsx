@@ -1,21 +1,21 @@
 import { Download } from 'lucide-react';
-import { useContactInfo } from '../../context/ContactInfoContext';
+import { useResume } from '../../context/ResumeContext';
 
 /**
- * Shared CV download button/chip backed by live ContactInfo summary with static fallback.
+ * Shared CV download button/chip backed by ResumeContext with static fallback.
  */
 export function DownloadCvLink({
   className = '',
   iconClassName = 'h-4 w-4 text-brand',
   label = 'Download CV',
 }) {
-  const { summary } = useContactInfo();
-  const isExternal = /^https?:\/\//i.test(summary.cvUrl || '');
+  const { url, filename } = useResume();
+  const isExternal = /^https?:\/\//i.test(url || '');
 
   return (
     <a
-      href={summary.cvUrl}
-      download={isExternal ? undefined : summary.cvFilename}
+      href={url}
+      download={isExternal ? undefined : filename}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noreferrer' : undefined}
       className={className}

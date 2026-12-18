@@ -51,7 +51,11 @@ const DEFAULT_CONTACT_ITEMS = [
 ];
 
 function sortByOrder(list) {
-  return [...list].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  return [...list].sort((a, b) => {
+    const orderDiff = (Number(a.order) || 0) - (Number(b.order) || 0);
+    if (orderDiff !== 0) return orderDiff;
+    return new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime();
+  });
 }
 
 function buildContactSummary(items) {
@@ -61,16 +65,11 @@ function buildContactSummary(items) {
   const availabilityItem = items.find((i) => i.type === 'availability');
   const githubItem = items.find((i) => i.type === 'github');
   const linkedinItem = items.find((i) => i.type === 'linkedin');
-  const cvItem = items.find((i) => i.type === 'cv');
 
   const email = emailItem?.value || siteConfig.email;
   const phone = phoneItem?.value || '';
   const phoneHref =
     phoneItem?.href || (phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '');
-  const cvUrl = cvItem?.href || cvItem?.value || siteConfig.cvUrl;
-  const cvFilename =
-    (cvItem?.value && /\.pdf$/i.test(cvItem.value) ? cvItem.value : cvItem?.subtitle) ||
-    siteConfig.cvFilename;
 
   return {
     email,
@@ -83,8 +82,6 @@ function buildContactSummary(items) {
     githubHandle: githubItem?.value || '@SeleXcode2112',
     linkedin: linkedinItem?.href || siteConfig.socials.linkedin,
     linkedinHandle: linkedinItem?.value || 'in/selexcode2112',
-    cvUrl,
-    cvFilename,
   };
 }
 
@@ -97,7 +94,9 @@ export function ContactInfoProvider({ children }) {
   const refresh = useCallback(async () => {
     try {
       const res = await contactInfoService.list();
-      const rows = Array.isArray(res?.data) ? sortByOrder(res.data) : [];
+      const rows = Array.isArray(res?.data)
+        ? sortByOrder(res.data.filter((item) => item.type !== 'cv'))
+        : [];
       setDbItems(rows);
       return rows;
     } catch {
@@ -113,7 +112,9 @@ export function ContactInfoProvider({ children }) {
       .list()
       .then((res) => {
         if (!active) return;
-        const rows = Array.isArray(res?.data) ? sortByOrder(res.data) : [];
+        const rows = Array.isArray(res?.data)
+          ? sortByOrder(res.data.filter((item) => item.type !== 'cv'))
+          : [];
         setDbItems(rows);
       })
       .catch(() => {})

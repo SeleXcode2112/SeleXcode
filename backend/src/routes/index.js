@@ -2,6 +2,7 @@ const express = require('express');
 const authRoutes = require('./authRoutes');
 const projectRoutes = require('./projectRoutes');
 const messageRoutes = require('./messageRoutes');
+const resumeRoutes = require('./resumeRoutes');
 const createResourceRouter = require('./createResourceRouter');
 
 const Skill = require('../models/Skill');
@@ -24,5 +25,6 @@ router.use('/experience', createResourceRouter(Experience, 'Experience'));
 router.use('/services', createResourceRouter(Service, 'Service'));
 router.use('/testimonials', createResourceRouter(Testimonial, 'Testimonial'));
 router.use('/contact-info', createResourceRouter(ContactInfo, 'Contact Info'));
+router.use('/cv', resumeRoutes);
 
 module.exports = router;

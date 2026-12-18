@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.png';
+import { useAuth } from '../../context/AuthContext';
 import { DownloadCvLink } from '../common/DownloadCvLink';
 import { servicesHeroData } from '../../data/servicesData';
 
 export function ServicesHero() {
+  const { isAdmin } = useAuth();
   function scrollToServices() {
     const el = document.getElementById('services-showcase');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -56,13 +58,15 @@ export function ServicesHero() {
               <ArrowDown className="cta-lead-arrow h-4 w-4" />
             </button>
 
-            <Link
-              to="/contact"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white sm:w-auto"
-            >
-              <span>{servicesHeroData.ctaSecondary}</span>
-              <ArrowRight className="h-4 w-4 text-brand" />
-            </Link>
+            {!isAdmin && (
+              <Link
+                to="/contact"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white sm:w-auto"
+              >
+                <span>{servicesHeroData.ctaSecondary}</span>
+                <ArrowRight className="h-4 w-4 text-brand" />
+              </Link>
+            )}
             <DownloadCvLink className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-5 py-3 text-sm font-semibold text-zinc-200 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white sm:w-auto" />
           </div>
         </div>

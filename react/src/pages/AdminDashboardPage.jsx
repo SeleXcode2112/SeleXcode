@@ -4,6 +4,7 @@ import {
   Briefcase,
   Contact,
   Cpu,
+  FileText,
   FolderKanban,
   Layers,
   Mail,
@@ -11,6 +12,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { AdminLayout } from '../components/admin/AdminLayout';
+import { CvManagerPanel } from '../components/admin/CvManagerPanel';
 import { MessagesInboxPanel } from '../components/admin/MessagesInboxPanel';
 import { ResourceManagerPanel } from '../components/admin/ResourceManagerPanel';
 import { ADMIN_RESOURCE_CONFIGS } from '../components/admin/configs';
@@ -25,6 +27,7 @@ import {
   testimonialService,
 } from '../services/portfolioService';
 import { useContactInfo } from '../context/ContactInfoContext';
+import { useResume } from '../context/ResumeContext';
 
 const WORKSPACE_TABS = [
   { key: 'messages', label: 'Inbox', icon: Mail },
@@ -35,6 +38,7 @@ const WORKSPACE_TABS = [
   { key: 'certificates', label: 'Certificates', icon: Award },
   { key: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote },
   { key: 'contactInfo', label: 'Contact Info', icon: Contact },
+  { key: 'cv', label: 'Resume / CV', icon: FileText },
 ];
 
 async function fetchDashboardSnapshot() {
@@ -73,6 +77,7 @@ export function AdminDashboardPage() {
     refresh: refreshContactInfo,
     seedDefaults: seedDefaultContactInfo,
   } = useContactInfo();
+  const { refresh: refreshResume } = useResume();
   const [seedingContact, setSeedingContact] = useState(false);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -93,7 +98,7 @@ export function AdminDashboardPage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([fetchDashboardSnapshot(), refreshContactInfo()])
+    Promise.all([fetchDashboardSnapshot(), refreshContactInfo(), refreshResume()])
       .then(([snapshot]) => {
         if (!active) return;
         applySnapshot(snapshot);
@@ -104,12 +109,16 @@ export function AdminDashboardPage() {
     return () => {
       active = false;
     };
-  }, [refreshContactInfo]);
+  }, [refreshContactInfo, refreshResume]);
 
   async function handleRefresh() {
     setRefreshing(true);
     setError('');
-    const [snapshot] = await Promise.all([fetchDashboardSnapshot(), refreshContactInfo()]);
+    const [snapshot] = await Promise.all([
+      fetchDashboardSnapshot(),
+      refreshContactInfo(),
+      refreshResume(),
+    ]);
     applySnapshot(snapshot);
     setRefreshing(false);
   }
@@ -246,7 +255,7 @@ export function AdminDashboardPage() {
             {WORKSPACE_TABS.map((tab) => {
               const Icon = tab.icon;
               const isSelected = activeTab === tab.key;
-              const count = collections[tab.key]?.items.length ?? 0;
+              const count = collections[tab.key]?.items.length;
 
               return (
                 <button
@@ -265,9 +274,7 @@ export function AdminDashboardPage() {
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
-                  <span>
-                    {tab.label} ({count})
-                  </span>
+                  <span>{count !== undefined ? `${tab.label} (${count})` : tab.label}</span>
                 </button>
               );
             })}
@@ -279,6 +286,8 @@ export function AdminDashboardPage() {
               onMessagesChange={setMessages}
               onError={setError}
             />
+          ) : activeTab === 'cv' ? (
+            <CvManagerPanel onError={setError} />
           ) : (
             activeConfig && (
               <>

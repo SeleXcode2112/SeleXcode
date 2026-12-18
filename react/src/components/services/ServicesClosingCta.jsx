@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 
 export function ServicesClosingCta() {
+  const { isAdmin } = useAuth();
+  if (isAdmin) return null;
+
   return (
     <section id="services-cta" className="bg-canvas-alt py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

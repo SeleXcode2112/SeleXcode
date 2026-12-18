@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, FolderKanban } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { closingCtaData } from '../../data/skillsPageData';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 
 export function SkillsClosingCta() {
+  const { isAdmin } = useAuth();
   return (
     <section id="skills-cta" className="bg-canvas py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -34,13 +36,15 @@ export function SkillsClosingCta() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  to={closingCtaData.primaryTo}
-                  className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
-                >
-                  <span>{closingCtaData.primaryLabel}</span>
-                  <ArrowRight className="cta-lead-arrow h-4 w-4" />
-                </Link>
+                {!isAdmin && (
+                  <Link
+                    to={closingCtaData.primaryTo}
+                    className="cta-lead inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
+                  >
+                    <span>{closingCtaData.primaryLabel}</span>
+                    <ArrowRight className="cta-lead-arrow h-4 w-4" />
+                  </Link>
+                )}
                 <Link
                   to={closingCtaData.secondaryTo}
                   className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-canvas-alt px-6 py-3.5 text-sm font-semibold text-zinc-100 transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white"

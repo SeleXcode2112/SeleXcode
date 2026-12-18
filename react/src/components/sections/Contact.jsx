@@ -5,13 +5,19 @@ import { TiltCard } from '../common/TiltCard';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 import { ContactInfoCards } from '../contact/ContactInfoCards';
 import { ContactInquiryForm } from '../contact/ContactInquiryForm';
+import { useAuth } from '../../context/AuthContext';
 import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
 
 export function Contact({ preview = false }) {
   const { state, pathname } = useLocation();
+  const { isAdmin } = useAuth();
   const { summary } = useContactInfo();
   const initialSubject = state?.subject || '';
+
+  if (preview && isAdmin) {
+    return null;
+  }
 
   return (
     <section
@@ -31,7 +37,7 @@ export function Contact({ preview = false }) {
                 : 'Have a project, an idea, or an opportunity? Reach out directly or open the full inquiry form.'
             }
           />
-          {!preview && pathname !== '/contact' && (
+          {!preview && !isAdmin && pathname !== '/contact' && (
             <Link
               to="/contact"
               className="mb-6 inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800 bg-surface px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand sm:mb-10 sm:self-auto"

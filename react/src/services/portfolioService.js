@@ -25,3 +25,16 @@ export const experienceService = createResourceService('experience');
 export const serviceItemService = createResourceService('services');
 export const testimonialService = createResourceService('testimonials');
 export const contactInfoService = createResourceService('contact-info');
+
+export const resumeService = {
+  get: () => apiRequest('/cv'),
+  update: (data) =>
+    apiRequest('/cv', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+  reset: () =>
+    apiRequest('/cv', {
+      method: 'DELETE',
+    }),
+};

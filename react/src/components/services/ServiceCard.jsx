@@ -9,6 +9,7 @@ import {
   Server,
   ServerCog,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { TiltCard } from '../common/TiltCard';
 
 const SERVICE_ICONS = {
@@ -21,6 +22,7 @@ const SERVICE_ICONS = {
 };
 
 export function ServiceCard({ service, onLearnMore }) {
+  const { isAdmin } = useAuth();
   const Icon = SERVICE_ICONS[service.icon] || Code2;
   const deliverables = service.deliverables || service.features || [];
 
@@ -69,14 +71,16 @@ export function ServiceCard({ service, onLearnMore }) {
               Learn More
             </button>
           )}
-          <Link
-            to="/contact"
-            state={{ subject: `Project Inquiry: ${service.title}` }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
-          >
-            <span>Get Started</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          {!isAdmin && (
+            <Link
+              to="/contact"
+              state={{ subject: `Project Inquiry: ${service.title}` }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
+            >
+              <span>Get Started</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
       </article>
     </TiltCard>

@@ -18,7 +18,11 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const sorted = [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    const sorted = [...items].sort((a, b) => {
+      const orderDiff = (Number(a.order) || 0) - (Number(b.order) || 0);
+      if (orderDiff !== 0) return orderDiff;
+      return new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime();
+    });
     if (!q) return sorted;
 
     return sorted.filter((item) => {
