@@ -25,27 +25,38 @@ export function WhySeleXcode() {
           subtitle="Every engagement is grounded in honest communication, clean engineering, and thoughtful design."
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {whyChoosePoints.map((point, idx) => {
             const Icon = WHY_ICONS[point.icon] || Lightbulb;
+            const total = whyChoosePoints.length;
+            const isLastOdd = total % 2 === 1 && idx === total - 1;
+
             return (
               <Reveal
                 key={point.title}
                 delay={idx * 65}
-                className={idx === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}
+                className={isLastOdd ? 'h-full md:col-span-2' : 'h-full'}
               >
                 <TiltCard
                   maxTilt={4}
-                  className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6"
+                  className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-7"
                 >
-                  <div className="relative z-10">
-                    <div className="inline-flex rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand">
+                  <div
+                    className={`relative z-10 ${
+                      isLastOdd ? 'flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6' : ''
+                    }`}
+                  >
+                    <div className="inline-flex shrink-0 self-start rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="mt-4 text-lg font-bold text-white">{point.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {point.description}
-                    </p>
+                    <div>
+                      <h3 className={`${isLastOdd ? '' : 'mt-4'} text-lg font-bold text-white`}>
+                        {point.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {point.description}
+                      </p>
+                    </div>
                   </div>
                 </TiltCard>
               </Reveal>
