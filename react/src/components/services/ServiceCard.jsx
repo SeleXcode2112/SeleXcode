@@ -35,11 +35,6 @@ export function ServiceCard({ service, onLearnMore }) {
             <div className="rounded-xl border border-brand/35 bg-brand/10 p-3 text-brand transition-transform duration-300 group-hover:scale-105">
               <Icon className="h-5 w-5" />
             </div>
-            {service.number && (
-              <span className="text-xs font-extrabold tracking-[0.2em] text-brand">
-                {service.number}
-              </span>
-            )}
           </div>
 
           <h3 className="mt-5 text-xl font-bold text-white">{service.title}</h3>

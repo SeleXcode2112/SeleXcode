@@ -82,9 +82,6 @@ export function Services({ preview = false }) {
                         <div className="rounded-xl border border-brand/30 bg-brand/10 p-2 text-brand transition-transform duration-300 group-hover:scale-105">
                           <Icon className="h-4 w-4" />
                         </div>
-                        <span className="text-xs font-bold tracking-widest text-brand">
-                          {service.number}
-                        </span>
                       </div>
                       {!isLastOdd && (
                         <>

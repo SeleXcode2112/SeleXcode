@@ -318,17 +318,14 @@ function ProjectDetailContent({ id }) {
               <section className="space-y-5">
                 <h2 className="text-2xl font-bold text-white">Design &amp; Development Process</h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {project.caseStudy.process.map((item, idx) => (
+                  {project.caseStudy.process.map((item) => (
                     <TiltCard
                       key={item.stage}
                       maxTilt={4}
                       className="rounded-2xl border border-zinc-800/90 bg-surface p-5"
                     >
                       <div className="relative z-10">
-                        <span className="text-xs font-bold tracking-widest text-brand">
-                          0{idx + 1}
-                        </span>
-                        <h3 className="mt-2 text-base font-bold text-white">{item.stage}</h3>
+                        <h3 className="text-base font-bold text-white">{item.stage}</h3>
                         <p className="mt-2 text-xs leading-relaxed text-muted">{item.detail}</p>
                       </div>
                     </TiltCard>

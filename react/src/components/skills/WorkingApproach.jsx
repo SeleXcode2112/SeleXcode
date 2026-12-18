@@ -47,9 +47,6 @@ export function WorkingApproach() {
                         <div className="rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <span className="text-xs font-bold tracking-widest text-zinc-600">
-                          0{idx + 1}
-                        </span>
                       </div>
 
                       <h3 className="mt-5 text-lg font-bold text-white">{strength.title}</h3>

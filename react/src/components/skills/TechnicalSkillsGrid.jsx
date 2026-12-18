@@ -77,22 +77,17 @@ export function TechnicalSkillsGrid() {
             const Icon = CATEGORY_ICON_MAP[category.icon] || Layout;
 
             return (
-              <Reveal key={category.number} delay={index * 60}>
+              <Reveal key={category.key || category.title} delay={index * 60}>
                 <TiltCard className="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-7">
                   <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
                     <div className="lg:w-80 lg:shrink-0">
-                      <div className="flex items-start gap-3.5">
+                      <div className="flex items-center gap-3.5">
                         <div className="rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand transition-transform duration-300 group-hover:scale-105">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <div>
-                          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
-                            {category.number}
-                          </span>
-                          <h3 className="mt-0.5 text-xl font-bold text-white">
-                            {category.title}
-                          </h3>
-                        </div>
+                        <h3 className="text-xl font-bold text-white">
+                          {category.title}
+                        </h3>
                       </div>
 
                       <p className="mt-3 text-sm leading-relaxed text-muted">

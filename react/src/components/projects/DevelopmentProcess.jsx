@@ -38,13 +38,8 @@ export function DevelopmentProcess() {
                 <Reveal key={stage.step} delay={idx * 75}>
                   <TiltCard maxTilt={4} className="h-full rounded-2xl border border-zinc-800/90 bg-surface p-6">
                     <div className="relative z-10 flex h-full flex-col">
-                      <div className="flex items-center justify-between">
-                        <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-brand/40 bg-canvas text-brand">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <span className="text-xs font-extrabold tracking-widest text-brand">
-                          {stage.step}
-                        </span>
+                      <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-brand/40 bg-canvas text-brand">
+                        <Icon className="h-5 w-5" />
                       </div>
 
                       <h3 className="mt-5 text-lg font-bold text-white">{stage.title}</h3>

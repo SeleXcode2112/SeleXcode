@@ -11,11 +11,9 @@ export function ServiceDetailModal({ service, onClose }) {
     <ModalDialog isOpen={Boolean(service)} label={`${service.title} details`} onClose={onClose}>
       <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
           <div>
-            {service.number && (
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
-                Service {service.number}
-              </span>
-            )}
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
+              Service Overview
+            </span>
             <h3 className="mt-1 text-2xl font-bold text-white">{service.title}</h3>
           </div>
           <button
