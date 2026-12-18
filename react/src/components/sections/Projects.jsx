@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
+import { Loader } from '../common/Loader';
 import { projectsList } from '../../data/projectsData';
 import { ProjectCard } from '../projects/ProjectCard';
 import { useFetch } from '../../hooks/useFetch';
@@ -9,7 +10,7 @@ import { projectService } from '../../services/projectService';
 import { normalizeProjects } from '../../utils/portfolioNormalizers';
 
 export function Projects({ preview = false }) {
-  const { data: rawProjects } = useFetch(projectService.list, projectsList);
+  const { data: rawProjects, loading } = useFetch(projectService.list, projectsList);
   const allProjects = useMemo(() => normalizeProjects(rawProjects), [rawProjects]);
 
   const featured = useMemo(() => {
@@ -46,19 +47,23 @@ export function Projects({ preview = false }) {
           </Link>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {displayed.map((project, idx) => {
-            const isFeaturedWide = !preview && idx === 0;
-            return (
-              <div key={project._id} className={isFeaturedWide ? 'md:col-span-2' : ''}>
-                <ProjectCard
-                  project={project}
-                  variant={isFeaturedWide ? 'featured' : 'standard'}
-                />
-              </div>
-            );
-          })}
-        </div>
+        {loading ? (
+          <Loader size="sm" label="Loading projects" />
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2">
+            {displayed.map((project, idx) => {
+              const isFeaturedWide = !preview && idx === 0;
+              return (
+                <div key={project._id} className={isFeaturedWide ? 'md:col-span-2' : ''}>
+                  <ProjectCard
+                    project={project}
+                    variant={isFeaturedWide ? 'featured' : 'standard'}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

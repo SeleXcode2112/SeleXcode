@@ -13,12 +13,12 @@ export function Hero() {
         src={heroBanner}
         alt=""
         aria-hidden="true"
-        className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-115 contrast-105 saturate-110"
+        className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center contrast-110 brightness-105"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/85 via-canvas/40 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/85 via-canvas/35 to-transparent"
       />
       <div
         aria-hidden="true"

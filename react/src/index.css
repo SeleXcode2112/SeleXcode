@@ -140,11 +140,18 @@ html[data-theme="light"] .text-white {
   color: #111827;
 }
 
+html[data-theme="light"] .hover\:text-white:hover,
+html[data-theme="light"] .group:hover .group-hover\:text-white {
+  color: #111827;
+}
+
+html[data-theme="light"] .bg-brand,
 html[data-theme="light"] .bg-brand.text-white,
 html[data-theme="light"] .bg-rose-600.text-white,
 html[data-theme="light"] .bg-orange-500.text-white,
 html[data-theme="light"] .hover\:bg-brand:hover,
-html[data-theme="light"] .hover\:bg-brand-bright:hover {
+html[data-theme="light"] .hover\:bg-brand-bright:hover,
+html[data-theme="light"] .hover\:bg-rose-500:hover {
   color: #ffffff;
 }
 
@@ -162,8 +169,8 @@ html[data-theme="light"] .logo-surface {
 }
 
 html[data-theme="light"] .hero-banner-img {
-  opacity: 0.16;
-  filter: saturate(1.1) contrast(1.05);
+  opacity: 0.36;
+  filter: contrast(1.12) saturate(1.1);
 }
 
 html[data-theme="light"] .card-interactive {

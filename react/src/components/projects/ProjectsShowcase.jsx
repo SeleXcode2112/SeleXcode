@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { FolderSearch, RotateCcw, Search } from 'lucide-react';
 import { projectFilterCategories, projectsList } from '../../data/projectsData';
 import { SectionHeading } from '../common/SectionHeading';
+import { Loader } from '../common/Loader';
 import { Reveal } from '../common/Reveal';
 import { ProjectCard } from './ProjectCard';
 import { useFetch } from '../../hooks/useFetch';
@@ -9,7 +10,7 @@ import { projectService } from '../../services/projectService';
 import { normalizeProjects } from '../../utils/portfolioNormalizers';
 
 export function ProjectsShowcase() {
-  const { data: rawProjects } = useFetch(projectService.list, projectsList);
+  const { data: rawProjects, loading } = useFetch(projectService.list, projectsList);
   const allProjects = useMemo(() => normalizeProjects(rawProjects), [rawProjects]);
   const [activeCategory, setActiveCategory] = useState('All Projects');
   const [query, setQuery] = useState('');
@@ -107,7 +108,9 @@ export function ProjectsShowcase() {
           })}
         </div>
 
-        {filteredProjects.length === 0 ? (
+        {loading ? (
+          <Loader size="sm" label="Loading projects" />
+        ) : filteredProjects.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-surface/60 px-6 py-16 text-center">
             <div className="rounded-2xl border border-brand/30 bg-brand/10 p-4 text-brand">
               <FolderSearch className="h-7 w-7" />

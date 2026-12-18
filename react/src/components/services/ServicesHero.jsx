@@ -19,11 +19,12 @@ export function ServicesHero() {
         src={heroBanner}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-105 contrast-105"
+        decoding="async"
+        className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-105 contrast-110"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/75 to-canvas/35"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/55 to-transparent"
       />
       <div
         aria-hidden="true"

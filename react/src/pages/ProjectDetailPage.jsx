@@ -55,9 +55,8 @@ export function ProjectDetailPage() {
 }
 
 function ProjectDetailContent({ id }) {
-  const localMatch = findLocalProject(id);
-  const [project, setProject] = useState(localMatch || null);
-  const [loading, setLoading] = useState(!localMatch);
+  const [project, setProject] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [heroViewport, setHeroViewport] = useState('desktop');
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -69,12 +68,20 @@ function ProjectDetailContent({ id }) {
     projectService
       .getByIdOrSlug(id)
       .then((res) => {
-        if (!active || !res?.data) return;
-        setProject((prev) => ({ ...(prev || {}), ...res.data }));
+        if (!active) return;
+        if (res?.data) {
+          setProject({ ...(matched || {}), ...res.data });
+        } else if (matched) {
+          setProject(matched);
+        }
       })
       .catch((err) => {
         if (!active) return;
-        if (!matched) setError(err.message || 'Project not found');
+        if (matched) {
+          setProject(matched);
+        } else {
+          setError(err.message || 'Project not found');
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
