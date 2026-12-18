@@ -15,7 +15,7 @@ export function AdminLayout({ children }) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link to="/" aria-label="SeleXcode Home" className="shrink-0">
-              <Logo size="md" className="hidden sm:block" />
+              <Logo size="md" className="hidden sm:inline-flex" />
               <Logo size="sm" variant="mark" className="sm:hidden" />
             </Link>
             <span className="shrink-0 whitespace-nowrap rounded-full border border-brand/35 bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-orange-300">

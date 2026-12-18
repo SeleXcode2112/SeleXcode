@@ -57,7 +57,9 @@ export function RegisterPage() {
         email: form.email.trim(),
         password: form.password,
       });
-      navigate(location.state?.from || '/account', { replace: true });
+      const rawFrom = location.state?.from;
+      const target = rawFrom && !rawFrom.startsWith('/admin') ? rawFrom : '/';
+      navigate(target, { replace: true });
     } catch (err) {
       setError(err.message || 'Registration failed.');
     } finally {

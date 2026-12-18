@@ -9,12 +9,13 @@ const sizeClasses = {
 
 export function Logo({ size = 'md', variant = 'full', className = '' }) {
   const src = variant === 'mark' ? markImg : logoImg;
+  const displayClass = /\bhidden\b/.test(className) ? '' : 'inline-flex';
   return (
-    <span className="logo-surface inline-flex items-center">
+    <span className={`logo-surface ${displayClass} w-fit items-center ${className}`.trim()}>
       <img
         src={src}
         alt="SeleXcode — Build. Innovate. Grow."
-        className={`${sizeClasses[size] || sizeClasses.md} select-none object-contain ${className}`}
+        className={`${sizeClasses[size] || sizeClasses.md} select-none object-contain`}
       />
     </span>
   );

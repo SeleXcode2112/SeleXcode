@@ -72,7 +72,7 @@ export function Navbar() {
               aria-label="SeleXcode Home"
               onClick={() => setMobileOpen(false)}
             >
-              <Logo size="md" className="hidden sm:block" />
+              <Logo size="md" className="hidden sm:inline-flex" />
               <Logo size="sm" variant="mark" className="sm:hidden" />
             </Link>
           </div>

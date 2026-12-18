@@ -24,9 +24,9 @@ export function AdminLoginPage() {
     setError('');
     setSubmitting(true);
     try {
-      const signedInUser = await login({ email, password });
-      const fallbackPath = signedInUser.role === 'admin' ? '/admin' : '/account';
-      const target = location.state?.from || fallbackPath;
+      await login({ email, password });
+      const rawFrom = location.state?.from;
+      const target = rawFrom && !rawFrom.startsWith('/admin') ? rawFrom : '/';
       navigate(target, { replace: true });
     } catch (err) {
       setError(err.message || 'Sign in failed.');

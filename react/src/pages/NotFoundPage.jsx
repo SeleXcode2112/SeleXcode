@@ -15,7 +15,9 @@ export function NotFoundPage() {
       />
 
       <div className="relative z-10 flex flex-col items-center">
-        <Logo size="md" className="mb-6" />
+        <div className="mb-6">
+          <Logo size="md" />
+        </div>
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Page Not Found</p>
         <h1 className="mt-2 text-6xl font-extrabold text-white sm:text-7xl">
           4<span className="text-brand">0</span>4
