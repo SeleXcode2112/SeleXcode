@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   Award,
   Briefcase,
+  Contact,
   Cpu,
   FolderKanban,
   Layers,
@@ -23,6 +24,7 @@ import {
   skillService,
   testimonialService,
 } from '../services/portfolioService';
+import { useContactInfo } from '../context/ContactInfoContext';
 
 const WORKSPACE_TABS = [
   { key: 'messages', label: 'Inbox', icon: Mail },
@@ -32,6 +34,7 @@ const WORKSPACE_TABS = [
   { key: 'experience', label: 'Experience', icon: Briefcase },
   { key: 'certificates', label: 'Certificates', icon: Award },
   { key: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote },
+  { key: 'contactInfo', label: 'Contact Info', icon: Contact },
 ];
 
 async function fetchDashboardSnapshot() {
@@ -64,6 +67,13 @@ export function AdminDashboardPage() {
   const [skills, setSkills] = useState([]);
   const [experience, setExperience] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
+  const {
+    dbItems: contactInfoItems,
+    setDbItems: setContactInfoItems,
+    refresh: refreshContactInfo,
+    seedDefaults: seedDefaultContactInfo,
+  } = useContactInfo();
+  const [seedingContact, setSeedingContact] = useState(false);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
@@ -83,8 +93,8 @@ export function AdminDashboardPage() {
 
   useEffect(() => {
     let active = true;
-    fetchDashboardSnapshot()
-      .then((snapshot) => {
+    Promise.all([fetchDashboardSnapshot(), refreshContactInfo()])
+      .then(([snapshot]) => {
         if (!active) return;
         applySnapshot(snapshot);
       })
@@ -94,14 +104,26 @@ export function AdminDashboardPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshContactInfo]);
 
   async function handleRefresh() {
     setRefreshing(true);
     setError('');
-    const snapshot = await fetchDashboardSnapshot();
+    const [snapshot] = await Promise.all([fetchDashboardSnapshot(), refreshContactInfo()]);
     applySnapshot(snapshot);
     setRefreshing(false);
+  }
+
+  async function handleSeedDefaultContactInfo() {
+    setSeedingContact(true);
+    setError('');
+    try {
+      await seedDefaultContactInfo();
+    } catch (err) {
+      setError(err.message || 'Failed to import default contact information.');
+    } finally {
+      setSeedingContact(false);
+    }
   }
 
   const unreadCount = messages.filter((m) => (m.status || 'new') === 'new').length;
@@ -134,6 +156,7 @@ export function AdminDashboardPage() {
       setItems: makeExperienceSubsetUpdater((item) => item.type === 'certification'),
     },
     testimonials: { items: testimonials, setItems: setTestimonials },
+    contactInfo: { items: contactInfoItems, setItems: setContactInfoItems },
   };
 
   const overviewStats = [
@@ -258,13 +281,35 @@ export function AdminDashboardPage() {
             />
           ) : (
             activeConfig && (
-              <ResourceManagerPanel
-                key={activeConfig.key}
-                config={activeConfig}
-                items={activeCollection.items}
-                onItemsChange={activeCollection.setItems}
-                onError={setError}
-              />
+              <>
+                {activeTab === 'contactInfo' && contactInfoItems.length === 0 && (
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand/30 bg-surface px-5 py-4">
+                    <div>
+                      <p className="text-sm font-semibold text-white">
+                        Load Default Contact Information
+                      </p>
+                      <p className="text-xs text-muted">
+                        Import Email, Location, GitHub, LinkedIn, and Availability into the database so you can update them anytime, or add new entries below.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleSeedDefaultContactInfo}
+                      disabled={seedingContact}
+                      className="rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-bright disabled:opacity-60"
+                    >
+                      {seedingContact ? 'Importing...' : 'Load Defaults'}
+                    </button>
+                  </div>
+                )}
+                <ResourceManagerPanel
+                  key={activeConfig.key}
+                  config={activeConfig}
+                  items={activeCollection.items}
+                  onItemsChange={activeCollection.setItems}
+                  onError={setError}
+                />
+              </>
             )
           )}
         </>

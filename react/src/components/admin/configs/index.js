@@ -1,4 +1,5 @@
 import { certificateConfig } from './certificateConfig';
+import { contactInfoConfig } from './contactInfoConfig';
 import { experienceConfig } from './experienceConfig';
 import { projectConfig } from './projectConfig';
 import { serviceConfig } from './serviceConfig';
@@ -12,4 +13,5 @@ export const ADMIN_RESOURCE_CONFIGS = {
   experience: experienceConfig,
   certificates: certificateConfig,
   testimonials: testimonialConfig,
+  contactInfo: contactInfoConfig,
 };

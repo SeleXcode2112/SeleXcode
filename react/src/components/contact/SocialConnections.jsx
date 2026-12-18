@@ -1,28 +1,69 @@
-import { ArrowUpRight } from 'lucide-react';
-import { siteConfig } from '../../data/siteConfig';
+import { ArrowUpRight, Globe } from 'lucide-react';
+import { useContactInfo } from '../../context/ContactInfoContext';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 
-const socialProfiles = [
-  {
-    name: 'GitHub',
-    handle: '@SeleXcode2112',
-    description: 'Explore repositories, full-stack codebases, and ongoing engineering builds.',
-    href: siteConfig.socials.github,
+const SOCIAL_META = {
+  github: {
     icon: GitHubIcon,
+    fallbackDescription:
+      'Explore repositories, full-stack codebases, and ongoing engineering builds.',
   },
-  {
-    name: 'LinkedIn',
-    handle: 'in/selexcode2112',
-    description: 'Connect professionally for software engineering roles and project collaborations.',
-    href: siteConfig.socials.linkedin,
+  linkedin: {
     icon: LinkedInIcon,
+    fallbackDescription:
+      'Connect professionally for software engineering roles and project collaborations.',
   },
-];
+  website: {
+    icon: Globe,
+    fallbackDescription: 'Visit external portfolio and profile link.',
+  },
+};
 
 export function SocialConnections() {
+  const { items, summary } = useContactInfo();
+
+  const socialItems = items.filter(
+    (item) =>
+      item.type === 'github' ||
+      item.type === 'linkedin' ||
+      (item.type === 'website' && item.href)
+  );
+
+  const profiles =
+    socialItems.length > 0
+      ? socialItems.map((item) => {
+          const meta = SOCIAL_META[item.type] || SOCIAL_META.website;
+          return {
+            key: item._id || item.label,
+            name: item.label,
+            handle: item.value,
+            description: item.subtitle || meta.fallbackDescription,
+            href: item.href || item.value,
+            icon: meta.icon,
+          };
+        })
+      : [
+          {
+            key: 'github',
+            name: 'GitHub',
+            handle: summary.githubHandle,
+            description: SOCIAL_META.github.fallbackDescription,
+            href: summary.github,
+            icon: GitHubIcon,
+          },
+          {
+            key: 'linkedin',
+            name: 'LinkedIn',
+            handle: summary.linkedinHandle,
+            description: SOCIAL_META.linkedin.fallbackDescription,
+            href: summary.linkedin,
+            icon: LinkedInIcon,
+          },
+        ];
+
   return (
     <section className="border-t border-zinc-800/70 bg-canvas py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -33,10 +74,10 @@ export function SocialConnections() {
         />
 
         <div className="grid gap-6 md:grid-cols-2">
-          {socialProfiles.map((profile, idx) => {
+          {profiles.map((profile, idx) => {
             const Icon = profile.icon;
             return (
-              <Reveal key={profile.name} delay={idx * 75}>
+              <Reveal key={profile.key} delay={idx * 75}>
                 <TiltCard maxTilt={4} className="rounded-2xl border border-zinc-800/90 bg-surface p-6">
                   <a
                     href={profile.href}

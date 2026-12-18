@@ -12,10 +12,10 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { servicesCatalog } from '../../data/servicesData';
-import { siteConfig } from '../../data/siteConfig';
 import { messageService } from '../../services/messageService';
 import { serviceItemService } from '../../services/portfolioService';
 import { useAuth } from '../../context/AuthContext';
+import { useContactInfo } from '../../context/ContactInfoContext';
 import { useFetch } from '../../hooks/useFetch';
 import { Loader } from '../common/Loader';
 import { isValidEmail } from '../../utils/validators';
@@ -39,6 +39,8 @@ function resolveInitialService(subject, catalog) {
 }
 
 function SignInRequiredGate() {
+  const { summary } = useContactInfo();
+
   return (
     <div className="rounded-2xl border border-brand/30 bg-surface p-7 shadow-xl shadow-black/30 sm:p-9">
       <div className="flex items-start gap-4">
@@ -79,11 +81,11 @@ function SignInRequiredGate() {
         </Link>
 
         <a
-          href={`mailto:${siteConfig.email}`}
+          href={summary.emailHref}
           className="inline-flex items-center gap-1.5 px-2 text-xs font-medium text-muted transition hover:text-brand"
         >
           <Mail className="h-3.5 w-3.5 text-brand" />
-          <span>Or email {siteConfig.email}</span>
+          <span>Or email {summary.email}</span>
         </a>
       </div>
     </div>

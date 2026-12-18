@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ContactInfoProvider } from './context/ContactInfoContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AppRoutes } from './routes/AppRoutes';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
@@ -18,10 +19,12 @@ export default function App() {
     <ThemeProvider>
       <BrowserRouter>
         <AuthProvider>
-          {booting && <Loader fullScreen size="lg" label="Build · Innovate · Grow" />}
-          <ErrorBoundary>
-            <AppRoutes />
-          </ErrorBoundary>
+          <ContactInfoProvider>
+            {booting && <Loader fullScreen size="lg" label="Build · Innovate · Grow" />}
+            <ErrorBoundary>
+              <AppRoutes />
+            </ErrorBoundary>
+          </ContactInfoProvider>
         </AuthProvider>
       </BrowserRouter>
     </ThemeProvider>

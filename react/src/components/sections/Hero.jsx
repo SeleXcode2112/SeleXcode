@@ -2,11 +2,13 @@ import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight, Download, Mail } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.png';
 import heroVideo from '../../assets/videos/video-banner.mp4';
+import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 
 export function Hero() {
   const videoRef = useRef(null);
+  const { summary } = useContactInfo();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -50,7 +52,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span>{siteConfig.availability}</span>
+            <span>{summary.availability}</span>
           </div>
 
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-orange-400">
@@ -96,7 +98,7 @@ export function Hero() {
 
           <div className="mt-10 flex flex-wrap items-center gap-5 text-sm text-zinc-400">
             <a
-              href={siteConfig.socials.github}
+              href={summary.github}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 transition hover:text-orange-400"
@@ -105,7 +107,7 @@ export function Hero() {
               <span>GitHub</span>
             </a>
             <a
-              href={siteConfig.socials.linkedin}
+              href={summary.linkedin}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 transition hover:text-orange-400"
@@ -114,11 +116,11 @@ export function Hero() {
               <span>LinkedIn</span>
             </a>
             <a
-              href={`mailto:${siteConfig.email}`}
+              href={summary.emailHref}
               className="inline-flex items-center gap-2 transition hover:text-orange-400"
             >
               <Mail className="h-4 w-4" />
-              <span>{siteConfig.email}</span>
+              <span>{summary.email}</span>
             </a>
           </div>
         </div>

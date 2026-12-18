@@ -6,6 +6,7 @@ const Project = require('../models/Project');
 const Skill = require('../models/Skill');
 const Experience = require('../models/Experience');
 const Service = require('../models/Service');
+const ContactInfo = require('../models/ContactInfo');
 
 async function seed({ resetProjects = false } = {}) {
   await connectDB();
@@ -366,6 +367,52 @@ async function seed({ resetProjects = false } = {}) {
       },
     ]);
     console.log('Seeded initial services');
+  }
+
+  if ((await ContactInfo.countDocuments()) === 0) {
+    await ContactInfo.insertMany([
+      {
+        type: 'email',
+        label: 'Email',
+        value: 'selexcodeinfo@gmail.com',
+        href: 'mailto:selexcodeinfo@gmail.com',
+        subtitle: 'Direct email for project inquiries and collaborations.',
+        order: 1,
+      },
+      {
+        type: 'location',
+        label: 'Location',
+        value: 'Remote · Worldwide',
+        href: '',
+        subtitle: 'Open to remote collaboration across time zones.',
+        order: 2,
+      },
+      {
+        type: 'github',
+        label: 'GitHub',
+        value: '@SeleXcode2112',
+        href: 'https://github.com/SeleXcode2112',
+        subtitle: 'Explore repositories, full-stack codebases, and ongoing engineering builds.',
+        order: 3,
+      },
+      {
+        type: 'linkedin',
+        label: 'LinkedIn',
+        value: 'in/selexcode2112',
+        href: 'https://www.linkedin.com/in/selexcode2112',
+        subtitle: 'Connect professionally for software engineering roles and project collaborations.',
+        order: 4,
+      },
+      {
+        type: 'availability',
+        label: 'Project Collaboration',
+        value: 'Available for full-time & freelance projects',
+        href: '',
+        subtitle: 'Web apps, REST APIs, databases & DevOps.',
+        order: 5,
+      },
+    ]);
+    console.log('Seeded initial contact information');
   }
 
   await mongoose.disconnect();

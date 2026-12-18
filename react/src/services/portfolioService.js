@@ -24,3 +24,4 @@ export const skillService = createResourceService('skills');
 export const experienceService = createResourceService('experience');
 export const serviceItemService = createResourceService('services');
 export const testimonialService = createResourceService('testimonials');
+export const contactInfoService = createResourceService('contact-info');

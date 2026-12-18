@@ -9,6 +9,7 @@ import {
   Zap,
 } from 'lucide-react';
 import profileImg from '../../assets/profile.png';
+import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
 import { SectionHeading } from '../common/SectionHeading';
 import { TiltCard } from '../common/TiltCard';
@@ -22,6 +23,7 @@ const pillarIcons = {
 
 export function About({ preview = false }) {
   const { about } = siteConfig;
+  const { summary } = useContactInfo();
   const { pathname } = useLocation();
 
   return (
@@ -66,7 +68,7 @@ export function About({ preview = false }) {
                   {!preview && (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-surface px-2.5 py-1 text-[11px] font-medium text-zinc-300">
                       <MapPin className="h-3 w-3 text-orange-400" />
-                      {siteConfig.location}
+                      {summary.location}
                     </span>
                   )}
                 </div>

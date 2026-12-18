@@ -8,6 +8,7 @@ const Skill = require('../models/Skill');
 const Experience = require('../models/Experience');
 const Service = require('../models/Service');
 const Testimonial = require('../models/Testimonial');
+const ContactInfo = require('../models/ContactInfo');
 
 const router = express.Router();
 
@@ -22,5 +23,6 @@ router.use('/skills', createResourceRouter(Skill, 'Skill'));
 router.use('/experience', createResourceRouter(Experience, 'Experience'));
 router.use('/services', createResourceRouter(Service, 'Service'));
 router.use('/testimonials', createResourceRouter(Testimonial, 'Testimonial'));
+router.use('/contact-info', createResourceRouter(ContactInfo, 'Contact Info'));
 
 module.exports = router;

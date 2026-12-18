@@ -1,14 +1,16 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { TiltCard } from '../common/TiltCard';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 import { ContactInfoCards } from '../contact/ContactInfoCards';
 import { ContactInquiryForm } from '../contact/ContactInquiryForm';
+import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
 
 export function Contact({ preview = false }) {
   const { state, pathname } = useLocation();
+  const { summary } = useContactInfo();
   const initialSubject = state?.subject || '';
 
   return (
@@ -52,18 +54,27 @@ export function Contact({ preview = false }) {
                 </h3>
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-300">
                   <a
-                    href={`mailto:${siteConfig.email}`}
+                    href={summary.emailHref}
                     className="inline-flex items-center gap-1.5 transition hover:text-brand"
                   >
                     <Mail className="h-3.5 w-3.5 text-brand" />
-                    <span>{siteConfig.email}</span>
+                    <span>{summary.email}</span>
                   </a>
+                  {summary.phone && (
+                    <a
+                      href={summary.phoneHref}
+                      className="inline-flex items-center gap-1.5 transition hover:text-brand"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-brand" />
+                      <span>{summary.phone}</span>
+                    </a>
+                  )}
                   <span className="inline-flex items-center gap-1.5 text-muted">
                     <MapPin className="h-3.5 w-3.5 text-brand" />
-                    <span>{siteConfig.location}</span>
+                    <span>{summary.location}</span>
                   </span>
                   <a
-                    href={siteConfig.socials.github}
+                    href={summary.github}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 transition hover:text-brand"
@@ -72,7 +83,7 @@ export function Contact({ preview = false }) {
                     <span>GitHub</span>
                   </a>
                   <a
-                    href={siteConfig.socials.linkedin}
+                    href={summary.linkedin}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 transition hover:text-brand"
