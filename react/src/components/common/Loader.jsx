@@ -17,7 +17,7 @@ export function Loader({
 }) {
   const content = (
     <div className={`flex flex-col items-center justify-center gap-3 ${className}`}>
-      <div className="overflow-hidden rounded-full bg-black p-2">
+      <div className="overflow-hidden rounded-full bg-black p-2 shadow-xl shadow-black/20 ring-1 ring-brand/20">
         <img
           src={loaderGif}
           alt="Loading SeleXcode"
@@ -25,7 +25,7 @@ export function Loader({
         />
       </div>
       {label && (
-        <p className="text-xs font-medium uppercase tracking-[0.25em] text-orange-400/90">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand">
           {label}
         </p>
       )}
@@ -37,7 +37,7 @@ export function Loader({
       <div
         role="status"
         aria-live="polite"
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-black"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-canvas transition-colors duration-200"
       >
         {content}
       </div>

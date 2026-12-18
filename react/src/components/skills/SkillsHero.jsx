@@ -1,6 +1,6 @@
-import { ArrowDown, Code2, Download, Palette, Sparkles } from 'lucide-react';
+import { ArrowDown, Code2, Palette, Sparkles } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.png';
-import { siteConfig } from '../../data/siteConfig';
+import { DownloadCvLink } from '../common/DownloadCvLink';
 import { skillsHeroData } from '../../data/skillsPageData';
 
 const PILLAR_ICONS = {
@@ -94,14 +94,7 @@ export function SkillsHero() {
             >
               Tools Ecosystem
             </a>
-            <a
-              href={siteConfig.cvUrl}
-              download={siteConfig.cvFilename}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-5 py-3 text-sm font-semibold text-zinc-200 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white sm:w-auto"
-            >
-              <Download className="h-4 w-4 text-brand" />
-              <span>Download CV</span>
-            </a>
+            <DownloadCvLink className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/75 px-5 py-3 text-sm font-semibold text-zinc-200 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-brand/60 hover:text-white sm:w-auto" />
           </div>
         </div>
       </div>

@@ -9,6 +9,7 @@ const TYPE_OPTIONS = [
   { value: 'github', label: 'GitHub' },
   { value: 'linkedin', label: 'LinkedIn' },
   { value: 'website', label: 'Website / Social Link' },
+  { value: 'cv', label: 'Resume / CV (PDF)' },
   { value: 'other', label: 'Other Contact Channel' },
 ];
 
@@ -58,6 +59,13 @@ export const contactInfoConfig = {
       placeholder: 'mailto:..., tel:..., or https://...',
     },
     {
+      name: 'cvUpload',
+      label: 'Upload CV PDF (max 6 MB, or paste URL in Action Link above)',
+      type: 'pdf-upload',
+      defaultTitle: 'Resume / CV',
+      showWhen: (values) => values.type === 'cv',
+    },
+    {
       name: 'subtitle',
       label: 'Short Note / Description (optional)',
       type: 'text',
@@ -100,12 +108,13 @@ export const contactInfoConfig = {
     };
   },
   getCardSummary(item) {
+    const isDataHref = Boolean(item.href && item.href.startsWith('data:'));
     return {
       badge: TYPE_LABELS[item.type] || 'Contact',
       secondaryBadge: `Order #${item.order ?? 0}`,
       title: item.label,
       subtitle: item.value,
-      chips: item.href ? [item.href] : [],
+      chips: isDataHref ? ['Uploaded PDF'] : item.href ? [item.href] : [],
       metaLine: item.subtitle || '',
     };
   },

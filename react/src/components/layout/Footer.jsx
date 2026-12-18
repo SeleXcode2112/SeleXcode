@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Download, Mail, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
+import { DownloadCvLink } from '../common/DownloadCvLink';
 import { Logo } from '../common/Logo';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 import { useAuth } from '../../context/AuthContext';
@@ -83,14 +84,11 @@ export function Footer() {
               <LinkedInIcon className="h-3.5 w-3.5 text-brand" />
               <span>LinkedIn</span>
             </a>
-            <a
-              href={siteConfig.cvUrl}
-              download={siteConfig.cvFilename}
+            <DownloadCvLink
+              label="CV"
+              iconClassName="h-3.5 w-3.5 text-brand"
               className="chip-interactive inline-flex items-center gap-1.5 rounded-lg border border-brand/40 bg-brand/10 px-2.5 py-1.5 text-xs font-semibold text-orange-300"
-            >
-              <Download className="h-3.5 w-3.5 text-brand" />
-              <span>CV</span>
-            </a>
+            />
           </div>
         </div>
 

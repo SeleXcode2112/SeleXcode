@@ -136,14 +136,17 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
         )}
 
         <div className="space-y-3.5">
-          {config.fields.map((field) => (
-            <AdminFormField
-              key={field.name}
-              field={field}
-              value={formValues[field.name]}
-              onChange={handleFieldChange}
-            />
-          ))}
+          {config.fields.map((field) => {
+            if (field.showWhen && !field.showWhen(formValues)) return null;
+            return (
+              <AdminFormField
+                key={field.name}
+                field={field}
+                value={formValues[field.name]}
+                onChange={handleFieldChange}
+              />
+            );
+          })}
         </div>
 
         <div className="flex gap-2 pt-2">

@@ -3,6 +3,7 @@ import {
   Briefcase,
   Check,
   Copy,
+  FileText,
   Globe,
   Link2,
   Mail,
@@ -20,6 +21,7 @@ const ICON_BY_TYPE = {
   location: MapPin,
   availability: Briefcase,
   website: Globe,
+  cv: FileText,
   other: Link2,
 };
 
@@ -27,6 +29,7 @@ const ACTION_TEXT_BY_TYPE = {
   email: 'Send Email →',
   phone: 'Call / Message →',
   website: 'Visit Link →',
+  cv: 'Download CV →',
   other: 'Open Link →',
 };
 
@@ -151,6 +154,7 @@ export function ContactInfoCards() {
                     {item.href && (
                       <a
                         href={item.href}
+                        download={item.type === 'cv' && !isExternal ? item.value || 'CV.pdf' : undefined}
                         target={isExternal ? '_blank' : undefined}
                         rel={isExternal ? 'noreferrer' : undefined}
                         className="text-xs font-semibold text-brand transition hover:text-orange-400"

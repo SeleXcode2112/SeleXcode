@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { DownloadCvLink } from '../components/common/DownloadCvLink';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { PageHero } from '../components/common/PageHero';
@@ -25,14 +26,7 @@ export function AboutPage() {
             <span>Explore Projects</span>
             <ArrowRight className="cta-lead-arrow h-4 w-4" />
           </Link>
-          <a
-            href={siteConfig.cvUrl}
-            download={siteConfig.cvFilename}
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/80 px-5 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-brand/60 hover:text-white"
-          >
-            <Download className="h-4 w-4 text-brand" />
-            <span>Download CV</span>
-          </a>
+          <DownloadCvLink className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-surface/80 px-5 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-brand/60 hover:text-white" />
         </PageHero>
 
         <About />

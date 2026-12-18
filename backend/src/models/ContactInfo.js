@@ -4,7 +4,7 @@ const contactInfoSchema = new mongoose.Schema(
   {
     type: {
       type: String,
-      enum: ['email', 'phone', 'location', 'availability', 'github', 'linkedin', 'website', 'other'],
+      enum: ['email', 'phone', 'location', 'availability', 'github', 'linkedin', 'website', 'cv', 'other'],
       default: 'other',
     },
     label: {

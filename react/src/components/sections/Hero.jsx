@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowRight, Download, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.png';
 import heroVideo from '../../assets/videos/video-banner.mp4';
 import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
+import { DownloadCvLink } from '../common/DownloadCvLink';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 
 export function Hero() {
@@ -86,14 +87,7 @@ export function Hero() {
             >
               Get in Touch
             </a>
-            <a
-              href={siteConfig.cvUrl}
-              download={siteConfig.cvFilename}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand/40 bg-surface/80 px-5 py-3 text-sm font-semibold text-orange-300 backdrop-blur-sm transition hover:border-brand hover:bg-surface-hover hover:text-white sm:w-auto"
-            >
-              <Download className="h-4 w-4 text-brand" />
-              <span>Download CV</span>
-            </a>
+            <DownloadCvLink className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand/40 bg-surface/80 px-5 py-3 text-sm font-semibold text-orange-300 backdrop-blur-sm transition hover:border-brand hover:bg-surface-hover hover:text-white sm:w-auto" />
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-5 text-sm text-zinc-400">

@@ -61,11 +61,16 @@ function buildContactSummary(items) {
   const availabilityItem = items.find((i) => i.type === 'availability');
   const githubItem = items.find((i) => i.type === 'github');
   const linkedinItem = items.find((i) => i.type === 'linkedin');
+  const cvItem = items.find((i) => i.type === 'cv');
 
   const email = emailItem?.value || siteConfig.email;
   const phone = phoneItem?.value || '';
   const phoneHref =
     phoneItem?.href || (phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '');
+  const cvUrl = cvItem?.href || cvItem?.value || siteConfig.cvUrl;
+  const cvFilename =
+    (cvItem?.value && /\.pdf$/i.test(cvItem.value) ? cvItem.value : cvItem?.subtitle) ||
+    siteConfig.cvFilename;
 
   return {
     email,
@@ -78,6 +83,8 @@ function buildContactSummary(items) {
     githubHandle: githubItem?.value || '@SeleXcode2112',
     linkedin: linkedinItem?.href || siteConfig.socials.linkedin,
     linkedinHandle: linkedinItem?.value || 'in/selexcode2112',
+    cvUrl,
+    cvFilename,
   };
 }
 
