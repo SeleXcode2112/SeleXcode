@@ -27,7 +27,7 @@ export const testimonialService = createResourceService('testimonials');
 export const contactInfoService = createResourceService('contact-info');
 
 export const resumeService = {
-  get: () => apiRequest('/cv'),
+  get: () => apiRequest('/cv', { cache: 'no-store' }),
   update: (data) =>
     apiRequest('/cv', {
       method: 'PUT',

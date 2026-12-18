@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { Check, Download, FileText, RotateCcw, Upload } from 'lucide-react';
+import { Check, FileText, RotateCcw, Upload } from 'lucide-react';
 import { useResume } from '../../context/ResumeContext';
+import { DownloadCvLink } from '../common/DownloadCvLink';
 import { TiltCard } from '../common/TiltCard';
 
 const MAX_PDF_BYTES = 6 * 1024 * 1024;
@@ -91,8 +92,6 @@ export function CvManagerPanel({ onError }) {
       setResetting(false);
     }
   }
-
-  const isExternal = /^https?:\/\//i.test(url || '');
 
   return (
     <div className="mt-6 grid gap-8 lg:grid-cols-12">
@@ -216,16 +215,11 @@ export function CvManagerPanel({ onError }) {
             </p>
           </div>
 
-          <a
-            href={url}
-            download={isExternal ? undefined : filename}
-            target={isExternal ? '_blank' : undefined}
-            rel={isExternal ? 'noreferrer' : undefined}
+          <DownloadCvLink
+            label="Download / Test Current CV"
+            iconClassName="h-3.5 w-3.5"
             className="inline-flex items-center gap-2 rounded-xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold text-orange-300 transition hover:bg-brand hover:text-white"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>Download / Test Current CV</span>
-          </a>
+          />
         </div>
       </TiltCard>
     </div>

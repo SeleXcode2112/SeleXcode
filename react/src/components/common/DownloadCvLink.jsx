@@ -2,19 +2,18 @@ import { Download } from 'lucide-react';
 import { useResume } from '../../context/ResumeContext';
 
 /**
- * Shared CV download button/chip backed by ResumeContext with static fallback.
+ * Shared CV download button/chip always resolving to the latest active CV.
  */
 export function DownloadCvLink({
   className = '',
   iconClassName = 'h-4 w-4 text-brand',
   label = 'Download CV',
 }) {
-  const { url, filename } = useResume();
-  const isExternal = /^https?:\/\//i.test(url || '');
+  const { downloadUrl, filename, isExternal } = useResume();
 
   return (
     <a
-      href={url}
+      href={downloadUrl}
       download={isExternal ? undefined : filename}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noreferrer' : undefined}

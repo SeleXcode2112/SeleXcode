@@ -1,7 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { siteConfig } from '../data/siteConfig';
 import { resumeService } from '../services/portfolioService';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const ResumeContext = createContext(null);
 
 export function ResumeProvider({ children }) {
@@ -19,7 +20,7 @@ export function ResumeProvider({ children }) {
         url: data.url,
         filename: data.filename || siteConfig.cvFilename,
         isCustom: true,
-        updatedAt: data.updatedAt || null,
+        updatedAt: data.updatedAt || String(Date.now()),
       });
     } else {
       setCv({
@@ -54,10 +55,17 @@ export function ResumeProvider({ children }) {
       .finally(() => {
         if (active) setLoading(false);
       });
+
+    function onFocus() {
+      refresh();
+    }
+    window.addEventListener('focus', onFocus);
+
     return () => {
       active = false;
+      window.removeEventListener('focus', onFocus);
     };
-  }, [applyPayload]);
+  }, [applyPayload, refresh]);
 
   const updateCv = useCallback(
     async (payload) => {
@@ -74,10 +82,26 @@ export function ResumeProvider({ children }) {
     return res?.data;
   }, [applyPayload]);
 
+  const downloadInfo = useMemo(() => {
+    const isExternal = Boolean(cv.isCustom && /^https?:\/\//i.test(cv.url || ''));
+    let downloadUrl = cv.url || siteConfig.cvUrl;
+
+    if (cv.isCustom && cv.url?.startsWith('data:')) {
+      const version = encodeURIComponent(cv.updatedAt || 'latest');
+      downloadUrl = `${API_BASE_URL}/cv/download?v=${version}`;
+    }
+
+    return {
+      downloadUrl,
+      isExternal,
+    };
+  }, [cv.isCustom, cv.updatedAt, cv.url]);
+
   return (
     <ResumeContext.Provider
       value={{
         ...cv,
+        ...downloadInfo,
         loading,
         refresh,
         updateCv,
