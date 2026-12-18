@@ -4,6 +4,7 @@ import { TiltCard } from '../common/TiltCard';
 import { TechIcon } from '../common/TechBrandIcons';
 import { GitHubIcon } from '../common/SocialIcons';
 import { ProjectPreviewCanvas } from './ProjectPreviewCanvas';
+import { getMatrixItemSpan, MATRIX_GRID_CLASS } from '../../utils/matrixLayout';
 
 export function ProjectCard({ project, variant = 'standard' }) {
   const isFeatured = variant === 'featured';
@@ -65,14 +66,18 @@ export function ProjectCard({ project, variant = 'standard' }) {
 
             <p className="mt-2.5 text-sm leading-relaxed text-muted">{project.summary}</p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              {(project.techStack || []).map((tech) => (
+            <div className={`mt-4 ${MATRIX_GRID_CLASS.compact}`}>
+              {(project.techStack || []).map((tech, techIdx, stackArr) => (
                 <span
                   key={tech}
-                  className="chip-interactive inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-canvas-alt px-2.5 py-1 text-xs font-medium text-zinc-200"
+                  className={`chip-interactive inline-flex h-full w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-canvas-alt px-2.5 py-1.5 text-center text-xs font-medium text-zinc-200 ${getMatrixItemSpan(
+                    techIdx,
+                    stackArr.length,
+                    'compact'
+                  )}`}
                 >
-                  <TechIcon name={tech} className="h-3.5 w-3.5 text-brand" />
-                  <span>{tech}</span>
+                  <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0 text-brand" />
+                  <span className="truncate">{tech}</span>
                 </span>
               ))}
             </div>

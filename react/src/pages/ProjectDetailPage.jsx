@@ -22,6 +22,7 @@ import { TechIcon } from '../components/common/TechBrandIcons';
 import { GitHubIcon } from '../components/common/SocialIcons';
 import { ProjectPreviewCanvas } from '../components/projects/ProjectPreviewCanvas';
 import { GalleryLightbox } from '../components/projects/GalleryLightbox';
+import { getMatrixItemSpan, MATRIX_GRID_CLASS } from '../utils/matrixLayout';
 
 function findLocalProject(idOrSlug) {
   const key = String(idOrSlug || '').toLowerCase();
@@ -300,14 +301,18 @@ function ProjectDetailContent({ id }) {
               >
                 <div className="relative z-10">
                   <h2 className="text-xl font-bold text-white">Technologies Used</h2>
-                  <div className="mt-5 flex flex-wrap gap-2.5">
-                    {(project.techStack || []).map((tech) => (
+                  <div className={`mt-5 ${MATRIX_GRID_CLASS.sidebar}`}>
+                    {(project.techStack || []).map((tech, techIdx, stackArr) => (
                       <span
                         key={tech}
-                        className="chip-interactive inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-canvas-alt px-3.5 py-2 text-xs font-semibold text-zinc-100"
+                        className={`chip-interactive inline-flex h-full w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-800 bg-canvas-alt px-2.5 py-2 text-center text-xs font-semibold text-zinc-100 ${getMatrixItemSpan(
+                          techIdx,
+                          stackArr.length,
+                          'sidebar'
+                        )}`}
                       >
-                        <TechIcon name={tech} className="h-4 w-4 text-brand" />
-                        <span>{tech}</span>
+                        <TechIcon name={tech} className="h-4 w-4 shrink-0 text-brand" />
+                        <span className="truncate">{tech}</span>
                       </span>
                     ))}
                   </div>
