@@ -79,7 +79,7 @@ export function Experience({ preview = false }) {
 
           {!preview && (
             <div
-              className="mb-6 flex flex-wrap gap-2 lg:mb-10"
+              className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 lg:mb-10"
               role="tablist"
               aria-label="Filter timeline milestones"
             >
@@ -92,7 +92,7 @@ export function Experience({ preview = false }) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveFilter(tab.key)}
-                    className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                    className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                       active
                         ? 'bg-brand text-white shadow-md shadow-brand/25'
                         : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-brand/50 hover:text-white'
@@ -108,7 +108,7 @@ export function Experience({ preview = false }) {
 
         {preview ? (
           <>
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {visibleItems.map((item, idx) => {
                 const meta = TYPE_META[item.type] || TYPE_META.work;
                 const Icon = meta.icon;
@@ -116,7 +116,9 @@ export function Experience({ preview = false }) {
                   <TiltCard
                     key={item._id || `${item.role}-${idx}`}
                     maxTilt={4}
-                    className="flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-surface p-5"
+                    className={`flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-surface p-5 ${
+                      visibleItems.length === 3 && idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''
+                    }`}
                   >
                     <div className="relative z-10 flex h-full flex-col justify-between">
                       <div>

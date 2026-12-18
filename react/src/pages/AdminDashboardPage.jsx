@@ -221,12 +221,14 @@ export function AdminDashboardPage() {
         <Loader size="sm" label="Loading dashboard" />
       ) : (
         <>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-            {overviewStats.map((stat) => (
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+            {overviewStats.map((stat, idx) => (
               <TiltCard
                 key={stat.key}
                 maxTilt={4}
                 className={`rounded-2xl border p-5 ${
+                  idx === overviewStats.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                } ${
                   stat.highlight
                     ? 'border-brand/40 bg-surface'
                     : 'border-zinc-800/90 bg-surface'

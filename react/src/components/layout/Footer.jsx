@@ -33,7 +33,7 @@ export function Footer() {
             </p>
           </div>
 
-          <nav className="grid grid-cols-3 gap-x-6 gap-y-1.5" aria-label="Footer navigation">
+          <nav className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3" aria-label="Footer navigation">
             {footerNavLinks.map((item) => (
               <Link
                 key={item.id}

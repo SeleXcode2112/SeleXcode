@@ -46,7 +46,7 @@ export function TechnicalSkillsGrid() {
           />
 
           <div
-            className="mb-6 flex flex-wrap gap-2 lg:mb-10"
+            className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 lg:mb-10"
             role="tablist"
             aria-label="Filter technical skill domains"
           >
@@ -59,7 +59,7 @@ export function TechnicalSkillsGrid() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveKey(key)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                     selected
                       ? 'bg-brand text-white shadow-md shadow-brand/25'
                       : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-brand/50 hover:text-white'

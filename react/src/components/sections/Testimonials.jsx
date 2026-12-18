@@ -127,7 +127,7 @@ export function Testimonials() {
                   {testimonials.map((item) => (
                     <div
                       key={`${dupIndex}-${item._id}`}
-                      className="w-[300px] shrink-0 sm:w-[370px]"
+                      className="w-[272px] shrink-0 sm:w-[360px]"
                     >
                       <TestimonialCard item={item} />
                     </div>

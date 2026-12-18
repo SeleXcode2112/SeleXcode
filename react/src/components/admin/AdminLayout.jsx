@@ -19,8 +19,8 @@ export function AdminLayout({ children }) {
               <Logo size="sm" variant="mark" className="sm:hidden" />
             </Link>
             <span className="shrink-0 whitespace-nowrap rounded-full border border-brand/35 bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-orange-300">
-              <span className="sm:hidden">Admin</span>
-              <span className="hidden sm:inline">Admin Workspace</span>
+              <span className="md:hidden">Admin</span>
+              <span className="hidden md:inline">Admin Workspace</span>
             </span>
           </div>
 

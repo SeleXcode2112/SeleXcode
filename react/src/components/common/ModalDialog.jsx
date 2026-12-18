@@ -25,7 +25,7 @@ export function ModalDialog({ isOpen, label, onClose, maxWidth = 'max-w-xl', chi
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full ${maxWidth} rounded-2xl border border-zinc-800 bg-surface p-6 shadow-2xl sm:p-7`}
+        className={`w-full max-h-[90dvh] overflow-y-auto ${maxWidth} rounded-2xl border border-zinc-800 bg-surface p-5 shadow-2xl sm:p-7`}
       >
         {children}
       </div>

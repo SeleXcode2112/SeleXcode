@@ -31,7 +31,7 @@ export function DevelopmentProcess() {
             className="pointer-events-none absolute top-11 right-12 left-12 hidden h-px bg-gradient-to-r from-brand/20 via-brand/60 to-brand/20 lg:block"
           />
 
-          <div className="relative grid gap-6 lg:grid-cols-4">
+          <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {developmentProcessStages.map((stage, idx) => {
               const Icon = STAGE_ICONS[stage.step] || Compass;
               return (

@@ -129,7 +129,7 @@ export function Skills({ preview = false }) {
 
           {!preview && (
             <div
-              className="mb-6 flex flex-wrap gap-2 lg:mb-10"
+              className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 lg:mb-10"
               role="tablist"
               aria-label="Filter skills by category"
             >
@@ -142,7 +142,7 @@ export function Skills({ preview = false }) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(tab.key)}
-                    className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                       active
                         ? 'bg-orange-500 text-white shadow-md shadow-orange-500/20'
                         : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-orange-500/50 hover:text-white'

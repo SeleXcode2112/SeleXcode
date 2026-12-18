@@ -70,23 +70,23 @@ export function Navbar() {
 
             <Link
               to="/"
-              className="flex items-center focus:outline-none"
+              className="flex shrink-0 items-center focus:outline-none"
               aria-label="SeleXcode Home"
               onClick={() => setMobileOpen(false)}
             >
-              <Logo size="md" className="hidden sm:inline-flex" />
-              <Logo size="sm" variant="mark" className="sm:hidden" />
+              <Logo size="md" className="hidden lg:inline-flex" />
+              <Logo size="sm" variant="mark" className="lg:hidden" />
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="Main navigation">
             {headerNavLinks.map((item) => {
               const isActive = isNavItemActive(item);
               return (
                 <Link
                   key={item.id}
                   to={navTarget(item)}
-                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                  className={`whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition lg:px-3 lg:text-sm ${
                     isActive
                       ? 'bg-brand/15 text-orange-400'
                       : 'text-zinc-300 hover:bg-surface hover:text-white'
@@ -98,14 +98,14 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden shrink-0 items-center gap-2 md:flex lg:gap-2.5">
             <ThemeToggle />
             {isAuthenticated ? (
               <UserSessionPill label={accountLabel} onLogout={logout} />
             ) : (
               <Link
                 to={accountTarget}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-800 bg-surface px-3 text-xs font-medium text-zinc-300 transition hover:border-orange-500/60 hover:text-orange-400"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-800 bg-surface px-3 text-xs font-medium text-zinc-300 transition hover:border-orange-500/60 hover:text-orange-400"
               >
                 <User className="h-3.5 w-3.5" />
                 <span>{accountLabel}</span>
@@ -114,7 +114,7 @@ export function Navbar() {
             {isAdmin && (
               <Link
                 to="/admin"
-                className="cta-lead inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand px-4 text-xs font-semibold text-white shadow-sm shadow-brand/30 transition hover:bg-brand-bright"
+                className="cta-lead inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm shadow-brand/30 transition hover:bg-brand-bright lg:px-4"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>Dashboard</span>
@@ -122,11 +122,11 @@ export function Navbar() {
             )}
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex shrink-0 items-center gap-2 md:hidden">
             <ThemeToggle />
             <Link
               to={primaryActionTarget}
-              className="cta-lead inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
+              className="cta-lead inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
             >
               {isAdmin && <ShieldCheck className="h-3.5 w-3.5" />}
               <span>{primaryActionLabel}</span>
@@ -154,7 +154,7 @@ export function Navbar() {
         <div>
           <div className="flex items-center justify-between border-b border-zinc-800/80 pb-4">
             <Link to="/" onClick={() => setMobileOpen(false)} aria-label="SeleXcode Home">
-              <Logo size="sm" />
+              <Logo size="lg" />
             </Link>
             <button
               type="button"
@@ -174,10 +174,10 @@ export function Navbar() {
                   key={item.id}
                   to={navTarget(item)}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  className={`drawer-link-trail rounded-xl px-3.5 py-2.5 text-sm font-medium ${
                     isActive
                       ? 'bg-brand/15 text-orange-400'
-                      : 'text-zinc-300 hover:bg-surface hover:text-white'
+                      : 'text-zinc-300'
                   }`}
                 >
                   {item.label}

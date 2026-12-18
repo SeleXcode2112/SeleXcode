@@ -110,13 +110,13 @@ export function MessagesInboxPanel({ messages, onMessagesChange, onError }) {
   return (
     <div className="mt-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-zinc-800 bg-surface p-1">
+        <div className="inline-flex max-w-full overflow-x-auto rounded-xl border border-zinc-800 bg-surface p-1">
           {STATUS_TABS.map((tab) => (
             <button
               key={tab.key}
               type="button"
               onClick={() => setFilter(tab.key)}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                 filter === tab.key
                   ? 'bg-brand text-white'
                   : 'text-zinc-400 hover:text-white'
