@@ -45,7 +45,9 @@ export function About({ preview = false }) {
           <div className={preview ? 'lg:col-span-4' : 'lg:col-span-5'}>
             <div
               className={`group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-surface shadow-2xl shadow-black/50 ring-1 ring-orange-500/15 ${
-                preview ? 'mx-auto max-w-[260px] lg:max-w-none' : 'mx-auto w-full max-w-[340px] sm:max-w-[85%]'
+                preview
+                  ? 'mx-auto max-w-[260px] sm:max-w-[280px] lg:max-w-none'
+                  : 'mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[85%]'
               }`}
             >
               <div className={`${preview ? 'aspect-square' : 'aspect-[4/5]'} w-full overflow-hidden`}>

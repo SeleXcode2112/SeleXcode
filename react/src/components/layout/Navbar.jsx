@@ -44,8 +44,6 @@ export function Navbar() {
 
   const accountTarget = isAuthenticated ? '/account' : '/login';
   const accountLabel = isAuthenticated ? user?.f_name || 'Account' : 'Sign In';
-  const primaryActionTarget = isAdmin ? '/admin' : '/contact';
-  const primaryActionLabel = isAdmin ? 'Dashboard' : 'Contact';
 
   return (
     <>
@@ -124,13 +122,25 @@ export function Navbar() {
 
           <div className="flex shrink-0 items-center gap-2 md:hidden">
             <ThemeToggle />
-            <Link
-              to={primaryActionTarget}
-              className="cta-lead inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
-            >
-              {isAdmin && <ShieldCheck className="h-3.5 w-3.5" />}
-              <span>{primaryActionLabel}</span>
-            </Link>
+            {isAdmin ? (
+              <Link
+                to="/admin"
+                className="cta-lead inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>Dashboard</span>
+              </Link>
+            ) : isAuthenticated ? (
+              <UserSessionPill label={accountLabel} onLogout={logout} />
+            ) : (
+              <Link
+                to="/login"
+                className="cta-lead inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
+              >
+                <User className="h-3.5 w-3.5" />
+                <span>Sign In</span>
+              </Link>
+            )}
           </div>
         </div>
       </header>
