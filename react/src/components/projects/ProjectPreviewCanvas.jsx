@@ -36,15 +36,17 @@ export function ProjectPreviewCanvas({
   className = '',
   viewportLabel = '',
   variant = 'desktop',
+  fit = 'auto',
 }) {
   const accentClass = THEME_ACCENTS[project.previewTheme] || THEME_ACCENTS.ecommerce;
   const isMobile = variant === 'mobile';
   const activeImage = isMobile ? project.mobileImageUrl || project.imageUrl : project.imageUrl;
+  const isContainOnly = fit === 'contain';
 
   if (isMobile) {
     return (
       <div
-        className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-zinc-800/90 bg-canvas p-3 sm:p-4 ${className}`}
+        className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-zinc-800/90 bg-canvas p-1.5 sm:p-4 ${className}`}
       >
         <div className="flex aspect-[9/16] h-full max-w-full flex-col overflow-hidden rounded-[1.35rem] border-2 border-zinc-700/90 bg-surface shadow-xl transition-transform duration-500 group-hover:scale-[1.03]">
           <div className="flex items-center justify-between border-b border-zinc-800/90 bg-surface px-3 py-1.5">
@@ -60,7 +62,11 @@ export function ProjectPreviewCanvas({
                 alt={`${project.title} mobile preview`}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-contain p-1"
+                className={`h-full w-full ${
+                  isContainOnly
+                    ? 'object-contain p-1'
+                    : 'object-cover object-top sm:object-contain sm:p-1'
+                }`}
               />
             </div>
           ) : (
@@ -95,7 +101,11 @@ export function ProjectPreviewCanvas({
             alt={`${project.title} preview`}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.02]"
+            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${
+              isContainOnly
+                ? 'object-contain p-1.5'
+                : 'object-cover object-top sm:object-contain sm:p-1.5'
+            }`}
           />
         </div>
       ) : (

@@ -32,7 +32,7 @@ export function GalleryLightbox({ items, activeIndex, project, onClose, onNaviga
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl rounded-2xl border border-zinc-800 bg-surface p-5 shadow-2xl sm:p-6"
+        className="max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-zinc-800 bg-surface p-5 shadow-2xl sm:p-6"
       >
         <div className="flex items-center justify-between gap-4 border-b border-zinc-800 pb-4">
           <div>
@@ -56,6 +56,7 @@ export function GalleryLightbox({ items, activeIndex, project, onClose, onNaviga
             project={project}
             viewportLabel={item.viewport}
             variant={item.variant}
+            fit="contain"
             className={
               item.variant === 'mobile'
                 ? 'h-[65vh] max-h-[540px] w-full max-w-sm'
