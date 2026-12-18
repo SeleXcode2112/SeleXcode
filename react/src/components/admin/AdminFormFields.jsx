@@ -151,7 +151,7 @@ export function AdminFormField({ field, value, onChange }) {
         <select
           value={value ?? ''}
           onChange={(e) => onChange(field.name, e.target.value)}
-          className={INPUT_CLASS}
+          className={`${INPUT_CLASS} pr-10`}
         >
           {(field.options || []).map((opt) => (
             <option key={opt.value} value={opt.value} className="bg-surface">

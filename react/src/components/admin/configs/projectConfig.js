@@ -15,18 +15,6 @@ const PROJECT_CATEGORIES = [
   'Other',
 ];
 
-const PREVIEW_THEMES = [
-  { value: 'forum', label: 'Forum / Community' },
-  { value: 'garage', label: 'Workshop / Garage' },
-  { value: 'chatgpt', label: 'AI Chat Interface' },
-  { value: 'amazon', label: 'E-commerce Storefront' },
-  { value: 'netflix', label: 'Streaming / Media' },
-  { value: 'apple', label: 'Minimalist Product Showcase' },
-  { value: 'youtube', label: 'Video Platform' },
-  { value: 'dashboard', label: 'Analytics Dashboard' },
-  { value: 'ecommerce', label: 'Default Dark Canvas' },
-];
-
 export const projectConfig = {
   key: 'projects',
   label: 'Projects',
@@ -43,14 +31,8 @@ export const projectConfig = {
       required: true,
     },
     {
-      name: 'slug',
-      label: 'URL Slug',
-      type: 'text',
-      placeholder: 'Auto-generated from title if left blank',
-    },
-    {
       name: 'category',
-      label: 'Primary Category',
+      label: 'Category',
       type: 'select',
       options: PROJECT_CATEGORIES.map((c) => ({ value: c, label: c })),
     },
@@ -64,28 +46,15 @@ export const projectConfig = {
       name: 'status',
       label: 'Status Badge',
       type: 'text',
-      placeholder: 'e.g. Full-Stack Build, Live, In Progress',
-    },
-    {
-      name: 'previewTheme',
-      label: 'Wireframe Preview Style (used if no image URL)',
-      type: 'select',
-      options: PREVIEW_THEMES,
+      placeholder: 'e.g. Full-Stack AI Build, Live, In Progress',
     },
     {
       name: 'summary',
-      label: 'Short Summary',
+      label: 'Summary',
       type: 'textarea',
       rows: 3,
-      placeholder: 'Concise overview displayed on project cards...',
+      placeholder: 'Concise overview displayed on project cards and detail page...',
       required: true,
-    },
-    {
-      name: 'description',
-      label: 'Full Case-Study Intro (optional)',
-      type: 'textarea',
-      rows: 3,
-      placeholder: 'Detailed introduction displayed on the project detail page...',
     },
     {
       name: 'features',
@@ -101,14 +70,8 @@ export const projectConfig = {
       placeholder: 'React, Node.js, Express, MySQL, REST API',
     },
     {
-      name: 'categories',
-      label: 'Filter Categories (comma-separated, optional)',
-      type: 'text',
-      placeholder: 'Full-Stack Development, Web Development',
-    },
-    {
       name: 'imageUrl',
-      label: 'Desktop Screenshot / Cover Image (URL or Upload, optional)',
+      label: 'Desktop Screenshot (URL or Upload, optional)',
       type: 'image',
       uploadLabel: 'Upload Desktop',
       placeholder: 'https://... or upload desktop screenshot',
@@ -119,7 +82,7 @@ export const projectConfig = {
       type: 'image',
       uploadLabel: 'Upload Mobile',
       previewAspect: 'mobile',
-      emptyHint: 'Optional dedicated mobile screenshot (falls back to Desktop or mobile wireframe).',
+      emptyHint: 'Optional dedicated mobile screenshot (falls back to Desktop or placeholder).',
       placeholder: 'https://... or upload mobile screenshot',
     },
     {
@@ -152,12 +115,9 @@ export const projectConfig = {
     category: 'Full-Stack Development',
     projectType: 'Original Application',
     status: 'Full-Stack Build',
-    previewTheme: 'ecommerce',
     summary: '',
-    description: '',
     features: '',
     techStack: '',
-    categories: '',
     imageUrl: '',
     mobileImageUrl: '',
     liveUrl: '',
@@ -172,12 +132,9 @@ export const projectConfig = {
       category: item.category || item.primaryCategory || 'Full-Stack Development',
       projectType: item.projectType || 'Original Application',
       status: item.status || 'Full-Stack Build',
-      previewTheme: item.previewTheme || 'ecommerce',
       summary: item.summary || '',
-      description: item.description || '',
       features: Array.isArray(item.features) ? item.features.join('\n') : '',
       techStack: Array.isArray(item.techStack) ? item.techStack.join(', ') : '',
-      categories: Array.isArray(item.categories) ? item.categories.join(', ') : '',
       imageUrl: item.imageUrl || '',
       mobileImageUrl: item.mobileImageUrl || '',
       liveUrl: item.liveUrl || '',
@@ -187,18 +144,15 @@ export const projectConfig = {
     };
   },
   toPayload(values) {
-    const categoriesList = splitCsv(values.categories);
     return {
       title: values.title.trim(),
       slug: (values.slug || toSlug(values.title)).trim(),
       category: values.category,
       primaryCategory: values.category,
-      categories: categoriesList.length > 0 ? categoriesList : [values.category],
+      categories: [values.category],
       projectType: values.projectType.trim() || 'Original Application',
       status: values.status.trim() || 'Full-Stack Build',
-      previewTheme: values.previewTheme || 'ecommerce',
       summary: values.summary.trim(),
-      description: values.description.trim(),
       features: splitLines(values.features),
       techStack: splitCsv(values.techStack),
       imageUrl: values.imageUrl.trim(),

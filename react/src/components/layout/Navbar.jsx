@@ -39,8 +39,10 @@ export function Navbar() {
   const isNavItemActive = (item) =>
     item.to ? pathname === item.to : pathname === '/' && activeId === item.id;
 
-  const accountTarget = isAuthenticated ? (isAdmin ? '/admin' : '/account') : '/login';
-  const accountLabel = isAuthenticated ? (isAdmin ? 'Admin' : user?.f_name || 'Account') : 'Sign In';
+  const accountTarget = isAuthenticated ? '/account' : '/login';
+  const accountLabel = isAuthenticated ? user?.f_name || 'Account' : 'Sign In';
+  const primaryActionTarget = isAdmin ? '/admin' : '/contact';
+  const primaryActionLabel = isAdmin ? 'Dashboard' : 'Contact';
 
   return (
     <>
@@ -99,24 +101,26 @@ export function Navbar() {
               to={accountTarget}
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-orange-500/60 hover:text-orange-400"
             >
-              {isAdmin ? <ShieldCheck className="h-3.5 w-3.5" /> : <User className="h-3.5 w-3.5" />}
+              <User className="h-3.5 w-3.5" />
               {accountLabel}
             </Link>
             <Link
-              to="/contact"
+              to={primaryActionTarget}
               className="cta-lead inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/30 transition hover:bg-brand-bright"
             >
-              Let&apos;s talk
+              {isAdmin && <ShieldCheck className="h-3.5 w-3.5" />}
+              <span>{primaryActionLabel}</span>
             </Link>
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
             <ThemeToggle />
             <Link
-              to="/contact"
-              className="cta-lead inline-flex items-center whitespace-nowrap rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
+              to={primaryActionTarget}
+              className="cta-lead inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
             >
-              Let&apos;s talk
+              {isAdmin && <ShieldCheck className="h-3.5 w-3.5" />}
+              <span>{primaryActionLabel}</span>
             </Link>
           </div>
         </div>
@@ -176,18 +180,19 @@ export function Navbar() {
 
         <div className="space-y-2.5 border-t border-zinc-800/80 pt-4">
           <Link
-            to="/contact"
+            to={primaryActionTarget}
             onClick={() => setMobileOpen(false)}
-            className="cta-lead block w-full rounded-xl bg-brand px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-brand-bright"
+            className="cta-lead inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-brand-bright"
           >
-            Let&apos;s talk
+            {isAdmin && <ShieldCheck className="h-4 w-4" />}
+            <span>{primaryActionLabel}</span>
           </Link>
           <Link
             to={accountTarget}
             onClick={() => setMobileOpen(false)}
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-surface px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-orange-500/60 hover:text-orange-400"
           >
-            {isAdmin ? <ShieldCheck className="h-4 w-4" /> : <User className="h-4 w-4" />}
+            <User className="h-4 w-4" />
             <span>{accountLabel}</span>
           </Link>
         </div>

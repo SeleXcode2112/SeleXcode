@@ -220,7 +220,7 @@ export function MessagesInboxPanel({ messages, onMessagesChange, onError }) {
                         disabled={busyId === msg._id}
                         value={status}
                         onChange={(e) => handleStatusUpdate(msg, e.target.value)}
-                        className={`rounded-lg border px-2.5 py-1 text-xs font-semibold outline-none focus:border-brand ${
+                        className={`rounded-lg border py-1 pr-9 pl-2.5 text-xs font-semibold outline-none focus:border-brand ${
                           STATUS_BADGE[status] || STATUS_BADGE.read
                         }`}
                       >

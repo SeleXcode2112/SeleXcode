@@ -271,7 +271,7 @@ function AuthenticatedInquiryForm({ user, initialSubject }) {
             id="contact-service"
             value={form.service}
             onChange={(e) => updateField('service', e.target.value)}
-            className="w-full rounded-xl border border-zinc-700/80 bg-canvas px-4 py-2.5 text-sm text-white outline-none transition focus:border-brand focus:ring-1 focus:ring-brand/40"
+            className="w-full rounded-xl border border-zinc-700/80 bg-canvas py-2.5 pr-10 pl-4 text-sm text-white outline-none transition focus:border-brand focus:ring-1 focus:ring-brand/40"
           >
             {serviceOptions.map((option) => (
               <option key={option} value={option} className="bg-surface text-white">
@@ -289,7 +289,7 @@ function AuthenticatedInquiryForm({ user, initialSubject }) {
             id="contact-budget"
             value={form.budget}
             onChange={(e) => updateField('budget', e.target.value)}
-            className="w-full rounded-xl border border-zinc-700/80 bg-canvas px-4 py-2.5 text-sm text-white outline-none transition focus:border-brand focus:ring-1 focus:ring-brand/40"
+            className="w-full rounded-xl border border-zinc-700/80 bg-canvas py-2.5 pr-10 pl-4 text-sm text-white outline-none transition focus:border-brand focus:ring-1 focus:ring-brand/40"
           >
             <option value="" className="bg-surface text-zinc-400">
               Select budget range (optional)
