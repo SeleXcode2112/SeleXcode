@@ -231,11 +231,23 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
                       )}
                     </div>
 
-                    <h3 className="mt-1.5 text-base font-bold text-white">{summary.title}</h3>
-
-                    {summary.metaLine && (
-                      <p className="mt-0.5 text-xs font-medium text-zinc-400">{summary.metaLine}</p>
-                    )}
+                    <div className="mt-1.5 flex items-center gap-3">
+                      {summary.avatarUrl && (
+                        <img
+                          src={summary.avatarUrl}
+                          alt={summary.title}
+                          className="h-10 w-10 shrink-0 rounded-full border border-brand/40 object-cover"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <h3 className="text-base font-bold text-white">{summary.title}</h3>
+                        {summary.metaLine && (
+                          <p className="mt-0.5 text-xs font-medium text-zinc-400">
+                            {summary.metaLine}
+                          </p>
+                        )}
+                      </div>
+                    </div>
 
                     {summary.subtitle && (
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">

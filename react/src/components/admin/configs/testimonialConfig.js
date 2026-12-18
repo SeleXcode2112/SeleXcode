@@ -38,9 +38,11 @@ export const testimonialConfig = {
     },
     {
       name: 'avatarUrl',
-      label: 'Avatar Image URL (optional)',
-      type: 'url',
-      placeholder: 'https://...',
+      label: 'Author Picture (optional)',
+      type: 'image',
+      uploadLabel: 'Upload Photo',
+      placeholder: 'https://... or upload portrait photo',
+      emptyHint: 'Optional client or mentor portrait photo.',
     },
     {
       name: 'order',
@@ -83,6 +85,7 @@ export const testimonialConfig = {
       secondaryBadge: `Order #${item.order ?? 0}`,
       title: item.author,
       subtitle: `“${item.quote}”`,
+      avatarUrl: item.avatarUrl || '',
       chips: [],
       metaLine: [item.role, item.company].filter(Boolean).join(' · '),
     };

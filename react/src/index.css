@@ -43,6 +43,15 @@
   }
 }
 
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -97,8 +106,13 @@
 
     .cta-lead,
     .cta-lead::after,
-    .cta-lead-arrow {
+    .cta-lead-arrow,
+    .marquee-track {
       animation: none !important;
+    }
+
+    .marquee-viewport {
+      overflow-x: auto !important;
     }
 
     .card-interactive:hover,
@@ -309,5 +323,16 @@ html[data-theme="light"] .chip-interactive:hover {
 
   .cta-lead-arrow {
     animation: cta-nudge 0.8s ease-in-out infinite;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+  }
+
+  .marquee-viewport:hover .marquee-track,
+  .marquee-viewport:focus-within .marquee-track {
+    animation-play-state: paused;
   }
 }
