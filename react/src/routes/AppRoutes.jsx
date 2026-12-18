@@ -60,7 +60,6 @@ export function AppRoutes() {
             </ProtectedRoute>
           }
         />
-        <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route
           path="/admin"
           element={

@@ -12,7 +12,6 @@ export function AdminLoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith('/admin');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -38,12 +37,8 @@ export function AdminLoginPage() {
   return (
     <AuthFormShell
       icon={<Lock className="h-5 w-5" />}
-      title={isAdminRoute ? 'Admin Sign In' : 'Sign In'}
-      subtitle={
-        isAdminRoute
-          ? 'Manage SeleXcode projects, skills, services, and inbox messages.'
-          : 'Sign in to access your SeleXcode account.'
-      }
+      title="Sign In"
+      subtitle="Sign in to access your SeleXcode account."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

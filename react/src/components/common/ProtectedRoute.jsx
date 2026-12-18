@@ -10,13 +10,12 @@ export function ProtectedRoute({ children, requireAdmin = false }) {
     return <Loader fullScreen label="Verifying session" />;
   }
 
-  if (!isAuthenticated) {
-    const loginTarget = requireAdmin ? '/admin/login' : '/login';
-    return <Navigate to={loginTarget} state={{ from: location.pathname }} replace />;
+  if (requireAdmin && (!isAuthenticated || !isAdmin)) {
+    return <Navigate to="/" replace />;
   }
 
-  if (requireAdmin && !isAdmin) {
-    return <Navigate to="/" replace />;
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
 
   return children;
