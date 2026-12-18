@@ -84,10 +84,10 @@ export function Navbar() {
                 <Link
                   key={item.id}
                   to={navTarget(item)}
-                  className={`whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition lg:px-3 lg:text-sm ${
+                  className={`header-link-trail whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium lg:px-3 lg:text-sm ${
                     isActive
                       ? 'bg-brand/15 text-orange-400'
-                      : 'text-zinc-300 hover:bg-surface hover:text-white'
+                      : 'text-zinc-300'
                   }`}
                 >
                   {item.label}

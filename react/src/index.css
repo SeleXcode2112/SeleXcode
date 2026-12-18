@@ -121,7 +121,9 @@
     }
 
     .drawer-link-trail,
-    .drawer-link-trail:hover {
+    .drawer-link-trail:hover,
+    .header-link-trail,
+    .header-link-trail:hover {
       transition-duration: 0ms !important;
     }
   }
@@ -246,6 +248,11 @@ html[data-theme="light"] .drawer-link-trail:hover {
   color: #ffffff;
 }
 
+html[data-theme="light"] .header-link-trail:hover {
+  background-color: rgba(234, 88, 12, 0.11);
+  color: #c2410c;
+}
+
 @layer utilities {
   .logo-surface {
     border-radius: 0.625rem;
@@ -355,6 +362,18 @@ html[data-theme="light"] .drawer-link-trail:hover {
   .drawer-link-trail:hover {
     background-color: #ea580c;
     color: #ffffff;
+    transition-duration: 90ms;
+  }
+
+  .header-link-trail {
+    transition:
+      background-color 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .header-link-trail:hover {
+    background-color: rgba(234, 88, 12, 0.14);
+    color: #fb923c;
     transition-duration: 90ms;
   }
 }
