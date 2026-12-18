@@ -52,6 +52,7 @@
   }
 
   body {
+    overflow-x: clip;
     @apply bg-canvas text-white antialiased selection:bg-brand/30 selection:text-orange-200;
   }
 

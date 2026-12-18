@@ -46,7 +46,7 @@ export function TechnicalSkillsGrid() {
           />
 
           <div
-            className="mb-10 flex flex-wrap gap-2"
+            className="mb-6 flex flex-wrap gap-2 lg:mb-10"
             role="tablist"
             aria-label="Filter technical skill domains"
           >

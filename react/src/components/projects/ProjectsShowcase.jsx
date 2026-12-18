@@ -1,19 +1,44 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FolderSearch, RotateCcw, Search } from 'lucide-react';
 import { projectFilterCategories, projectsList } from '../../data/projectsData';
 import { SectionHeading } from '../common/SectionHeading';
 import { Loader } from '../common/Loader';
 import { Reveal } from '../common/Reveal';
 import { ProjectCard } from './ProjectCard';
-import { useFetch } from '../../hooks/useFetch';
 import { projectService } from '../../services/projectService';
 import { normalizeProjects } from '../../utils/portfolioNormalizers';
+import { useDelayedLoading } from '../../hooks/useDelayedLoading';
 
 export function ProjectsShowcase() {
-  const { data: rawProjects, loading } = useFetch(projectService.list, projectsList);
-  const allProjects = useMemo(() => normalizeProjects(rawProjects), [rawProjects]);
+  const initialCache = projectService.getCachedList();
+  const [rawProjects, setRawProjects] = useState(() => initialCache || []);
+  const [loading, setLoading] = useState(!initialCache);
+  const showLoader = useDelayedLoading(loading, 1200);
   const [activeCategory, setActiveCategory] = useState('All Projects');
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    projectService
+      .list()
+      .then((res) => {
+        if (!active) return;
+        const incoming = res?.data;
+        setRawProjects(Array.isArray(incoming) && incoming.length > 0 ? incoming : projectsList);
+      })
+      .catch(() => {
+        if (!active) return;
+        setRawProjects((prev) => (prev.length > 0 ? prev : projectsList));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allProjects = useMemo(() => normalizeProjects(rawProjects), [rawProjects]);
 
   const filterTabs = useMemo(() => {
     const extra = new Set();
@@ -58,17 +83,17 @@ export function ProjectsShowcase() {
   return (
     <section
       id="projects-showcase"
-      className="border-b border-zinc-800/70 bg-canvas py-24 sm:py-28"
+      className="border-b border-zinc-800/70 bg-canvas py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-6">
           <SectionHeading
             eyebrow="Featured Projects"
             title="Selected concepts & builds"
             subtitle="Concept redesigns and original full-stack builds focused on structure, usability, and clean implementation."
           />
 
-          <div className="relative mb-10 w-full lg:w-72">
+          <div className="relative mb-6 w-full lg:mb-10 lg:w-72">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               type="search"
@@ -83,7 +108,7 @@ export function ProjectsShowcase() {
 
         {/* Category Filter Tabs (horizontally scrollable on small viewports) */}
         <div
-          className="-mx-4 mb-10 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+          className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
           role="tablist"
           aria-label="Filter projects by category"
         >
@@ -108,8 +133,12 @@ export function ProjectsShowcase() {
           })}
         </div>
 
-        {loading ? (
-          <Loader size="sm" label="Loading projects" />
+        {loading && rawProjects.length === 0 ? (
+          showLoader ? (
+            <Loader size="sm" label="Connecting to projects..." />
+          ) : (
+            <div className="min-h-[260px]" aria-hidden="true" />
+          )
         ) : filteredProjects.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-surface/60 px-6 py-16 text-center">
             <div className="rounded-2xl border border-brand/30 bg-brand/10 p-4 text-brand">

@@ -114,7 +114,7 @@ export function Navbar() {
             <ThemeToggle />
             <Link
               to="/contact"
-              className="cta-lead inline-flex items-center rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
+              className="cta-lead inline-flex items-center whitespace-nowrap rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
             >
               Let&apos;s talk
             </Link>

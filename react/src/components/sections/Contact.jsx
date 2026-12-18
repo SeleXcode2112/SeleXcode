@@ -32,7 +32,7 @@ export function Contact({ preview = false }) {
           {!preview && pathname !== '/contact' && (
             <Link
               to="/contact"
-              className="mb-10 inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800 bg-surface px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand sm:self-auto"
+              className="mb-6 inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800 bg-surface px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-brand/60 hover:text-brand sm:mb-10 sm:self-auto"
             >
               <span>Open Full Contact Page</span>
               <ArrowRight className="h-3.5 w-3.5" />

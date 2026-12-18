@@ -41,7 +41,7 @@ export function About({ preview = false }) {
           <div className={preview ? 'lg:col-span-4' : 'lg:col-span-5'}>
             <div
               className={`group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-surface shadow-2xl shadow-black/50 ring-1 ring-orange-500/15 ${
-                preview ? 'mx-auto max-w-[260px] lg:max-w-none' : 'mx-auto w-[85%]'
+                preview ? 'mx-auto max-w-[260px] lg:max-w-none' : 'mx-auto w-full max-w-[340px] sm:max-w-[85%]'
               }`}
             >
               <div className={`${preview ? 'aspect-square' : 'aspect-[4/5]'} w-full overflow-hidden`}>
@@ -55,8 +55,8 @@ export function About({ preview = false }) {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas via-canvas/75 to-transparent"
               />
-              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-800/90 bg-canvas/85 px-3.5 py-2.5 backdrop-blur-md">
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+                <div className="flex flex-col items-start gap-2 rounded-xl border border-zinc-800/90 bg-canvas/85 px-3.5 py-2.5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-sm font-bold text-white">{siteConfig.ownerName}</p>
                     <p className="text-xs text-orange-400">

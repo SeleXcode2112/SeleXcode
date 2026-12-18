@@ -25,9 +25,9 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-canvas-alt via-canvas-alt/50 to-transparent"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:py-28">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-orange-500/30 bg-canvas/80 px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-canvas/80 px-3 py-1.5 text-[11px] font-medium text-zinc-200 backdrop-blur-sm sm:px-3.5 sm:text-xs">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -39,7 +39,7 @@ export function Hero() {
             {siteConfig.ownerName} · {siteConfig.role} · {siteConfig.tagline}
           </p>
 
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.08] lg:text-6xl">
             Building scalable web products at{' '}
             <span className="bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
               {siteConfig.brand}
@@ -52,24 +52,24 @@ export function Hero() {
             production-grade MongoDB architectures built for speed and clarity.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href="#projects"
-              className="cta-lead inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright"
+              className="cta-lead inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-bright sm:w-auto"
             >
               <span>View Projects</span>
               <ArrowRight className="cta-lead-arrow h-4 w-4" />
             </a>
             <a
               href="#contact"
-              className="rounded-lg border border-zinc-700/80 bg-canvas/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-orange-500/60 hover:text-white"
+              className="inline-flex w-full items-center justify-center rounded-lg border border-zinc-700/80 bg-canvas/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition hover:border-orange-500/60 hover:text-white sm:w-auto"
             >
               Get in Touch
             </a>
             <a
               href={siteConfig.cvUrl}
               download={siteConfig.cvFilename}
-              className="inline-flex items-center gap-2 rounded-lg border border-brand/40 bg-surface/80 px-5 py-3 text-sm font-semibold text-orange-300 backdrop-blur-sm transition hover:border-brand hover:bg-surface-hover hover:text-white"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand/40 bg-surface/80 px-5 py-3 text-sm font-semibold text-orange-300 backdrop-blur-sm transition hover:border-brand hover:bg-surface-hover hover:text-white sm:w-auto"
             >
               <Download className="h-4 w-4 text-brand" />
               <span>Download CV</span>

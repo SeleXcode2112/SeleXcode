@@ -15,7 +15,11 @@ const listProjects = asyncHandler(async (req, res) => {
     filter.featured = true;
   }
 
-  const projects = await Project.find(filter).sort({ order: 1, createdAt: -1 });
+  const projection = req.query.includeMobile === 'true' ? '' : '-mobileImageUrl';
+  const projects = await Project.find(filter)
+    .select(projection)
+    .sort({ order: 1, createdAt: -1 })
+    .lean();
   res.json({ success: true, data: projects });
 });
 

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { projectsList } from '../data/projectsData';
 import { projectService } from '../services/projectService';
+import { useDelayedLoading } from '../hooks/useDelayedLoading';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { Loader } from '../components/common/Loader';
@@ -55,30 +56,35 @@ export function ProjectDetailPage() {
 }
 
 function ProjectDetailContent({ id }) {
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const matched = findLocalProject(id);
+  const cachedProject = projectService.getCachedDetail(id);
+  const [project, setProject] = useState(() =>
+    cachedProject ? { ...(matched || {}), ...cachedProject } : null
+  );
+  const [loading, setLoading] = useState(!cachedProject);
+  const showLoader = useDelayedLoading(loading, 1200);
   const [error, setError] = useState('');
   const [heroViewport, setHeroViewport] = useState('desktop');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
     let active = true;
-    const matched = findLocalProject(id);
+    const local = findLocalProject(id);
 
     projectService
       .getByIdOrSlug(id)
       .then((res) => {
         if (!active) return;
         if (res?.data) {
-          setProject({ ...(matched || {}), ...res.data });
-        } else if (matched) {
-          setProject(matched);
+          setProject({ ...(local || {}), ...res.data });
+        } else if (local) {
+          setProject(local);
         }
       })
       .catch((err) => {
         if (!active) return;
-        if (matched) {
-          setProject(matched);
+        if (local) {
+          setProject(local);
         } else {
           setError(err.message || 'Project not found');
         }
@@ -108,7 +114,8 @@ function ProjectDetailContent({ id }) {
           <span>Back to Projects</span>
         </Link>
 
-        {loading && <Loader label="Loading case study" />}
+        {loading && !project && showLoader && <Loader label="Connecting to project..." />}
+        {loading && !project && !showLoader && <div className="min-h-[320px]" aria-hidden="true" />}
         {!loading && error && !project && (
           <div className="mt-8 rounded-2xl border border-zinc-800 bg-surface p-8 text-center">
             <h1 className="text-2xl font-bold text-white">Project Not Found</h1>

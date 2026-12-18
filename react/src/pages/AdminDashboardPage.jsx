@@ -37,7 +37,7 @@ const WORKSPACE_TABS = [
 async function fetchDashboardSnapshot() {
   const results = await Promise.allSettled([
     messageService.list(),
-    projectService.list(),
+    projectService.list({ includeMobile: 'true' }),
     serviceItemService.list(),
     skillService.list(),
     experienceService.list(),
@@ -189,7 +189,7 @@ export function AdminDashboardPage() {
         <Loader size="sm" label="Loading dashboard" />
       ) : (
         <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
             {overviewStats.map((stat) => (
               <TiltCard
                 key={stat.key}
@@ -216,7 +216,7 @@ export function AdminDashboardPage() {
 
           {/* Workspace Navigation Tabs */}
           <div
-            className="mt-8 flex flex-wrap gap-2 border-b border-zinc-800/80 pb-4"
+            className="-mx-4 mt-7 flex gap-2 overflow-x-auto border-b border-zinc-800/80 px-4 pb-3 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-4"
             role="tablist"
             aria-label="Admin resource sections"
           >
@@ -235,7 +235,7 @@ export function AdminDashboardPage() {
                     setActiveTab(tab.key);
                     setError('');
                   }}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                     isSelected
                       ? 'bg-brand text-white shadow-md shadow-brand/25'
                       : 'border border-zinc-800 bg-surface text-zinc-300 hover:border-brand/50 hover:text-white'

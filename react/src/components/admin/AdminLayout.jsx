@@ -19,14 +19,15 @@ export function AdminLayout({ children }) {
               Admin Workspace
             </span>
           </div>
-          <div className="flex items-center gap-3 text-sm">
+          <div className="flex items-center gap-2 text-sm sm:gap-3">
             <ThemeToggle />
             <Link
               to="/"
-              className="hidden items-center gap-1.5 rounded-lg border border-zinc-800 bg-surface px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-brand/55 hover:text-white sm:inline-flex"
+              aria-label="View Site"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-surface px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-brand/55 hover:text-white sm:px-3"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-brand" />
-              <span>View Site</span>
+              <span className="hidden sm:inline">View Site</span>
             </Link>
             <Link
               to="/account"

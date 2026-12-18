@@ -209,7 +209,7 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
                   isEditing ? 'border-brand/60 bg-surface' : 'border-zinc-800/90 bg-surface'
                 }`}
               >
-                <div className="relative z-10 flex items-start justify-between gap-4">
+                <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       {summary.badge && (
