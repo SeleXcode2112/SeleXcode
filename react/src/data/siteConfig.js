@@ -5,6 +5,7 @@ export const siteConfig = {
   role: 'Full-Stack Software Engineer',
   availability: 'Available for full-time & freelance projects',
   email: 'selexcodeinfo@gmail.com',
+  phone: '0995903572',
   location: 'Remote · Worldwide',
   cvUrl: '/Solomon-Tareke-CV.pdf',
   cvFilename: 'Solomon-Tareke-CV.pdf',

@@ -8,10 +8,20 @@ const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 const app = express();
 app.set('trust proxy', 1);
 
+const allowedOrigins = String(env.clientUrl || '')
+  .split(',')
+  .map((item) => item.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(helmet());
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
     credentials: true,
   })
 );

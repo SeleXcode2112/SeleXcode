@@ -380,12 +380,20 @@ async function seed({ resetProjects = false } = {}) {
         order: 1,
       },
       {
+        type: 'phone',
+        label: 'Phone',
+        value: '0995903572',
+        href: 'tel:0995903572',
+        subtitle: 'Available for direct calls and quick inquiries.',
+        order: 2,
+      },
+      {
         type: 'location',
         label: 'Location',
         value: 'Remote · Worldwide',
         href: '',
         subtitle: 'Open to remote collaboration across time zones.',
-        order: 2,
+        order: 3,
       },
       {
         type: 'github',
@@ -393,7 +401,7 @@ async function seed({ resetProjects = false } = {}) {
         value: '@SeleXcode2112',
         href: 'https://github.com/SeleXcode2112',
         subtitle: 'Explore repositories, full-stack codebases, and ongoing engineering builds.',
-        order: 3,
+        order: 4,
       },
       {
         type: 'linkedin',
@@ -401,7 +409,7 @@ async function seed({ resetProjects = false } = {}) {
         value: 'in/selexcode2112',
         href: 'https://www.linkedin.com/in/selexcode2112',
         subtitle: 'Connect professionally for software engineering roles and project collaborations.',
-        order: 4,
+        order: 5,
       },
       {
         type: 'availability',
@@ -409,7 +417,7 @@ async function seed({ resetProjects = false } = {}) {
         value: 'Available for full-time & freelance projects',
         href: '',
         subtitle: 'Web apps, REST APIs, databases & DevOps.',
-        order: 5,
+        order: 6,
       },
     ]);
     console.log('Seeded initial contact information');

@@ -13,13 +13,22 @@ const DEFAULT_CONTACT_ITEMS = [
     order: 1,
   },
   {
+    _id: 'default-phone',
+    type: 'phone',
+    label: 'Phone',
+    value: siteConfig.phone,
+    href: `tel:${siteConfig.phone}`,
+    subtitle: 'Available for direct calls and quick inquiries.',
+    order: 2,
+  },
+  {
     _id: 'default-location',
     type: 'location',
     label: 'Location',
     value: siteConfig.location,
     href: '',
     subtitle: 'Open to remote collaboration across time zones.',
-    order: 2,
+    order: 3,
   },
   {
     _id: 'default-github',
@@ -28,7 +37,7 @@ const DEFAULT_CONTACT_ITEMS = [
     value: '@SeleXcode2112',
     href: siteConfig.socials.github,
     subtitle: 'Explore repositories, full-stack codebases, and ongoing engineering builds.',
-    order: 3,
+    order: 4,
   },
   {
     _id: 'default-linkedin',
@@ -37,7 +46,7 @@ const DEFAULT_CONTACT_ITEMS = [
     value: 'in/selexcode2112',
     href: siteConfig.socials.linkedin,
     subtitle: 'Connect professionally for software engineering roles and project collaborations.',
-    order: 4,
+    order: 5,
   },
   {
     _id: 'default-availability',
@@ -46,7 +55,7 @@ const DEFAULT_CONTACT_ITEMS = [
     value: siteConfig.availability,
     href: '',
     subtitle: 'Web apps, REST APIs, databases & DevOps.',
-    order: 5,
+    order: 6,
   },
 ];
 
@@ -67,7 +76,7 @@ function buildContactSummary(items) {
   const linkedinItem = items.find((i) => i.type === 'linkedin');
 
   const email = emailItem?.value || siteConfig.email;
-  const phone = phoneItem?.value || '';
+  const phone = phoneItem?.value || siteConfig.phone;
   const phoneHref =
     phoneItem?.href || (phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '');
 

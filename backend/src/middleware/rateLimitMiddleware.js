@@ -33,4 +33,15 @@ const passwordLimiter = rateLimit({
   },
 });
 
-module.exports = { contactLimiter, authLimiter, passwordLimiter };
+const forgotPasswordLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many password reset requests. Please try again in 15 minutes.',
+  },
+});
+
+module.exports = { contactLimiter, authLimiter, passwordLimiter, forgotPasswordLimiter };

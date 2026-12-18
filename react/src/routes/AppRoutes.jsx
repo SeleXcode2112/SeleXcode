@@ -9,6 +9,8 @@ import { ServicesPage } from '../pages/ServicesPage';
 import { ContactPage } from '../pages/ContactPage';
 import { ProjectDetailPage } from '../pages/ProjectDetailPage';
 import { AdminLoginPage } from '../pages/AdminLoginPage';
+import { ForgotPasswordPage } from '../pages/ForgotPasswordPage';
+import { ResetPasswordPage } from '../pages/ResetPasswordPage';
 import { RegisterPage } from '../pages/RegisterPage';
 import { AccountPage } from '../pages/AccountPage';
 import { AdminDashboardPage } from '../pages/AdminDashboardPage';
@@ -51,6 +53,9 @@ export function AppRoutes() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/login" element={<AdminLoginPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route
           path="/account"

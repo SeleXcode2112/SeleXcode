@@ -10,6 +10,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { useContactInfo } from '../../context/ContactInfoContext';
+import { siteConfig } from '../../data/siteConfig';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
@@ -71,10 +72,25 @@ function CopyButton({ text, label }) {
 
 export function ContactInfoCards() {
   const { items } = useContactInfo();
+  const hasPhone = items.some((item) => item.type === 'phone');
+  const displayItems = hasPhone
+    ? items
+    : [
+        ...items,
+        {
+          _id: 'fallback-phone',
+          type: 'phone',
+          label: 'Phone',
+          value: siteConfig.phone,
+          href: `tel:${siteConfig.phone}`,
+          subtitle: 'Available for direct calls and quick inquiries.',
+          order: 2,
+        },
+      ].sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
 
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((item, index) => {
+      {displayItems.map((item, index) => {
         const Icon = ICON_BY_TYPE[item.type] || Link2;
         const canCopy = item.type === 'email' || item.type === 'phone';
         const isExternal = Boolean(item.href && /^https?:\/\//i.test(item.href));
