@@ -1,28 +1,46 @@
+import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight, Download, Mail } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.png';
+import heroVideo from '../../assets/videos/video-banner.mp4';
 import { siteConfig } from '../../data/siteConfig';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 
 export function Hero() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      video.pause();
+    }
+  }, []);
+
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[calc(100vh-4.25rem)] flex-col justify-center overflow-hidden bg-canvas"
+      className="relative isolate flex min-h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden bg-canvas"
     >
-      <img
-        src={heroBanner}
-        alt=""
+      <video
+        ref={videoRef}
+        src={heroVideo}
+        poster={heroBanner}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
         aria-hidden="true"
-        className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center contrast-110 brightness-105"
+        className="hero-banner-video pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center contrast-115 brightness-115"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/85 via-canvas/35 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/75 via-canvas/25 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-canvas-alt via-canvas-alt/50 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas-alt via-canvas-alt/40 to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:py-28">
