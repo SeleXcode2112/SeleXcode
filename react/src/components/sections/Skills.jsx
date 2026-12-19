@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Database, Layers, Layout, Palette, Server, Terminal } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { TiltCard } from '../common/TiltCard';
+import { MatrixGrid } from '../common/MatrixGrid';
 import { fallbackSkills } from '../../data/portfolioFallback';
 import { useFetch } from '../../hooks/useFetch';
 import { skillService } from '../../services/portfolioService';
-import { getMatrixItemSpan, MATRIX_GRID_CLASS } from '../../utils/matrixLayout';
 
 const CATEGORY_ORDER = ['Frontend', 'Backend', 'Database', 'UI/UX', 'DevOps & Tools', 'Other'];
 
@@ -57,18 +57,18 @@ function CategoryHeader({ category, meta, action, compact = false }) {
   );
 }
 
-function SkillBadge({ skill, detailed = false, className = '' }) {
+function SkillBadge({ skill, detailed = false }) {
   return (
     <div
-      className={`group card-interactive flex h-full w-full items-center justify-center gap-2 rounded-xl border border-zinc-800/90 bg-canvas/85 text-center ${
+      className={`group card-interactive flex h-full w-full min-w-0 max-w-full items-center justify-center gap-2 rounded-xl border border-zinc-800/90 bg-canvas/85 text-center ${
         detailed ? 'px-3 py-3' : 'px-2.5 py-2.5'
-      } ${className}`}
+      }`}
     >
       <span
         aria-hidden="true"
         className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400/80 transition group-hover:bg-orange-400"
       />
-      <span className="text-xs font-medium leading-snug text-zinc-100 group-hover:text-white sm:text-sm">
+      <span className="min-w-0 break-words text-xs font-medium leading-snug text-zinc-100 group-hover:text-white sm:text-sm">
         {skill.name}
       </span>
     </div>
@@ -206,33 +206,33 @@ export function Skills({ preview = false }) {
                 {(() => {
                   const shown = preview ? items.slice(0, 5) : items;
                   const hasMore = preview && items.length > 5;
-                  const totalCells = shown.length + (hasMore ? 1 : 0);
+                  const cells = hasMore
+                    ? [...shown, { _isMoreLink: true, _id: '__more__' }]
+                    : shown;
 
                   return (
-                    <div
-                      className={`${MATRIX_GRID_CLASS.wide} flex-1 border-t border-zinc-800/80 pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8`}
-                    >
-                      {shown.map((skill, skillIdx) => (
-                        <SkillBadge
-                          key={skill._id || skill.name}
-                          skill={skill}
-                          detailed={isSingleView}
-                          className={getMatrixItemSpan(skillIdx, totalCells, 'wide')}
-                        />
-                      ))}
-                      {hasMore && (
-                        <Link
-                          to="/skills"
-                          className={`inline-flex h-full w-full items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5 px-3 py-2.5 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-brand/10 ${getMatrixItemSpan(
-                            totalCells - 1,
-                            totalCells,
-                            'wide'
-                          )}`}
-                        >
-                          + more
-                        </Link>
-                      )}
-                    </div>
+                    <MatrixGrid
+                      items={cells}
+                      variant="wide"
+                      className="flex-1 border-t border-zinc-800/80 pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
+                      renderItem={(entry) =>
+                        entry._isMoreLink ? (
+                          <Link
+                            key="__more__"
+                            to="/skills"
+                            className="inline-flex h-full w-full min-w-0 max-w-full items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5 px-3 py-2.5 text-xs font-semibold text-orange-300 transition hover:border-brand hover:bg-brand/10"
+                          >
+                            + more
+                          </Link>
+                        ) : (
+                          <SkillBadge
+                            key={entry._id || entry.name}
+                            skill={entry}
+                            detailed={isSingleView}
+                          />
+                        )
+                      }
+                    />
                   );
                 })()}
               </div>

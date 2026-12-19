@@ -22,7 +22,7 @@ import { TechIcon } from '../components/common/TechBrandIcons';
 import { GitHubIcon } from '../components/common/SocialIcons';
 import { ProjectPreviewCanvas } from '../components/projects/ProjectPreviewCanvas';
 import { GalleryLightbox } from '../components/projects/GalleryLightbox';
-import { getMatrixItemSpan, MATRIX_GRID_CLASS } from '../utils/matrixLayout';
+import { MatrixGrid } from '../components/common/MatrixGrid';
 
 function findLocalProject(idOrSlug) {
   const key = String(idOrSlug || '').toLowerCase();
@@ -301,21 +301,20 @@ function ProjectDetailContent({ id }) {
               >
                 <div className="relative z-10">
                   <h2 className="text-xl font-bold text-white">Technologies Used</h2>
-                  <div className={`mt-5 ${MATRIX_GRID_CLASS.sidebar}`}>
-                    {(project.techStack || []).map((tech, techIdx, stackArr) => (
+                  <MatrixGrid
+                    items={project.techStack || []}
+                    variant={mainFeatures.length > 0 ? 'sidebar' : 'wide'}
+                    className="mt-5"
+                    renderItem={(tech) => (
                       <span
                         key={tech}
-                        className={`chip-interactive inline-flex h-full w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-800 bg-canvas-alt px-2.5 py-2 text-center text-xs font-semibold text-zinc-100 ${getMatrixItemSpan(
-                          techIdx,
-                          stackArr.length,
-                          'sidebar'
-                        )}`}
+                        className="chip-interactive inline-flex h-full w-full min-w-0 max-w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-800 bg-canvas-alt px-2.5 py-2 text-center text-xs font-semibold text-zinc-100"
                       >
                         <TechIcon name={tech} className="h-4 w-4 shrink-0 text-brand" />
-                        <span className="truncate">{tech}</span>
+                        <span className="min-w-0 truncate">{tech}</span>
                       </span>
-                    ))}
-                  </div>
+                    )}
+                  />
                 </div>
               </TiltCard>
             </section>

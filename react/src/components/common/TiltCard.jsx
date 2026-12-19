@@ -62,7 +62,7 @@ export function TiltCard({ children, className = '', maxTilt = 5 }) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`group card-interactive relative ${className}`}
+      className={`group card-interactive relative min-w-0 ${className}`}
     >
       <div
         aria-hidden="true"

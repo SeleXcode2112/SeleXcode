@@ -4,10 +4,10 @@ import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 import { TechIcon } from '../common/TechBrandIcons';
+import { MatrixGrid } from '../common/MatrixGrid';
 import { useFetch } from '../../hooks/useFetch';
 import { skillService } from '../../services/portfolioService';
 import { buildTechnicalSkillCategories } from '../../utils/portfolioNormalizers';
-import { getMatrixItemSpan, MATRIX_GRID_CLASS } from '../../utils/matrixLayout';
 
 const EMPTY_DB_SKILLS = [];
 
@@ -96,26 +96,23 @@ export function TechnicalSkillsGrid() {
                       </p>
                     </div>
 
-                    <div
-                      className={`${MATRIX_GRID_CLASS.wide} flex-1 border-t border-zinc-800/80 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8`}
-                    >
-                      {category.tags.map((tag, tagIdx) => (
+                    <MatrixGrid
+                      items={category.tags}
+                      variant="wide"
+                      className="flex-1 border-t border-zinc-800/80 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
+                      renderItem={(tag) => (
                         <span
                           key={tag}
-                          className={`chip-interactive inline-flex h-full w-full items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-canvas-alt px-2.5 py-2 text-center text-xs font-medium leading-snug text-zinc-200 ${getMatrixItemSpan(
-                            tagIdx,
-                            category.tags.length,
-                            'wide'
-                          )}`}
+                          className="chip-interactive inline-flex h-full w-full min-w-0 max-w-full items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-canvas-alt px-2.5 py-2 text-center text-xs font-medium leading-snug text-zinc-200"
                         >
                           <TechIcon
                             name={tag}
                             className="h-3.5 w-3.5 shrink-0 text-brand transition-transform duration-200 group-hover:scale-110"
                           />
-                          <span>{tag}</span>
+                          <span className="min-w-0 break-words">{tag}</span>
                         </span>
-                      ))}
-                    </div>
+                      )}
+                    />
                   </div>
                 </TiltCard>
               </Reveal>

@@ -3,7 +3,7 @@ import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 import { TechIcon } from '../common/TechBrandIcons';
-import { getMatrixItemSpan, MATRIX_GRID_CLASS } from '../../utils/matrixLayout';
+import { MatrixGrid } from '../common/MatrixGrid';
 
 export function ProjectTechShowcase() {
   return (
@@ -47,27 +47,24 @@ export function ProjectTechShowcase() {
                     >
                       {group.group}
                     </h3>
-                    <div
-                      className={`${
+                    <MatrixGrid
+                      items={group.items}
+                      variant={isLastOdd ? 'medium' : 'compact'}
+                      className={
                         isLastOdd
-                          ? `${MATRIX_GRID_CLASS.medium} flex-1 border-t border-zinc-800/80 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-8`
-                          : MATRIX_GRID_CLASS.compact
-                      }`}
-                    >
-                      {group.items.map((tech, techIdx) => (
+                          ? 'flex-1 border-t border-zinc-800/80 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-8'
+                          : ''
+                      }
+                      renderItem={(tech) => (
                         <span
                           key={tech}
-                          className={`chip-interactive inline-flex h-full w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-canvas px-2.5 py-2 text-center text-xs font-medium leading-snug text-zinc-200 ${getMatrixItemSpan(
-                            techIdx,
-                            group.items.length,
-                            isLastOdd ? 'medium' : 'compact'
-                          )}`}
+                          className="chip-interactive inline-flex h-full w-full min-w-0 max-w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-canvas px-2.5 py-2 text-center text-xs font-medium leading-snug text-zinc-200"
                         >
                           <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0 text-brand" />
-                          <span>{tech}</span>
+                          <span className="min-w-0 break-words">{tech}</span>
                         </span>
-                      ))}
-                    </div>
+                      )}
+                    />
                   </div>
                 </TiltCard>
               </Reveal>

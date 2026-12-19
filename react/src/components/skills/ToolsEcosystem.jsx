@@ -4,6 +4,7 @@ import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
 import { TiltCard } from '../common/TiltCard';
 import { TechIcon } from '../common/TechBrandIcons';
+import { MatrixGrid } from '../common/MatrixGrid';
 
 export function ToolsEcosystem() {
   const [selectedGroup, setSelectedGroup] = useState('all');
@@ -68,24 +69,27 @@ export function ToolsEcosystem() {
                     <p className="mt-1 text-xs text-muted">{group.subtitle}</p>
                   </div>
 
-                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                    {group.items.map((item) => (
+                  <MatrixGrid
+                    items={group.items}
+                    variant="ecosystem"
+                    className="mt-6"
+                    renderItem={(item) => (
                       <div
                         key={item.name}
-                        className="group chip-interactive flex items-center gap-3 rounded-xl border border-zinc-800/90 bg-canvas p-3.5"
+                        className="group chip-interactive flex h-full w-full min-w-0 max-w-full items-center gap-3 rounded-xl border border-zinc-800/90 bg-canvas p-3.5"
                       >
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand/25 bg-brand/10 text-brand transition-transform duration-200 group-hover:scale-110 group-hover:bg-brand/15">
                           <TechIcon name={item.name} className="h-4 w-4" />
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-semibold text-white">
                             {item.name}
                           </p>
                           <p className="truncate text-[11px] text-muted">{item.category}</p>
                         </div>
                       </div>
-                    ))}
-                  </div>
+                    )}
+                  />
                 </div>
               </TiltCard>
             </Reveal>

@@ -18,6 +18,7 @@ import { ResourceManagerPanel } from '../components/admin/ResourceManagerPanel';
 import { ADMIN_RESOURCE_CONFIGS } from '../components/admin/configs';
 import { Loader } from '../components/common/Loader';
 import { TiltCard } from '../components/common/TiltCard';
+import { MatrixGrid } from '../components/common/MatrixGrid';
 import { projectService } from '../services/projectService';
 import { messageService } from '../services/messageService';
 import {
@@ -221,14 +222,15 @@ export function AdminDashboardPage() {
         <Loader size="sm" label="Loading dashboard" />
       ) : (
         <>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-            {overviewStats.map((stat, idx) => (
+          <MatrixGrid
+            items={overviewStats}
+            variant="stats"
+            className="mt-6"
+            renderItem={(stat) => (
               <TiltCard
                 key={stat.key}
                 maxTilt={4}
-                className={`rounded-2xl border p-5 ${
-                  idx === overviewStats.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-                } ${
+                className={`h-full w-full rounded-2xl border p-5 ${
                   stat.highlight
                     ? 'border-brand/40 bg-surface'
                     : 'border-zinc-800/90 bg-surface'
@@ -245,8 +247,8 @@ export function AdminDashboardPage() {
                   <p className={`mt-2 text-3xl font-extrabold ${stat.accent}`}>{stat.count}</p>
                 </button>
               </TiltCard>
-            ))}
-          </div>
+            )}
+          />
 
           {/* Workspace Navigation Tabs */}
           <div

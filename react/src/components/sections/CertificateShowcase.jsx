@@ -93,8 +93,14 @@ export function CertificateShowcase({ certificates = [] }) {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {certificates.map((cert, idx) => (
-          <Reveal key={cert._id || cert.role} delay={idx * 70}>
+        {certificates.map((cert, idx) => {
+          const isLastOdd = certificates.length % 2 === 1 && idx === certificates.length - 1;
+          return (
+            <Reveal
+              key={cert._id || cert.role}
+              delay={idx * 70}
+              className={isLastOdd ? 'md:col-span-2' : ''}
+            >
             <TiltCard
               maxTilt={3.5}
               className="h-full rounded-2xl border border-brand/25 bg-surface p-5 sm:p-6"
@@ -171,7 +177,8 @@ export function CertificateShowcase({ certificates = [] }) {
               </article>
             </TiltCard>
           </Reveal>
-        ))}
+          );
+        })}
       </div>
 
       <CertificateLightbox cert={zoomedCert} onClose={() => setZoomedCert(null)} />
