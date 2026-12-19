@@ -20,7 +20,7 @@ export function ServicesProcess() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Work Process"
-          title="How I bring projects to life"
+          title="How I Bring Projects to Life"
           subtitle="A clear four-step workflow designed to keep expectations aligned from kickoff to deployment."
         />
 

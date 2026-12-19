@@ -14,7 +14,11 @@ const allowedOrigins = String(env.clientUrl || '')
   .map((item) => item.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 app.use(
   cors({
     origin(origin, callback) {
@@ -28,7 +32,17 @@ app.use(
 );
 app.use(express.json({ limit: '10mb' }));
 
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    service: 'selexcode-api',
+    health: '/api/health',
+  });
+});
+
 app.use('/api', apiRoutes);
+// Fallback mount in case a reverse proxy / Phusion Passenger strips the /api base path
+app.use('/', apiRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

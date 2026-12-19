@@ -18,7 +18,7 @@ if (
 
 const env = {
   nodeEnv,
-  port: Number(process.env.PORT) || 5000,
+  port: process.env.PORT || 5000,
   mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/selexcode_portfolio',
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   jwtSecret: rawSecret || DEV_FALLBACK_SECRET,

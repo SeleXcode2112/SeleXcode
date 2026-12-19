@@ -12,7 +12,6 @@ import profileImg from '../../assets/profile.png';
 import { useAuth } from '../../context/AuthContext';
 import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
-import { getMatrixItemSpan, MATRIX_GRID_CLASS } from '../../utils/matrixLayout';
 import { SectionHeading } from '../common/SectionHeading';
 import { TiltCard } from '../common/TiltCard';
 
@@ -145,26 +144,6 @@ export function About({ preview = false }) {
                       </TiltCard>
                     );
                   })}
-                </div>
-
-                <div className="mt-8">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-                    Daily Engineering Stack
-                  </p>
-                  <div className={`mt-3 ${MATRIX_GRID_CLASS.medium}`}>
-                    {about.stack.map((tech, idx) => (
-                      <span
-                        key={tech}
-                        className={`chip-interactive flex h-full w-full items-center justify-center rounded-lg border border-zinc-800 bg-surface px-2.5 py-2 text-center text-xs font-medium text-zinc-300 ${getMatrixItemSpan(
-                          idx,
-                          about.stack.length,
-                          'medium'
-                        )}`}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </>
             )}

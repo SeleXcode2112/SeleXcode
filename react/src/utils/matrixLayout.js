@@ -1,52 +1,80 @@
-const BASE_ORPHAN_SPAN = { 2: 'col-span-2' };
-const SM_SPAN = { 1: 'sm:col-span-1', 3: 'sm:col-span-3' };
-const MD_SPAN = { 1: 'md:col-span-1', 4: 'md:col-span-4' };
-const LG_SPAN = { 1: 'lg:col-span-1', 3: 'lg:col-span-3', 4: 'lg:col-span-4' };
-const XL_SPAN = { 1: 'xl:col-span-1', 3: 'xl:col-span-3', 5: 'xl:col-span-5' };
+const BASE_SPAN = {
+  12: 'col-span-12',
+  15: 'col-span-15',
+  20: 'col-span-20',
+  30: 'col-span-30',
+  60: 'col-span-60',
+};
+
+const SM_SPAN = {
+  12: 'sm:col-span-12',
+  15: 'sm:col-span-15',
+  20: 'sm:col-span-20',
+  30: 'sm:col-span-30',
+  60: 'sm:col-span-60',
+};
+
+const MD_SPAN = {
+  12: 'md:col-span-12',
+  15: 'md:col-span-15',
+  20: 'md:col-span-20',
+  30: 'md:col-span-30',
+  60: 'md:col-span-60',
+};
+
+const LG_SPAN = {
+  12: 'lg:col-span-12',
+  15: 'lg:col-span-15',
+  20: 'lg:col-span-20',
+  30: 'lg:col-span-30',
+  60: 'lg:col-span-60',
+};
+
+const XL_SPAN = {
+  12: 'xl:col-span-12',
+  15: 'xl:col-span-15',
+  20: 'xl:col-span-20',
+  30: 'xl:col-span-30',
+  60: 'xl:col-span-60',
+};
+
+const SHARED_GRID_BASE = 'grid grid-cols-60';
 
 export const MATRIX_GRID_CLASS = {
-  wide: 'grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-5',
-  medium: 'grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5',
-  compact: 'grid grid-cols-2 gap-2 sm:grid-cols-3',
-  sidebar: 'grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3',
+  wide: `${SHARED_GRID_BASE} gap-2.5`,
+  medium: `${SHARED_GRID_BASE} gap-2.5`,
+  compact: `${SHARED_GRID_BASE} gap-2`,
+  sidebar: `${SHARED_GRID_BASE} gap-2.5`,
 };
 
 const PRESET_COLS = {
   wide: { base: 2, sm: 3, md: 4, lg: 3, xl: 5 },
   medium: { base: 2, sm: 3, md: 4, lg: 4, xl: 5 },
-  compact: { base: 2, sm: 3 },
-  sidebar: { base: 2, sm: 3, lg: 2, xl: 3 },
+  compact: { base: 2, sm: 3, md: 3, lg: 3, xl: 3 },
+  sidebar: { base: 2, sm: 3, md: 3, lg: 2, xl: 3 },
 };
 
+function computeRowSpan(index, total, cols) {
+  if (total <= 1) return 60;
+  const rem = total % cols;
+  if (rem === 0) return 60 / cols;
+  const fullCount = total - rem;
+  return index < fullCount ? 60 / cols : 60 / rem;
+}
+
 /**
- * Returns responsive col-span classes for the final item when a row has a lone orphan,
- * keeping matrices balanced (e.g. 2x2 + 1, 3x3 + 1, 4x4 + 1, 5x5 + 1) across devices.
+ * Computes 60-subcolumn responsive spans so every row — including any trailing
+ * partial row (e.g. 2x2 + 1, 5 + 2, 5 + 3, 5 + 4) — fills 100% width with straight edges.
  */
 export function getMatrixItemSpan(index, total, variant = 'wide') {
-  if (total <= 1 || index !== total - 1) return '';
-
   const cols = PRESET_COLS[variant] || PRESET_COLS.wide;
-  const classes = [];
-
-  if (total % cols.base === 1 && BASE_ORPHAN_SPAN[cols.base]) {
-    classes.push(BASE_ORPHAN_SPAN[cols.base]);
-  }
-  if (cols.sm) {
-    classes.push(total % cols.sm === 1 ? SM_SPAN[cols.sm] : SM_SPAN[1]);
-  }
-  if (cols.md) {
-    classes.push(total % cols.md === 1 ? MD_SPAN[cols.md] : MD_SPAN[1]);
-  }
-  if (cols.lg) {
-    if (cols.lg === 2) {
-      classes.push(total % 2 === 1 ? 'lg:col-span-2' : LG_SPAN[1]);
-    } else {
-      classes.push(total % cols.lg === 1 ? LG_SPAN[cols.lg] : LG_SPAN[1]);
-    }
-  }
-  if (cols.xl) {
-    classes.push(total % cols.xl === 1 ? XL_SPAN[cols.xl] : XL_SPAN[1]);
-  }
-
-  return classes.filter(Boolean).join(' ');
+  return [
+    BASE_SPAN[computeRowSpan(index, total, cols.base)],
+    SM_SPAN[computeRowSpan(index, total, cols.sm)],
+    MD_SPAN[computeRowSpan(index, total, cols.md)],
+    LG_SPAN[computeRowSpan(index, total, cols.lg)],
+    XL_SPAN[computeRowSpan(index, total, cols.xl)],
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
