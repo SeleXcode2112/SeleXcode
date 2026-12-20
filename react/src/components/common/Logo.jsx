@@ -1,5 +1,5 @@
-import logoImg from '../../assets/Logo.webp';
-import markImg from '../../assets/SeleXcode-favicon-pack/SeleXcode-favicon.webp';
+import logoImg from '../../assets/Logo.webp?inline';
+import markImg from '../../assets/SeleXcode-favicon-pack/SeleXcode-favicon.webp?inline';
 
 const sizeClasses = {
   sm: 'h-8 w-auto',

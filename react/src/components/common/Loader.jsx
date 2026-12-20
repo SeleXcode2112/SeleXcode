@@ -1,10 +1,4 @@
-import loaderWebp from '../../assets/SeleXcode-loader.webp';
-
-// Warm the browser image cache once on startup so the loader paints instantly when shown
-if (typeof window !== 'undefined') {
-  const preload = new Image();
-  preload.src = loaderWebp;
-}
+import loaderWebp from '../../assets/SeleXcode-loader.webp?inline';
 
 const sizeClasses = {
   sm: 'h-20 w-20',
@@ -27,8 +21,8 @@ export function Loader({
         <img
           src={loaderWebp}
           alt="Loading SeleXcode"
-          width={240}
-          height={209}
+          width={180}
+          height={157}
           fetchPriority="high"
           decoding="sync"
           className={`${sizeClasses[size] || sizeClasses.md} select-none object-contain`}

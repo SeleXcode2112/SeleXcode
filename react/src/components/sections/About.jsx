@@ -78,6 +78,7 @@ export function About({ preview = false }) {
                 <img
                   src={profileImg}
                   alt="Solomon Tareke at SeleXcode studio desk"
+                  fetchPriority="high"
                   decoding="async"
                   className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
                 />
