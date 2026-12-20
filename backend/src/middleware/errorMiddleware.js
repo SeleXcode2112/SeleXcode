@@ -20,6 +20,12 @@ function formatMongooseError(err) {
   if (err.type === 'entity.too.large') {
     return { statusCode: 413, message: 'Uploaded file or content is too large (maximum 10 MB).' };
   }
+  if (err.name === 'MulterError') {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return { statusCode: 413, message: 'PDF file must be 6 MB or smaller.' };
+    }
+    return { statusCode: 400, message: 'Invalid file upload. Please choose a valid PDF file.' };
+  }
   return null;
 }
 

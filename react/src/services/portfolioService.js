@@ -82,14 +82,17 @@ export const resumeService = {
   updateFile: (file, filename, onProgress) =>
     new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      const targetName = encodeURIComponent(filename || file?.name || 'Solomon-Tareke-CV.pdf');
-      xhr.open('PUT', `${API_BASE_URL}/cv/file?filename=${targetName}`);
+      const targetName = filename || file?.name || 'Solomon-Tareke-CV.pdf';
+      const formData = new FormData();
+      formData.append('filename', targetName);
+      formData.append('file', file, targetName);
+
+      xhr.open('PUT', `${API_BASE_URL}/cv/file`);
 
       const token = localStorage.getItem('selexcode_token');
       if (token) {
         xhr.setRequestHeader('Authorization', `Bearer ${token}`);
       }
-      xhr.setRequestHeader('Content-Type', 'application/pdf');
 
       if (typeof onProgress === 'function') {
         xhr.upload.onprogress = (event) => {
@@ -120,7 +123,7 @@ export const resumeService = {
         reject(new Error('Unable to connect right now. Please check your internet connection and try again.'));
       };
 
-      xhr.send(file);
+      xhr.send(formData);
     }),
   reset: () =>
     apiRequest('/cv', {

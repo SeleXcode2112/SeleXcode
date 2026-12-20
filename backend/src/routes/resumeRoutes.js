@@ -1,5 +1,6 @@
 const express = require('express');
 const { protect, requireAdmin } = require('../middleware/authMiddleware');
+const { uploadCvPdf } = require('../middleware/uploadMiddleware');
 const Resume = require('../models/Resume');
 const ContactInfo = require('../models/ContactInfo');
 const ApiError = require('../utils/ApiError');
@@ -147,10 +148,10 @@ router.put(
   '/file',
   protect,
   requireAdmin,
-  express.raw({ type: ['application/pdf', 'application/octet-stream'], limit: '6mb' }),
+  uploadCvPdf,
   asyncHandler(async (req, res) => {
     setNoCacheHeaders(res);
-    const buffer = Buffer.isBuffer(req.body) ? req.body : null;
+    const buffer = req.file?.buffer;
     if (!buffer || buffer.length === 0) {
       throw new ApiError(400, 'Please choose a valid PDF file to upload.');
     }
@@ -158,7 +159,7 @@ router.put(
       throw new ApiError(400, 'Uploaded file must be a valid PDF document.');
     }
 
-    const filename = sanitizeFilename(req.query.filename);
+    const filename = sanitizeFilename(req.body?.filename || req.file?.originalname || req.query.filename);
     cachedBinaryCv = null;
     await Resume.deleteMany({});
     await ContactInfo.deleteMany({ type: 'cv' });
@@ -166,14 +167,14 @@ router.put(
     const doc = await Resume.create({
       url: '',
       filename,
-      contentType: 'application/pdf',
+      contentType: req.file?.mimetype || 'application/pdf',
       fileData: buffer,
       fileSize: buffer.length,
     });
 
     cachedBinaryCv = {
       version: String(doc.updatedAt || ''),
-      contentType: 'application/pdf',
+      contentType: doc.contentType,
       buffer,
       filename: sanitizeFilename(doc.filename),
     };
