@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import heroBanner from '../../assets/hero-banner.png';
+import heroBanner from '../../assets/hero-banner.webp';
 import { useAuth } from '../../context/AuthContext';
 import { DownloadCvLink } from '../common/DownloadCvLink';
 
@@ -20,6 +20,7 @@ export function ProjectsHero() {
         src={heroBanner}
         alt=""
         aria-hidden="true"
+        fetchPriority="high"
         decoding="async"
         className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-105 contrast-110"
       />

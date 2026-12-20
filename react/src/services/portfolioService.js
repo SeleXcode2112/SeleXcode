@@ -1,22 +1,68 @@
 import { apiRequest } from './apiClient';
+import { clearSwrCache, readSwrCache, writeSwrCache } from '../utils/swrCache';
 
 function createResourceService(resourcePath) {
+  const cacheKey = `${resourcePath}_v1`;
+  let memoryCache = null;
+  let inFlightList = null;
+
+  const list = () => {
+    if (inFlightList) return inFlightList;
+    inFlightList = apiRequest(`/${resourcePath}`)
+      .then((res) => {
+        if (Array.isArray(res?.data)) {
+          memoryCache = res.data;
+          writeSwrCache(cacheKey, res.data);
+        }
+        return res;
+      })
+      .finally(() => {
+        inFlightList = null;
+      });
+    return inFlightList;
+  };
+
+  list.getCached = () => {
+    if (Array.isArray(memoryCache) && memoryCache.length > 0) return memoryCache;
+    const persisted = readSwrCache(cacheKey);
+    if (Array.isArray(persisted) && persisted.length > 0) {
+      memoryCache = persisted;
+      return persisted;
+    }
+    return null;
+  };
+
+  function invalidate() {
+    memoryCache = null;
+    inFlightList = null;
+    clearSwrCache(cacheKey);
+  }
+
   return {
-    list: () => apiRequest(`/${resourcePath}`),
-    create: (data) =>
-      apiRequest(`/${resourcePath}`, {
+    list,
+    create: async (data) => {
+      const res = await apiRequest(`/${resourcePath}`, {
         method: 'POST',
         body: JSON.stringify(data),
-      }),
-    update: (id, data) =>
-      apiRequest(`/${resourcePath}/${id}`, {
+      });
+      invalidate();
+      return res;
+    },
+    update: async (id, data) => {
+      const res = await apiRequest(`/${resourcePath}/${id}`, {
         method: 'PUT',
         body: JSON.stringify(data),
-      }),
-    remove: (id) =>
-      apiRequest(`/${resourcePath}/${id}`, {
+      });
+      invalidate();
+      return res;
+    },
+    remove: async (id) => {
+      const res = await apiRequest(`/${resourcePath}/${id}`, {
         method: 'DELETE',
-      }),
+      });
+      invalidate();
+      return res;
+    },
   };
 }
 

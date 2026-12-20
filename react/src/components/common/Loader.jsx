@@ -1,4 +1,10 @@
-import loaderGif from '../../assets/SeleXcode-loader.gif';
+import loaderWebp from '../../assets/SeleXcode-loader.webp';
+
+// Warm the browser image cache once on startup so the loader paints instantly when shown
+if (typeof window !== 'undefined') {
+  const preload = new Image();
+  preload.src = loaderWebp;
+}
 
 const sizeClasses = {
   sm: 'h-20 w-20',
@@ -7,7 +13,7 @@ const sizeClasses = {
 };
 
 /**
- * SeleXcode animated loader using the brand GIF on a matching pure-black surface.
+ * SeleXcode animated loader using the original brand animation (optimized animated WebP).
  */
 export function Loader({
   fullScreen = false,
@@ -17,10 +23,14 @@ export function Loader({
 }) {
   const content = (
     <div className={`flex flex-col items-center justify-center gap-3 ${className}`}>
-      <div className="overflow-hidden rounded-full bg-black p-2 shadow-xl shadow-black/20 ring-1 ring-brand/20">
+      <div className="overflow-hidden rounded-full bg-black p-2 shadow-xl shadow-black/20 ring-1 ring-brand/30">
         <img
-          src={loaderGif}
+          src={loaderWebp}
           alt="Loading SeleXcode"
+          width={240}
+          height={209}
+          fetchPriority="high"
+          decoding="sync"
           className={`${sizeClasses[size] || sizeClasses.md} select-none object-contain`}
         />
       </div>

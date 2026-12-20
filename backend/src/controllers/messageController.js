@@ -77,7 +77,7 @@ const listMessages = asyncHandler(async (req, res) => {
   if (req.query.status && VALID_STATUSES.includes(req.query.status)) {
     filter.status = req.query.status;
   }
-  const messages = await Message.find(filter).sort({ created_at: -1 });
+  const messages = await Message.find(filter).sort({ created_at: -1 }).lean();
   res.json({ success: true, data: messages });
 });
 

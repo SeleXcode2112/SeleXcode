@@ -1,5 +1,5 @@
 import { ArrowDown, Code2, Palette, Sparkles } from 'lucide-react';
-import heroBanner from '../../assets/hero-banner.png';
+import heroBanner from '../../assets/hero-banner.webp';
 import { DownloadCvLink } from '../common/DownloadCvLink';
 import { skillsHeroData } from '../../data/skillsPageData';
 
@@ -26,6 +26,7 @@ export function SkillsHero() {
         src={heroBanner}
         alt=""
         aria-hidden="true"
+        fetchPriority="high"
         decoding="async"
         className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-105 contrast-110"
       />

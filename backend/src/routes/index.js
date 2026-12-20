@@ -14,6 +14,13 @@ const ContactInfo = require('../models/ContactInfo');
 
 const router = express.Router();
 
+function publicReadCache(req, res, next) {
+  if (req.method === 'GET' && !req.headers.authorization) {
+    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  }
+  next();
+}
+
 router.get('/health', (_req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
   res.status(dbReady ? 200 : 503).json({
@@ -25,13 +32,13 @@ router.get('/health', (_req, res) => {
 });
 
 router.use('/auth', authRoutes);
-router.use('/projects', projectRoutes);
+router.use('/projects', publicReadCache, projectRoutes);
 router.use('/messages', messageRoutes);
-router.use('/skills', createResourceRouter(Skill, 'Skill'));
-router.use('/experience', createResourceRouter(Experience, 'Experience'));
-router.use('/services', createResourceRouter(Service, 'Service'));
-router.use('/testimonials', createResourceRouter(Testimonial, 'Testimonial'));
-router.use('/contact-info', createResourceRouter(ContactInfo, 'Contact Info'));
+router.use('/skills', publicReadCache, createResourceRouter(Skill, 'Skill'));
+router.use('/experience', publicReadCache, createResourceRouter(Experience, 'Experience'));
+router.use('/services', publicReadCache, createResourceRouter(Service, 'Service'));
+router.use('/testimonials', publicReadCache, createResourceRouter(Testimonial, 'Testimonial'));
+router.use('/contact-info', publicReadCache, createResourceRouter(ContactInfo, 'Contact Info'));
 router.use('/cv', resumeRoutes);
 
 module.exports = router;

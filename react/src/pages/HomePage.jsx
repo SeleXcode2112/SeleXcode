@@ -20,7 +20,7 @@ export function HomePage() {
         <Projects preview />
         <Experience preview />
         <Services preview />
-        <Testimonials />
+        <Testimonials preview />
         <Contact preview />
       </main>
       <Footer />

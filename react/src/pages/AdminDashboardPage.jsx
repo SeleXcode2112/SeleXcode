@@ -42,36 +42,16 @@ const WORKSPACE_TABS = [
   { key: 'cv', label: 'Resume / CV', icon: FileText },
 ];
 
-async function fetchDashboardSnapshot() {
-  const results = await Promise.allSettled([
-    messageService.list(),
-    projectService.list({ includeMobile: 'true' }),
-    serviceItemService.list(),
-    skillService.list(),
-    experienceService.list(),
-    testimonialService.list(),
-  ]);
-
-  const [msgRes, projRes, svcRes, skillRes, expRes, testRes] = results;
-
-  return {
-    messages: msgRes.status === 'fulfilled' ? msgRes.value.data || [] : null,
-    projects: projRes.status === 'fulfilled' ? projRes.value.data || [] : null,
-    services: svcRes.status === 'fulfilled' ? svcRes.value.data || [] : null,
-    skills: skillRes.status === 'fulfilled' ? skillRes.value.data || [] : null,
-    experience: expRes.status === 'fulfilled' ? expRes.value.data || [] : null,
-    testimonials: testRes.status === 'fulfilled' ? testRes.value.data || [] : null,
-    allFailed: results.every((r) => r.status === 'rejected'),
-  };
-}
-
 export function AdminDashboardPage() {
-  const [messages, setMessages] = useState([]);
-  const [projects, setProjects] = useState([]);
-  const [services, setServices] = useState([]);
-  const [skills, setSkills] = useState([]);
-  const [experience, setExperience] = useState([]);
-  const [testimonials, setTestimonials] = useState([]);
+  const initialMessages = messageService.getCached();
+  const [messages, setMessages] = useState(() => initialMessages || []);
+  const [projects, setProjects] = useState(() => projectService.getCachedList() || []);
+  const [services, setServices] = useState(() => serviceItemService.list.getCached() || []);
+  const [skills, setSkills] = useState(() => skillService.list.getCached() || []);
+  const [experience, setExperience] = useState(() => experienceService.list.getCached() || []);
+  const [testimonials, setTestimonials] = useState(
+    () => testimonialService.list.getCached() || []
+  );
   const {
     dbItems: contactInfoItems,
     setDbItems: setContactInfoItems,
@@ -80,47 +60,98 @@ export function AdminDashboardPage() {
   } = useContactInfo();
   const { refresh: refreshResume } = useResume();
   const [seedingContact, setSeedingContact] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => initialMessages === null);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('messages');
-
-  function applySnapshot(snapshot) {
-    if (snapshot.messages) setMessages(snapshot.messages);
-    if (snapshot.projects) setProjects(snapshot.projects);
-    if (snapshot.services) setServices(snapshot.services);
-    if (snapshot.skills) setSkills(snapshot.skills);
-    if (snapshot.experience) setExperience(snapshot.experience);
-    if (snapshot.testimonials) setTestimonials(snapshot.testimonials);
-    if (snapshot.allFailed) {
-      setError('Unable to load dashboard data right now. Please refresh and try again.');
-    }
-  }
+  const [projectsFullLoaded, setProjectsFullLoaded] = useState(false);
 
   useEffect(() => {
     let active = true;
-    Promise.all([fetchDashboardSnapshot(), refreshContactInfo(), refreshResume()])
-      .then(([snapshot]) => {
-        if (!active) return;
-        applySnapshot(snapshot);
+
+    // Prioritize Inbox messages so dashboard renders immediately without waiting on heavy media tabs
+    messageService
+      .list()
+      .then((res) => {
+        if (active && Array.isArray(res?.data)) {
+          setMessages(res.data);
+        }
+      })
+      .catch(() => {
+        if (active && !initialMessages) {
+          setError('Unable to load inbox messages right now. Please refresh and try again.');
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
       });
+
+    // Hydrate secondary collections progressively in parallel (reusing SWR caches where present)
+    Promise.allSettled([
+      projectService.list().then((res) => {
+        if (active && Array.isArray(res?.data)) setProjects(res.data);
+      }),
+      serviceItemService.list().then((res) => {
+        if (active && Array.isArray(res?.data)) setServices(res.data);
+      }),
+      skillService.list().then((res) => {
+        if (active && Array.isArray(res?.data)) setSkills(res.data);
+      }),
+      experienceService.list().then((res) => {
+        if (active && Array.isArray(res?.data)) setExperience(res.data);
+      }),
+      testimonialService.list().then((res) => {
+        if (active && Array.isArray(res?.data)) setTestimonials(res.data);
+      }),
+    ]);
+
     return () => {
       active = false;
     };
-  }, [refreshContactInfo, refreshResume]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Only fetch heavy mobile screenshots when Projects tab is opened
+  useEffect(() => {
+    if (activeTab !== 'projects' || projectsFullLoaded) return undefined;
+    let active = true;
+    projectService
+      .list({ includeMobile: 'true' })
+      .then((res) => {
+        if (active && Array.isArray(res?.data)) {
+          setProjects(res.data);
+          setProjectsFullLoaded(true);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [activeTab, projectsFullLoaded]);
 
   async function handleRefresh() {
     setRefreshing(true);
     setError('');
-    const [snapshot] = await Promise.all([
-      fetchDashboardSnapshot(),
+    const results = await Promise.allSettled([
+      messageService.list(),
+      projectService.list(activeTab === 'projects' ? { includeMobile: 'true' } : {}),
+      serviceItemService.list(),
+      skillService.list(),
+      experienceService.list(),
+      testimonialService.list(),
       refreshContactInfo(),
       refreshResume(),
     ]);
-    applySnapshot(snapshot);
+    const [msgRes, projRes, svcRes, skillRes, expRes, testRes] = results;
+    if (msgRes.status === 'fulfilled' && Array.isArray(msgRes.value?.data)) setMessages(msgRes.value.data);
+    if (projRes.status === 'fulfilled' && Array.isArray(projRes.value?.data)) setProjects(projRes.value.data);
+    if (svcRes.status === 'fulfilled' && Array.isArray(svcRes.value?.data)) setServices(svcRes.value.data);
+    if (skillRes.status === 'fulfilled' && Array.isArray(skillRes.value?.data)) setSkills(skillRes.value.data);
+    if (expRes.status === 'fulfilled' && Array.isArray(expRes.value?.data)) setExperience(expRes.value.data);
+    if (testRes.status === 'fulfilled' && Array.isArray(testRes.value?.data)) setTestimonials(testRes.value.data);
+    if (results.every((r) => r.status === 'rejected')) {
+      setError('Unable to load dashboard data right now. Please refresh and try again.');
+    }
     setRefreshing(false);
   }
 

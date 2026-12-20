@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const env = require('./config/env');
 const apiRoutes = require('./routes');
 const ApiError = require('./utils/ApiError');
+const gzipCompression = require('./middleware/compressionMiddleware');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
@@ -30,6 +31,7 @@ app.use(
     credentials: true,
   })
 );
+app.use(gzipCompression);
 app.use(express.json({ limit: '10mb' }));
 
 app.get('/', (_req, res) => {

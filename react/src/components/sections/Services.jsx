@@ -28,7 +28,7 @@ export function Services({ preview = false }) {
     <section
       id="services"
       className={`border-t border-zinc-800/60 bg-canvas-alt ${
-        preview ? 'py-16 sm:py-20' : 'py-24 sm:py-28'
+        preview ? 'py-12 sm:py-16' : 'py-24 sm:py-28'
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

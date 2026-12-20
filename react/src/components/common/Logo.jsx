@@ -1,5 +1,5 @@
-import logoImg from '../../assets/Logo.png';
-import markImg from '../../assets/SeleXcode-favicon-pack/SeleXcode-favicon.png';
+import logoImg from '../../assets/Logo.webp';
+import markImg from '../../assets/SeleXcode-favicon-pack/SeleXcode-favicon.webp';
 
 const sizeClasses = {
   sm: 'h-8 w-auto',
@@ -15,6 +15,7 @@ export function Logo({ size = 'md', variant = 'full', className = '' }) {
       <img
         src={src}
         alt="SeleXcode — Build. Innovate. Grow."
+        decoding="async"
         className={`${sizeClasses[size] || sizeClasses.md} select-none object-contain`}
       />
     </span>

@@ -20,6 +20,16 @@ export function Navbar() {
     ? siteConfig.navLinks.filter((link) => link.id !== 'contact')
     : siteConfig.navLinks;
 
+  const prefetchAdmin = () => {
+    import('../../pages/AdminDashboardPage').catch(() => {});
+  };
+
+  useEffect(() => {
+    if (!isAdmin) return undefined;
+    const timer = window.setTimeout(prefetchAdmin, 400);
+    return () => window.clearTimeout(timer);
+  }, [isAdmin]);
+
   useEffect(() => {
     function onScroll() {
       setScrolled(window.scrollY > 24);
@@ -112,6 +122,8 @@ export function Navbar() {
             {isAdmin && (
               <Link
                 to="/admin"
+                onMouseEnter={prefetchAdmin}
+                onFocus={prefetchAdmin}
                 className="cta-lead inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm shadow-brand/30 transition hover:bg-brand-bright lg:px-4"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
@@ -125,6 +137,8 @@ export function Navbar() {
             {isAdmin ? (
               <Link
                 to="/admin"
+                onTouchStart={prefetchAdmin}
+                onFocus={prefetchAdmin}
                 className="cta-lead inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm shadow-brand/25 transition hover:bg-brand-bright"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />

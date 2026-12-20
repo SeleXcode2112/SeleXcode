@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Fetch remote data with graceful fallback data if the API is offline or unseeded.
+ * Fetch remote data with instant SWR cache hydration and graceful fallback if offline.
  */
 export function useFetch(fetcher, fallbackData = [], { allowEmpty = false } = {}) {
-  const [data, setData] = useState(fallbackData);
+  const [data, setData] = useState(() => {
+    const cached = typeof fetcher?.getCached === 'function' ? fetcher.getCached() : null;
+    if (Array.isArray(cached) && (cached.length > 0 || allowEmpty)) {
+      return cached;
+    }
+    return fallbackData;
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 

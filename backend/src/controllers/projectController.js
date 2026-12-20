@@ -26,7 +26,7 @@ const listProjects = asyncHandler(async (req, res) => {
 const getProjectByIdOrSlug = asyncHandler(async (req, res) => {
   const { id } = req.params;
   const query = mongoose.isValidObjectId(id) ? { _id: id } : { slug: id.toLowerCase() };
-  const project = await Project.findOne(query);
+  const project = await Project.findOne(query).lean();
   if (!project) {
     throw new ApiError(404, 'Project not found');
   }

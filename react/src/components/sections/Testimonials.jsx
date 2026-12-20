@@ -72,7 +72,7 @@ function TestimonialCard({ item, className = '' }) {
   );
 }
 
-export function Testimonials() {
+export function Testimonials({ preview = false }) {
   const { data: testimonials } = useFetch(testimonialService.list, EMPTY_TESTIMONIALS, {
     allowEmpty: true,
   });
@@ -108,7 +108,12 @@ export function Testimonials() {
   const durationSeconds = Math.max(22, testimonials.length * 7);
 
   return (
-    <section id="testimonials" className="border-t border-zinc-800/60 bg-canvas py-24 sm:py-28">
+    <section
+      id="testimonials"
+      className={`border-t border-zinc-800/60 bg-canvas ${
+        preview ? 'py-12 sm:py-16' : 'py-24 sm:py-28'
+      }`}
+    >
       <div ref={containerRef} className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading eyebrow="Testimonials" title="What People Say" />
 

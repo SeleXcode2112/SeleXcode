@@ -16,12 +16,12 @@ function sanitizePayload(body = {}) {
  */
 function createCrudController(Model, resourceName) {
   const list = asyncHandler(async (_req, res) => {
-    const items = await Model.find().sort({ order: 1, createdAt: -1 });
+    const items = await Model.find().sort({ order: 1, createdAt: -1 }).lean();
     res.json({ success: true, data: items });
   });
 
   const getById = asyncHandler(async (req, res) => {
-    const item = await Model.findById(req.params.id);
+    const item = await Model.findById(req.params.id).lean();
     if (!item) {
       throw new ApiError(404, `${resourceName} not found`);
     }

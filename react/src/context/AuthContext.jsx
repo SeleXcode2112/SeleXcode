@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { authService } from '../services/authService';
+import { clearMessageCache } from '../services/messageService';
 
 const TOKEN_KEY = 'selexcode_token';
 const AuthContext = createContext(null);
@@ -74,6 +75,7 @@ export function AuthProvider({ children }) {
   function logout() {
     const token = localStorage.getItem(TOKEN_KEY);
     localStorage.removeItem(TOKEN_KEY);
+    clearMessageCache();
     setUser(null);
     if (token) {
       authService.logout(token).catch(() => {});
