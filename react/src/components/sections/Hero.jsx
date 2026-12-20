@@ -17,14 +17,26 @@ export function Hero() {
 
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const saveData = navigator.connection?.saveData;
-    if (reduced || saveData) return undefined;
+    const conn = navigator.connection;
+    const slowNet = conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g';
+    if (reduced || slowNet) return undefined;
 
-    // Defer 3.5 MB ambient video download until after first paint & API requests start
-    const timer = window.setTimeout(() => {
-      setEnableVideo(true);
-    }, 350);
-    return () => window.clearTimeout(timer);
+    let timer;
+    const startVideo = () => {
+      timer = window.setTimeout(() => setEnableVideo(true), 400);
+    };
+
+    // Wait until initial page assets load before streaming the 3.6 MB ambient hero video
+    if (document.readyState === 'complete') {
+      startVideo();
+      return () => window.clearTimeout(timer);
+    }
+
+    window.addEventListener('load', startVideo, { once: true });
+    return () => {
+      window.removeEventListener('load', startVideo);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (

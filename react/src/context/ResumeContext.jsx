@@ -40,10 +40,7 @@ export function ResumeProvider({ children }) {
   const initialMeta = readSwrCache(CV_META_CACHE_KEY);
   const [cv, setCv] = useState(() => normalizeCvState(initialMeta));
   const [loading, setLoading] = useState(true);
-  const [blobUrl, setBlobUrl] = useState('');
   const cvRef = useRef(normalizeCvState(initialMeta));
-  const blobUrlRef = useRef('');
-  const blobPromiseRef = useRef(null);
   const metaPromiseRef = useRef(null);
   const lastFetchedAtRef = useRef(0);
 
@@ -51,35 +48,22 @@ export function ResumeProvider({ children }) {
     cvRef.current = cv;
   }, [cv]);
 
-  const revokeBlob = useCallback(() => {
-    if (blobUrlRef.current) {
-      URL.revokeObjectURL(blobUrlRef.current);
-      blobUrlRef.current = '';
-    }
-    blobPromiseRef.current = null;
-    setBlobUrl('');
-  }, []);
-
-  const applyPayload = useCallback(
-    (data) => {
-      writeSwrCache(CV_META_CACHE_KEY, data || { isCustom: false, url: '', filename: '' });
-      const next = normalizeCvState(data);
-      const prev = cvRef.current;
-      if (
-        prev.isCustom === next.isCustom &&
-        prev.url === next.url &&
-        prev.filename === next.filename &&
-        prev.updatedAt === next.updatedAt
-      ) {
-        return next;
-      }
-      revokeBlob();
-      cvRef.current = next;
-      setCv(next);
+  const applyPayload = useCallback((data) => {
+    writeSwrCache(CV_META_CACHE_KEY, data || { isCustom: false, url: '', filename: '' });
+    const next = normalizeCvState(data);
+    const prev = cvRef.current;
+    if (
+      prev.isCustom === next.isCustom &&
+      prev.url === next.url &&
+      prev.filename === next.filename &&
+      prev.updatedAt === next.updatedAt
+    ) {
       return next;
-    },
-    [revokeBlob]
-  );
+    }
+    cvRef.current = next;
+    setCv(next);
+    return next;
+  }, []);
 
   const refresh = useCallback(async () => {
     if (metaPromiseRef.current) return metaPromiseRef.current;
@@ -127,89 +111,41 @@ export function ResumeProvider({ children }) {
     };
   }, [applyPayload, refresh]);
 
-  useEffect(() => () => revokeBlob(), [revokeBlob]);
-
   const updateCv = useCallback(
     async (payload) => {
       const res = await resumeService.update(payload);
-      revokeBlob();
       applyPayload(res?.data);
       return res?.data;
     },
-    [applyPayload, revokeBlob]
+    [applyPayload]
+  );
+
+  const updateCvFile = useCallback(
+    async (file, filename, onProgress) => {
+      const res = await resumeService.updateFile(file, filename, onProgress);
+      applyPayload(res?.data);
+      return res?.data;
+    },
+    [applyPayload]
   );
 
   const resetCv = useCallback(async () => {
     const res = await resumeService.reset();
-    revokeBlob();
     applyPayload(res?.data);
     return res?.data;
-  }, [applyPayload, revokeBlob]);
+  }, [applyPayload]);
 
   const downloadInfo = useMemo(() => buildDownloadInfo(cv), [cv]);
-
-  const ensureDownloadedBlobUrl = useCallback(async () => {
-    if (metaPromiseRef.current) {
-      await metaPromiseRef.current;
-    }
-
-    const activeState = cvRef.current;
-    const info = buildDownloadInfo(activeState);
-    if (info.isExternal) {
-      return { blobUrl: '', filename: activeState.filename, isExternal: true, fallbackUrl: info.downloadUrl };
-    }
-
-    if (blobUrlRef.current) {
-      return { blobUrl: blobUrlRef.current, filename: activeState.filename, isExternal: false, fallbackUrl: info.downloadUrl };
-    }
-
-    if (!blobPromiseRef.current) {
-      const targetUrl = info.downloadUrl;
-      blobPromiseRef.current = fetch(targetUrl)
-        .then((res) => {
-          if (!res.ok) throw new Error('CV fetch failed');
-          return res.blob();
-        })
-        .then((blob) => {
-          const nextUrl = URL.createObjectURL(blob);
-          blobUrlRef.current = nextUrl;
-          setBlobUrl(nextUrl);
-          return nextUrl;
-        })
-        .catch(() => '')
-        .finally(() => {
-          blobPromiseRef.current = null;
-        });
-    }
-
-    const readyUrl = await blobPromiseRef.current;
-    return {
-      blobUrl: readyUrl,
-      filename: cvRef.current.filename,
-      isExternal: false,
-      fallbackUrl: buildDownloadInfo(cvRef.current).downloadUrl,
-    };
-  }, []);
-
-  // Warm the local blob:// URL right after CV metadata resolves so clicks open the Save dialog instantly
-  useEffect(() => {
-    if (loading || downloadInfo.isExternal) return undefined;
-    const timer = window.setTimeout(() => {
-      ensureDownloadedBlobUrl();
-    }, 150);
-    return () => window.clearTimeout(timer);
-  }, [loading, downloadInfo.isExternal, downloadInfo.downloadUrl, ensureDownloadedBlobUrl]);
 
   return (
     <ResumeContext.Provider
       value={{
         ...cv,
         ...downloadInfo,
-        blobUrl,
-        ensureDownloadedBlobUrl,
         loading,
         refresh,
         updateCv,
+        updateCvFile,
         resetCv,
       }}
     >

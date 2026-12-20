@@ -26,20 +26,41 @@ function sanitizeFilename(name) {
 
 function serializeResumeMeta(doc) {
   if (!doc) {
-    return { url: '', filename: '', isCustom: false, hasFile: false, updatedAt: null };
+    return { url: '', filename: '', isCustom: false, hasFile: false, fileSize: 0, updatedAt: null };
   }
   const isExternal = /^https?:\/\//i.test(doc.url || '');
   return {
-    // Omit multi-MB base64 data URIs from metadata JSON; /cv/download serves the PDF file.
     url: isExternal ? doc.url : '',
     filename: doc.filename,
     isCustom: true,
     hasFile: true,
+    fileSize: Number(doc.fileSize) || 0,
     updatedAt: doc.updatedAt,
   };
 }
 
-function buildBinaryPayload(doc) {
+function extractBinaryBuffer(rawField) {
+  if (!rawField) return null;
+  if (Buffer.isBuffer(rawField)) return rawField;
+  if (rawField.buffer && Buffer.isBuffer(rawField.buffer)) return rawField.buffer;
+  if (ArrayBuffer.isView(rawField)) {
+    return Buffer.from(rawField.buffer, rawField.byteOffset, rawField.byteLength);
+  }
+  return null;
+}
+
+function resolveResumeBinary(doc) {
+  if (!doc) return null;
+  const binBuffer = extractBinaryBuffer(doc.fileData);
+  if (binBuffer && binBuffer.length > 0) {
+    return {
+      version: String(doc.updatedAt || ''),
+      contentType: doc.contentType || 'application/pdf',
+      buffer: binBuffer,
+      filename: sanitizeFilename(doc.filename),
+    };
+  }
+
   const match = String(doc.url || '').match(/^data:([^;]+);base64,(.+)$/i);
   if (!match) {
     throw new ApiError(400, 'Stored CV format is invalid.');
@@ -56,10 +77,30 @@ router.get(
   '/',
   asyncHandler(async (_req, res) => {
     setNoCacheHeaders(res);
-    const doc = await Resume.findOne().sort({ updatedAt: -1 }).lean();
+
+    // Avoid pulling multi-MB binary/base64 blobs from MongoDB if server RAM cache already matches
+    const metaDoc = await Resume.findOne().sort({ updatedAt: -1 }).select('-fileData').lean();
+    if (!metaDoc) {
+      cachedBinaryCv = null;
+      return res.json({ success: true, data: serializeResumeMeta(null) });
+    }
+
+    const isExternal = /^https?:\/\//i.test(metaDoc.url || '');
+    const version = String(metaDoc.updatedAt || '');
+    if (!isExternal && (!cachedBinaryCv || cachedBinaryCv.version !== version)) {
+      const fullDoc = await Resume.findById(metaDoc._id).lean();
+      if (fullDoc) {
+        try {
+          cachedBinaryCv = resolveResumeBinary(fullDoc);
+        } catch {
+          cachedBinaryCv = null;
+        }
+      }
+    }
+
     return res.json({
       success: true,
-      data: serializeResumeMeta(doc),
+      data: serializeResumeMeta(metaDoc),
     });
   })
 );
@@ -80,16 +121,16 @@ router.get(
     }
 
     const doc = await Resume.findOne().sort({ updatedAt: -1 }).lean();
-    if (!doc || !doc.url) {
+    if (!doc || (!doc.fileData && !doc.url)) {
       throw new ApiError(404, 'No custom CV uploaded yet.');
     }
 
-    if (/^https?:\/\//i.test(doc.url)) {
+    if (/^https?:\/\//i.test(doc.url || '')) {
       setNoCacheHeaders(res);
       return res.redirect(302, doc.url);
     }
 
-    const payload = buildBinaryPayload(doc);
+    const payload = resolveResumeBinary(doc);
     cachedBinaryCv = payload;
 
     res.set({
@@ -99,6 +140,48 @@ router.get(
       'Content-Length': payload.buffer.length,
     });
     return res.send(payload.buffer);
+  })
+);
+
+router.put(
+  '/file',
+  protect,
+  requireAdmin,
+  express.raw({ type: ['application/pdf', 'application/octet-stream'], limit: '6mb' }),
+  asyncHandler(async (req, res) => {
+    setNoCacheHeaders(res);
+    const buffer = Buffer.isBuffer(req.body) ? req.body : null;
+    if (!buffer || buffer.length === 0) {
+      throw new ApiError(400, 'Please choose a valid PDF file to upload.');
+    }
+    if (buffer.subarray(0, 4).toString('utf8') !== '%PDF') {
+      throw new ApiError(400, 'Uploaded file must be a valid PDF document.');
+    }
+
+    const filename = sanitizeFilename(req.query.filename);
+    cachedBinaryCv = null;
+    await Resume.deleteMany({});
+    await ContactInfo.deleteMany({ type: 'cv' });
+
+    const doc = await Resume.create({
+      url: '',
+      filename,
+      contentType: 'application/pdf',
+      fileData: buffer,
+      fileSize: buffer.length,
+    });
+
+    cachedBinaryCv = {
+      version: String(doc.updatedAt || ''),
+      contentType: 'application/pdf',
+      buffer,
+      filename: sanitizeFilename(doc.filename),
+    };
+
+    return res.json({
+      success: true,
+      data: serializeResumeMeta(doc),
+    });
   })
 );
 
@@ -118,14 +201,31 @@ router.put(
     cachedBinaryCv = null;
     await Resume.deleteMany({});
     await ContactInfo.deleteMany({ type: 'cv' });
-    const doc = await Resume.create({ url, filename });
 
-    if (/^data:/i.test(doc.url)) {
-      try {
-        cachedBinaryCv = buildBinaryPayload(doc);
-      } catch {
-        cachedBinaryCv = null;
+    let docPayload = { url, filename, contentType: 'application/pdf', fileData: null, fileSize: 0 };
+    if (/^data:/i.test(url)) {
+      const match = url.match(/^data:([^;]+);base64,(.+)$/i);
+      if (!match) {
+        throw new ApiError(400, 'Uploaded CV format is invalid.');
       }
+      const binary = Buffer.from(match[2], 'base64');
+      docPayload = {
+        url: '',
+        filename,
+        contentType: match[1] || 'application/pdf',
+        fileData: binary,
+        fileSize: binary.length,
+      };
+    }
+
+    const doc = await Resume.create(docPayload);
+    if (docPayload.fileData) {
+      cachedBinaryCv = {
+        version: String(doc.updatedAt || ''),
+        contentType: docPayload.contentType,
+        buffer: docPayload.fileData,
+        filename: sanitizeFilename(doc.filename),
+      };
     }
 
     return res.json({
@@ -146,7 +246,7 @@ router.delete(
     await ContactInfo.deleteMany({ type: 'cv' });
     return res.json({
       success: true,
-      data: { url: '', filename: '', isCustom: false, hasFile: false, updatedAt: null },
+      data: serializeResumeMeta(null),
     });
   })
 );

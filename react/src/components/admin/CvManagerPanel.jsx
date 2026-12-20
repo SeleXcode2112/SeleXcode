@@ -9,10 +9,11 @@ const INPUT_CLASS =
   'w-full rounded-xl border border-zinc-700/80 bg-canvas px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-brand';
 
 export function CvManagerPanel({ onError }) {
-  const { url, filename, isCustom, updatedAt, updateCv, resetCv } = useResume();
+  const { url, filename, isCustom, updatedAt, updateCv, updateCvFile, resetCv } = useResume();
   const [urlInput, setUrlInput] = useState(isCustom && !url.startsWith('data:') ? url : '');
   const [filenameInput, setFilenameInput] = useState(filename || 'Solomon-Tareke-CV.pdf');
-  const [pendingDataUrl, setPendingDataUrl] = useState('');
+  const [pendingFile, setPendingFile] = useState(null);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
   const [feedback, setFeedback] = useState('');
@@ -35,18 +36,11 @@ export function CvManagerPanel({ onError }) {
       return;
     }
 
-    const reader = new FileReader();
-    reader.onerror = () => {
-      onError('Could not read the selected PDF file.');
-      e.target.value = '';
-    };
-    reader.onload = () => {
-      setPendingDataUrl(String(reader.result));
-      setUrlInput('');
-      setFilenameInput(file.name);
-      e.target.value = '';
-    };
-    reader.readAsDataURL(file);
+    setPendingFile(file);
+    setUrlInput('');
+    setFilenameInput(file.name);
+    setUploadProgress(0);
+    e.target.value = '';
   }
 
   async function handleSave(e) {
@@ -54,29 +48,37 @@ export function CvManagerPanel({ onError }) {
     onError('');
     setFeedback('');
 
-    const targetUrl = pendingDataUrl || urlInput.trim();
-    if (!targetUrl) {
+    const targetUrl = urlInput.trim();
+    if (!pendingFile && !targetUrl) {
       onError('Please upload a PDF file or enter a hosted CV link before saving.');
       return;
     }
-    if (!pendingDataUrl && !/^https?:\/\/.+/i.test(targetUrl)) {
+    if (!pendingFile && !/^https?:\/\/.+/i.test(targetUrl)) {
       onError('Please enter a valid CV link starting with https:// or http://.');
       return;
     }
 
     setSaving(true);
+    setUploadProgress(0);
     try {
-      const saved = await updateCv({
-        url: targetUrl,
-        filename: filenameInput.trim() || 'Solomon-Tareke-CV.pdf',
-      });
-      setPendingDataUrl('');
-      setUrlInput(saved?.url && !saved.url.startsWith('data:') ? saved.url : '');
+      const targetName = filenameInput.trim() || 'Solomon-Tareke-CV.pdf';
+      if (pendingFile) {
+        await updateCvFile(pendingFile, targetName, setUploadProgress);
+        setPendingFile(null);
+        setUrlInput('');
+      } else {
+        const saved = await updateCv({
+          url: targetUrl,
+          filename: targetName,
+        });
+        setUrlInput(saved?.url && !saved.url.startsWith('data:') ? saved.url : '');
+      }
       setFeedback('Old CV removed and new Resume / CV saved.');
     } catch (err) {
       onError(err.message || 'Failed to update CV.');
     } finally {
       setSaving(false);
+      setUploadProgress(0);
     }
   }
 
@@ -86,7 +88,7 @@ export function CvManagerPanel({ onError }) {
     setResetting(true);
     try {
       const next = await resetCv();
-      setPendingDataUrl('');
+      setPendingFile(null);
       setUrlInput('');
       setFilenameInput(next?.filename || 'Solomon-Tareke-CV.pdf');
       setFeedback('Restored default static CV file.');
@@ -97,16 +99,20 @@ export function CvManagerPanel({ onError }) {
     }
   }
 
+  const selectedSizeKb = pendingFile ? Math.round(pendingFile.size / 1024) : 0;
+
   return (
     <div className="mt-6 grid gap-8 lg:grid-cols-12">
       <form
         onSubmit={handleSave}
-        noValidate
-        className="space-y-4 rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-6"
+        className="space-y-4 rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-7"
       >
-        <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-3">
-          <FileText className="h-4 w-4 text-brand" />
+        <div>
           <h2 className="text-lg font-bold text-white">Update Resume / CV</h2>
+          <p className="mt-1 text-xs text-muted">
+            Upload your latest PDF directly (binary transfer, no base64 bloat) or paste a hosted
+            PDF link. Updating automatically deletes the previous CV across every Download CV button.
+          </p>
         </div>
 
         <input
@@ -130,9 +136,16 @@ export function CvManagerPanel({ onError }) {
               <Upload className="h-3.5 w-3.5" />
               <span>Choose PDF</span>
             </button>
-            {pendingDataUrl && (
+            {pendingFile && (
               <span className="text-xs font-medium text-emerald-300">
-                Selected: {filenameInput}
+                Selected: {filenameInput} (
+                {selectedSizeKb >= 1024
+                  ? `${(selectedSizeKb / 1024).toFixed(1)} MB`
+                  : `${selectedSizeKb} KB`}
+                )
+                {selectedSizeKb > 1000
+                  ? ' — Tip: smaller PDFs (< 500 KB) upload & download much faster'
+                  : ''}
               </span>
             )}
           </div>
@@ -140,14 +153,14 @@ export function CvManagerPanel({ onError }) {
 
         <label className="block space-y-1.5">
           <span className="block text-xs font-medium text-zinc-300">
-            Option 2 — Or Paste Hosted PDF URL
+            Option 2 — Or Paste Hosted PDF URL (Fastest Instant Link)
           </span>
           <input
             type="url"
             value={urlInput}
             onChange={(e) => {
               setUrlInput(e.target.value);
-              if (e.target.value.trim()) setPendingDataUrl('');
+              if (e.target.value.trim()) setPendingFile(null);
             }}
             placeholder="https://example.com/Solomon-Tareke-CV.pdf"
             className={INPUT_CLASS}
@@ -165,6 +178,21 @@ export function CvManagerPanel({ onError }) {
           />
         </label>
 
+        {saving && pendingFile && (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-zinc-300">
+              <span>{uploadProgress < 100 ? 'Uploading PDF...' : 'Saving to database...'}</span>
+              <span className="font-semibold text-orange-400">{uploadProgress}%</span>
+            </div>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+              <div
+                className="h-full bg-brand transition-all duration-200"
+                style={{ width: `${uploadProgress}%` }}
+              />
+            </div>
+          </div>
+        )}
+
         {feedback && (
           <div
             role="status"
@@ -181,14 +209,21 @@ export function CvManagerPanel({ onError }) {
             disabled={saving}
             className="flex-1 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright disabled:opacity-60"
           >
-            {saving ? 'Saving...' : 'Save CV'}
+            {saving
+              ? pendingFile
+                ? uploadProgress < 100
+                  ? `Uploading (${uploadProgress}%)...`
+                  : 'Saving...'
+                : 'Saving...'
+              : 'Save CV'}
           </button>
+
           {isCustom && (
             <button
               type="button"
-              onClick={handleReset}
               disabled={resetting}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-canvas px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:border-rose-500/60 hover:text-rose-300 disabled:opacity-60"
+              onClick={handleReset}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-brand/55 hover:text-white disabled:opacity-60"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{resetting ? 'Restoring...' : 'Restore Default'}</span>
@@ -197,33 +232,40 @@ export function CvManagerPanel({ onError }) {
         </div>
       </form>
 
-      <TiltCard
-        maxTilt={3}
-        className="self-start rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-6"
-      >
-        <div className="relative z-10 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="rounded-full border border-brand/35 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-orange-300">
-              {isCustom ? 'Custom Active CV' : 'Default Repository CV'}
-            </span>
-            {updatedAt && (
-              <span className="text-[11px] text-muted">
-                Updated {new Date(updatedAt).toLocaleDateString()}
-              </span>
-            )}
-          </div>
-
+      <TiltCard maxTilt={3} className="rounded-2xl border border-zinc-800/90 bg-surface p-6 lg:col-span-5">
+        <div className="relative z-10 flex h-full flex-col justify-between gap-5">
           <div>
-            <h3 className="text-lg font-bold text-white">{filename}</h3>
-            <p className="mt-1 text-xs leading-relaxed text-muted">
-              Every Download CV button across your portfolio automatically serves this file.
+            <div className="inline-flex rounded-xl border border-brand/30 bg-brand/10 p-2.5 text-brand">
+              <FileText className="h-5 w-5" />
+            </div>
+            <h3 className="mt-4 text-lg font-bold text-white">Currently Active CV</h3>
+            <p className="mt-1 text-xs text-muted">
+              Every Download CV button across the site points to this file:
             </p>
+
+            <div className="mt-4 space-y-2 rounded-xl border border-zinc-800/80 bg-canvas p-4 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted">Source</span>
+                <span className="font-semibold text-orange-300">
+                  {isCustom ? 'Custom Uploaded CV' : 'Default Static File'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted">Filename</span>
+                <span className="truncate font-medium text-white">{filename}</span>
+              </div>
+              {updatedAt && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-muted">Updated</span>
+                  <span className="text-zinc-300">{new Date(updatedAt).toLocaleDateString()}</span>
+                </div>
+              )}
+            </div>
           </div>
 
           <DownloadCvLink
-            label="Download / Test Current CV"
-            iconClassName="h-3.5 w-3.5"
-            className="inline-flex items-center gap-2 rounded-xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold text-orange-300 transition hover:bg-brand hover:text-white"
+            label="Test Download Latest CV"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:bg-brand-bright"
           />
         </div>
       </TiltCard>

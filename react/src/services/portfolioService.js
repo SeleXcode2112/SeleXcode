@@ -1,4 +1,4 @@
-import { apiRequest } from './apiClient';
+import { API_BASE_URL, apiRequest } from './apiClient';
 import { clearSwrCache, readSwrCache, writeSwrCache } from '../utils/swrCache';
 
 function createResourceService(resourcePath) {
@@ -78,6 +78,49 @@ export const resumeService = {
     apiRequest('/cv', {
       method: 'PUT',
       body: JSON.stringify(data),
+    }),
+  updateFile: (file, filename, onProgress) =>
+    new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      const targetName = encodeURIComponent(filename || file?.name || 'Solomon-Tareke-CV.pdf');
+      xhr.open('PUT', `${API_BASE_URL}/cv/file?filename=${targetName}`);
+
+      const token = localStorage.getItem('selexcode_token');
+      if (token) {
+        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+      }
+      xhr.setRequestHeader('Content-Type', 'application/pdf');
+
+      if (typeof onProgress === 'function') {
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable && event.total > 0) {
+            onProgress(Math.round((event.loaded / event.total) * 100));
+          }
+        };
+      }
+
+      xhr.onload = () => {
+        let payload = {};
+        try {
+          payload = JSON.parse(xhr.responseText || '{}');
+        } catch {
+          // Non-JSON error response
+        }
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve(payload);
+          return;
+        }
+        if (xhr.status === 401 && token && typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('selexcode:unauthorized'));
+        }
+        reject(new Error(payload.message || 'Unable to upload CV right now. Please try again.'));
+      };
+
+      xhr.onerror = () => {
+        reject(new Error('Unable to connect right now. Please check your internet connection and try again.'));
+      };
+
+      xhr.send(file);
     }),
   reset: () =>
     apiRequest('/cv', {
