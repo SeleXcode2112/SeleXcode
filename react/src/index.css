@@ -203,7 +203,7 @@ html[data-theme="light"] .logo-surface {
 }
 
 html[data-theme="light"] .hero-banner-img {
-  opacity: 0.36;
+  opacity: 1;
   filter: contrast(1.12) saturate(1.1);
 }
 
