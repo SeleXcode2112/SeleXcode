@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Check, FileText, RotateCcw, Upload } from 'lucide-react';
+import { AlertCircle, Check, FileText, RotateCcw, Upload } from 'lucide-react';
 import { useResume } from '../../context/ResumeContext';
 import { DownloadCvLink } from '../common/DownloadCvLink';
 import { TiltCard } from '../common/TiltCard';
@@ -8,7 +8,7 @@ const MAX_PDF_BYTES = 6 * 1024 * 1024;
 const INPUT_CLASS =
   'w-full rounded-xl border border-zinc-700/80 bg-canvas px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-brand';
 
-export function CvManagerPanel({ onError }) {
+export function CvManagerPanel() {
   const { url, filename, isCustom, updatedAt, updateCv, updateCvFile, resetCv } = useResume();
   const [urlInput, setUrlInput] = useState(isCustom && !url.startsWith('data:') ? url : '');
   const [filenameInput, setFilenameInput] = useState(filename || 'Solomon-Tareke-CV.pdf');
@@ -17,21 +17,22 @@ export function CvManagerPanel({ onError }) {
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
   const [feedback, setFeedback] = useState('');
+  const [panelError, setPanelError] = useState('');
   const fileInputRef = useRef(null);
 
   function handlePdfSelect(e) {
     const file = e.target.files?.[0];
     if (!file) return;
-    onError('');
+    setPanelError('');
     setFeedback('');
 
     if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
-      onError('Please select a PDF file.');
+      setPanelError('Please select a PDF file.');
       e.target.value = '';
       return;
     }
     if (file.size > MAX_PDF_BYTES) {
-      onError('PDF file must be 6 MB or smaller (or paste a hosted PDF link instead).');
+      setPanelError('PDF file must be 6 MB or smaller (or paste a hosted PDF link instead).');
       e.target.value = '';
       return;
     }
@@ -45,16 +46,16 @@ export function CvManagerPanel({ onError }) {
 
   async function handleSave(e) {
     e.preventDefault();
-    onError('');
+    setPanelError('');
     setFeedback('');
 
     const targetUrl = urlInput.trim();
     if (!pendingFile && !targetUrl) {
-      onError('Please upload a PDF file or enter a hosted CV link before saving.');
+      setPanelError('Please upload a PDF file or enter a hosted CV link before saving.');
       return;
     }
     if (!pendingFile && !/^https?:\/\/.+/i.test(targetUrl)) {
-      onError('Please enter a valid CV link starting with https:// or http://.');
+      setPanelError('Please enter a valid CV link starting with https:// or http://.');
       return;
     }
 
@@ -75,7 +76,7 @@ export function CvManagerPanel({ onError }) {
       }
       setFeedback('Old CV removed and new Resume / CV saved.');
     } catch (err) {
-      onError(err.message || 'Failed to update CV.');
+      setPanelError(err.message || 'Failed to update CV.');
     } finally {
       setSaving(false);
       setUploadProgress(0);
@@ -83,7 +84,7 @@ export function CvManagerPanel({ onError }) {
   }
 
   async function handleReset() {
-    onError('');
+    setPanelError('');
     setFeedback('');
     setResetting(true);
     try {
@@ -93,7 +94,7 @@ export function CvManagerPanel({ onError }) {
       setFilenameInput(next?.filename || 'Solomon-Tareke-CV.pdf');
       setFeedback('Restored default static CV file.');
     } catch (err) {
-      onError(err.message || 'Failed to restore default CV.');
+      setPanelError(err.message || 'Failed to restore default CV.');
     } finally {
       setResetting(false);
     }
@@ -190,6 +191,16 @@ export function CvManagerPanel({ onError }) {
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
+          </div>
+        )}
+
+        {panelError && (
+          <div
+            role="alert"
+            className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{panelError}</span>
           </div>
         )}
 

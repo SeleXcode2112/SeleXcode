@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState } from 'react';
-import { Check, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { AlertCircle, Check, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { TiltCard } from '../common/TiltCard';
 import { AdminFormField } from './AdminFormFields';
 
 /**
  * Reusable CRUD workspace panel supporting Add, Edit, Search, and Safe Delete for a resource.
  */
-export function ResourceManagerPanel({ config, items, onItemsChange, onError }) {
+export function ResourceManagerPanel({ config, items, onItemsChange }) {
   const [formValues, setFormValues] = useState(config.defaultValues);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -14,6 +14,8 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
   const [deletingId, setDeletingId] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [feedback, setFeedback] = useState('');
+  const [formError, setFormError] = useState('');
+  const [listError, setListError] = useState('');
   const formRef = useRef(null);
 
   const filteredItems = useMemo(() => {
@@ -36,6 +38,7 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
   }, [items, searchQuery, config.searchFields]);
 
   function handleFieldChange(name, value) {
+    setFormError('');
     setFormValues((prev) => ({ ...prev, [name]: value }));
   }
 
@@ -44,30 +47,32 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
     setFormValues(config.toFormValues(item));
     setConfirmDeleteId(null);
     setFeedback('');
-    onError('');
+    setFormError('');
+    setListError('');
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function cancelEdit() {
     setEditingId(null);
     setFormValues(config.defaultValues);
+    setFormError('');
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setFeedback('');
-    onError('');
+    setFormError('');
 
     for (const field of config.fields) {
       if (field.showWhen && !field.showWhen(formValues)) continue;
       const raw = formValues[field.name];
       const text = typeof raw === 'string' ? raw.trim() : raw;
       if (field.required && (text === '' || text === undefined || text === null)) {
-        onError(`Please enter ${field.label}.`);
+        setFormError(`Please enter ${field.label}.`);
         return;
       }
       if (field.type === 'url' && typeof raw === 'string' && raw.trim() && !/^https?:\/\/.+/i.test(raw.trim())) {
-        onError(`Please enter a valid URL for ${field.label} starting with https:// or http://.`);
+        setFormError(`Please enter a valid URL for ${field.label} starting with https:// or http://.`);
         return;
       }
     }
@@ -88,7 +93,7 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
       }
       setFormValues(config.defaultValues);
     } catch (err) {
-      onError(err.message || `Failed to save ${config.singular.toLowerCase()}.`);
+      setFormError(err.message || `Failed to save ${config.singular.toLowerCase()}.`);
     } finally {
       setSaving(false);
     }
@@ -97,7 +102,7 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
   async function handleDelete(id) {
     setDeletingId(id);
     setFeedback('');
-    onError('');
+    setListError('');
     try {
       await config.service.remove(id);
       onItemsChange((prev) => prev.filter((item) => item._id !== id));
@@ -107,7 +112,7 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
       setConfirmDeleteId(null);
       setFeedback(`${config.singular} deleted.`);
     } catch (err) {
-      onError(err.message || `Failed to delete ${config.singular.toLowerCase()}.`);
+      setListError(err.message || `Failed to delete ${config.singular.toLowerCase()}.`);
     } finally {
       setDeletingId(null);
     }
@@ -169,6 +174,16 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
           })}
         </div>
 
+        {formError && (
+          <div
+            role="alert"
+            className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{formError}</span>
+          </div>
+        )}
+
         <div className="flex gap-2 pt-2">
           <button
             type="submit"
@@ -211,6 +226,16 @@ export function ResourceManagerPanel({ config, items, onItemsChange, onError }) 
             />
           </div>
         </div>
+
+        {listError && (
+          <div
+            role="alert"
+            className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{listError}</span>
+          </div>
+        )}
 
         {filteredItems.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-zinc-800 bg-surface/60 p-10 text-center text-sm text-muted">

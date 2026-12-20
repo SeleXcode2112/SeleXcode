@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Eye, Reply, StickyNote, Trash2, X } from 'lucide-react';
+import { AlertCircle, Eye, Reply, StickyNote, Trash2, X } from 'lucide-react';
 import { ModalDialog } from '../common/ModalDialog';
 import { messageService } from '../../services/messageService';
 
@@ -37,13 +37,14 @@ function formatDateTime(value) {
   return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString();
 }
 
-export function MessagesInboxPanel({ messages, onMessagesChange, onError }) {
+export function MessagesInboxPanel({ messages, onMessagesChange }) {
   const [filter, setFilter] = useState('all');
   const [selectedId, setSelectedId] = useState(null);
   const [notesDraft, setNotesDraft] = useState({});
   const [noteSaved, setNoteSaved] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [busyId, setBusyId] = useState(null);
+  const [panelError, setPanelError] = useState('');
 
   const visibleMessages = useMemo(() => {
     if (filter === 'all') return messages;
@@ -65,12 +66,12 @@ export function MessagesInboxPanel({ messages, onMessagesChange, onError }) {
 
   async function handleStatusUpdate(msg, nextStatus) {
     setBusyId(msg._id);
-    onError('');
+    setPanelError('');
     try {
       const res = await messageService.update(msg._id, { status: nextStatus });
       onMessagesChange((prev) => prev.map((m) => (m._id === msg._id ? res.data : m)));
     } catch (err) {
-      onError(err.message || 'Failed to update status.');
+      setPanelError(err.message || 'Failed to update status.');
     } finally {
       setBusyId(null);
     }
@@ -79,14 +80,14 @@ export function MessagesInboxPanel({ messages, onMessagesChange, onError }) {
   async function handleSaveNote(msg) {
     setBusyId(msg._id);
     setNoteSaved(false);
-    onError('');
+    setPanelError('');
     try {
       const noteValue = notesDraft[msg._id] ?? msg.admin_notes ?? '';
       const res = await messageService.update(msg._id, { admin_notes: noteValue });
       onMessagesChange((prev) => prev.map((m) => (m._id === msg._id ? res.data : m)));
       setNoteSaved(true);
     } catch (err) {
-      onError(err.message || 'Failed to save note.');
+      setPanelError(err.message || 'Failed to save note.');
     } finally {
       setBusyId(null);
     }
@@ -94,14 +95,14 @@ export function MessagesInboxPanel({ messages, onMessagesChange, onError }) {
 
   async function handleDelete(id) {
     setBusyId(id);
-    onError('');
+    setPanelError('');
     try {
       await messageService.remove(id);
       onMessagesChange((prev) => prev.filter((m) => m._id !== id));
       setConfirmDeleteId(null);
       if (selectedId === id) setSelectedId(null);
     } catch (err) {
-      onError(err.message || 'Failed to delete message.');
+      setPanelError(err.message || 'Failed to delete message.');
     } finally {
       setBusyId(null);
     }
@@ -131,6 +132,16 @@ export function MessagesInboxPanel({ messages, onMessagesChange, onError }) {
           {visibleMessages.length} {visibleMessages.length === 1 ? 'message' : 'messages'}
         </p>
       </div>
+
+      {panelError && (
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{panelError}</span>
+        </div>
+      )}
 
       {visibleMessages.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-800 bg-surface/60 p-8 text-center text-sm text-muted">
@@ -378,6 +389,12 @@ export function MessagesInboxPanel({ messages, onMessagesChange, onError }) {
                   )}
                   {noteSaved && <span className="text-emerald-400">Note saved</span>}
                 </div>
+
+                {panelError && (
+                  <p role="alert" className="w-full text-xs font-medium text-rose-300">
+                    {panelError}
+                  </p>
+                )}
 
                 <div className="flex items-center gap-2">
                   <button

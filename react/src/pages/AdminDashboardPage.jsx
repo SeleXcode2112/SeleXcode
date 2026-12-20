@@ -319,10 +319,9 @@ export function AdminDashboardPage() {
             <MessagesInboxPanel
               messages={messages}
               onMessagesChange={setMessages}
-              onError={setError}
             />
           ) : activeTab === 'cv' ? (
-            <CvManagerPanel onError={setError} />
+            <CvManagerPanel />
           ) : (
             activeConfig && (
               <>
@@ -351,7 +350,6 @@ export function AdminDashboardPage() {
                   config={activeConfig}
                   items={activeCollection.items}
                   onItemsChange={activeCollection.setItems}
-                  onError={setError}
                 />
               </>
             )
