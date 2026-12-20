@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.webp';
-import heroVideo from '../../assets/videos/video-banner.mp4';
 import { useAuth } from '../../context/AuthContext';
 import { useContactInfo } from '../../context/ContactInfoContext';
 import { siteConfig } from '../../data/siteConfig';
@@ -9,35 +7,8 @@ import { DownloadCvLink } from '../common/DownloadCvLink';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons';
 
 export function Hero() {
-  const videoRef = useRef(null);
   const { isAdmin } = useAuth();
   const { summary } = useContactInfo();
-  const [enableVideo, setEnableVideo] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-
-  useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const conn = navigator.connection;
-    const slowNet = conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g';
-    if (reduced || slowNet) return undefined;
-
-    let timer;
-    const startVideo = () => {
-      timer = window.setTimeout(() => setEnableVideo(true), 400);
-    };
-
-    // Wait until initial page assets load before streaming the 3.6 MB ambient hero video
-    if (document.readyState === 'complete') {
-      startVideo();
-      return () => window.clearTimeout(timer);
-    }
-
-    window.addEventListener('load', startVideo, { once: true });
-    return () => {
-      window.removeEventListener('load', startVideo);
-      window.clearTimeout(timer);
-    };
-  }, []);
 
   return (
     <section
@@ -50,24 +21,8 @@ export function Hero() {
         aria-hidden="true"
         fetchPriority="high"
         decoding="async"
-        className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center contrast-115 brightness-115"
+        className="hero-banner-img pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center brightness-105 contrast-110"
       />
-      {enableVideo && (
-        <video
-          ref={videoRef}
-          src={heroVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          onCanPlay={() => setVideoReady(true)}
-          className={`hero-banner-video pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center contrast-115 brightness-115 transition-opacity duration-700 ${
-            videoReady ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      )}
 
       <div
         aria-hidden="true"

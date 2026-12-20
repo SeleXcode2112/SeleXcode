@@ -207,11 +207,6 @@ html[data-theme="light"] .hero-banner-img {
   filter: contrast(1.12) saturate(1.1);
 }
 
-html[data-theme="light"] .hero-banner-video {
-  opacity: 0.48;
-  filter: brightness(1.12) contrast(1.12) saturate(1.12);
-}
-
 html[data-theme="light"] .card-interactive {
   background-color: #ffffff;
   background-image:
