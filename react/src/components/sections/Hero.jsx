@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowRight, Link, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import heroBanner from '../../assets/hero-banner.webp';
 import { useAuth } from '../../context/AuthContext';
 import { useContactInfo } from '../../context/ContactInfoContext';
